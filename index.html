@@ -640,23 +640,16 @@ nav{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:0;width
 .atbbar i{display:block;height:100%;width:0;background:#38bdf8}
 .ultbar{height:6px;margin-top:3px;background:#05081a;border:1px solid rgba(255,255,255,.45);border-radius:99px;overflow:hidden}
 .ultbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#fde68a)}
-.ultbar.full i{background:linear-gradient(90deg,#ec4899,#facc15,#06b6d4);background-size:200% 100%;animation:urShift 1s linear infinite}
+.ultbar.full i{background:linear-gradient(90deg,#f59e0b,#facc15)}
 .hp-text{font-size:10.5px;color:#fff;line-height:1.25;text-shadow:1px 1px 0 #000}
 .unit.hit{animation:unitHit .28s}
-@keyframes unitHit{30%{filter:brightness(2.2)}60%{filter:brightness(.7)}}
+@keyframes unitHit{30%{transform:translateX(3px)}60%{transform:translateX(-2px)}}
 .unit.lunge-r{transform:translateX(20px) scale(1.1)!important;z-index:5}
 .unit.lunge-l{transform:translateX(-20px) scale(1.1)!important;z-index:5}
-.unit.ult-anim{animation:unitUlt .55s}
-@keyframes unitUlt{30%{filter:brightness(2) drop-shadow(0 0 16px #facc15)}}
 .unit.dead{opacity:.35;filter:grayscale(1)}
 .unit.dead img{transform:rotate(-16deg)}
 .side.enemies .unit.dead img{transform:scaleX(-1) rotate(-16deg)}
 .arena.shake-arena{animation:shakeX .35s}
-.ult-banner{position:absolute;z-index:8;left:0;right:0;top:34%;text-align:center;pointer-events:none;opacity:0}
-.ult-banner.show{animation:ultBanner 1.05s ease-out forwards}
-.ult-banner .ub-name{display:inline-block;font-size:34px;line-height:1.1;color:#fff;text-shadow:3px 3px 0 #7c2d12,-2px -2px 0 #7c2d12,0 0 22px rgba(250,204,21,.95);transform:rotate(-3deg)}
-.ult-banner .ub-who{display:block;font-size:15px;color:#fef08a;text-shadow:2px 2px 0 #000;margin-top:3px}
-@keyframes ultBanner{0%{opacity:0;transform:scale(.6)}18%{opacity:1;transform:scale(1.12)}32%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(1.04) translateY(-10px)}}
 .floater{position:absolute;z-index:9;left:50%;top:2px;transform:translateX(-50%);font-size:17px;font-weight:700;color:#fff;
   text-shadow:2px 2px 0 #000,-1px -1px 0 #000;pointer-events:none;animation:floatUp .85s ease-out forwards;white-space:nowrap}
 .floater.crit{color:#fde68a;font-size:23px}
@@ -1147,8 +1140,8 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>💾 取消存檔轉移 · 📱 網頁 App 新圖 · 🤝 好友借精靈</small></span>
-        <span class="cl-ver" id="changelogVersion">v3.3</span>
+        <span class="cl-main">更新日誌<small>🌟 大技取消閃爍特效 · 💾 取消存檔轉移 · 📱 網頁 App 新圖</small></span>
+        <span class="cl-ver" id="changelogVersion">v3.4</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
@@ -1319,7 +1312,6 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
             <div class="side allies" id="allyRow"></div>
             <div class="side enemies" id="enemyRow"></div>
           </div>
-          <div class="ult-banner" id="ultBanner" aria-hidden="true"></div>
           <div class="trainer-stage" id="trainerStage">
             <div class="trainer-bubble" id="trainerBubble" aria-live="polite"></div>
             <div class="trainer-fig" id="trainerFig"></div>
@@ -2129,19 +2121,12 @@ function castTrainerSkill(){
   if(B.paused){toast("⏸️ 戰鬥暫停中，繼續後先可以施放訓練家技能");return false}
   var t=activeTrainer();
   B.trainerEnergy=0;
-  var banner=$("ultBanner");
-  banner.innerHTML='<span class="ub-name">'+esc(t.skill.name)+'！</span><span class="ub-who">🧢 '+esc(t.name)+" 訓練家技能</span>";
-  banner.classList.remove("show"); void banner.offsetWidth; banner.classList.add("show");
-  var flash=$("flash"); flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
-  var arena=$("arena"); arena.classList.remove("shake-arena"); void arena.offsetWidth; arena.classList.add("shake-arena");
+  /* v3.4：訓練家主動技保留效果同傷害，但唔出橫額／白閃／粒子，畫面唔閃 */
   var fig=$("trainerFig");
   if(fig){fig.classList.remove("casting");void fig.offsetWidth;fig.classList.add("casting");
     setTimeout(function(){fig.classList.remove("casting")},680)}
   trainerSay(t.lines.skill,2800);
   sTrainer();
-  var r=arena.getBoundingClientRect();
-  particles(r.left+r.width*0.3,r.top+r.height*0.55,36,true,true);
-  particles(r.left+r.width*0.74,r.top+r.height*0.45,42,true);
   if(navigator.vibrate)navigator.vibrate([40,30,70]);
   battleLog("🧢 <b>"+esc(t.name)+"</b> 施放主動技能「<b>"+esc(t.skill.name)+"</b>」！");
   var allies=alive(B.allies),enemies=alive(B.enemies);
@@ -3143,6 +3128,12 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加喺陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v3.4",date:"2026-12-13",title:"🌟 大技取消閃爍特效",items:[
+    "精靈大技／終極技保留：大技能量條照舊累積、集滿自動施放，大技傷害、輔助回血同大招充能詞綴全部不變，戰鬥節奏同以前一樣",
+    "取消閃爍特效：出大技唔再白色閃爍／全屏白閃，亦唔出彩色光暈、粒子同招式名橫額，畫面唔閃；只保留正常攻擊動作、傷害數字、戰鬥紀錄同能量條變化",
+    "訓練家主動技同樣唔出白閃、粒子同橫額，技能效果、傷害同能量累積照舊保留",
+    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友、借精靈、主畫面橫額、網頁 App 新圖同 💎 寶石公式全部保留（無存檔轉移）"
+  ]},
   {version:"v3.3",date:"2026-12-13",title:"💾 取消存檔轉移",items:[
     "取消存檔轉移：抽卡大廳移除「💾 存檔轉移」入口同匯出／匯入存檔碼、備份還原功能，大廳版面更簡潔",
     "存檔本身全部保留、唔會刪除：寶石、圖鑑、色違、Level、合成 +5、裝備、訓練家、關卡進度照舊自動儲存，重新整理或者再開遊戲都繼續玩到",
@@ -4462,17 +4453,11 @@ function dealDamage(attacker,target,mult,isUlt){
   return dmg;
 }
 function castUlt(u){
+  /* v3.4：大技系統保留（能量條集滿自動施放、傷害／回血不變），
+     只取消白色閃爍同所有閃爍／光暈／粒子／招式名橫額特效，出大技時畫面唔閃 */
   u.ult=0;
   var move=MOVE_BY_TYPE[u.type]||"破壞光線";
-  var banner=$("ultBanner");
-  banner.innerHTML='<span class="ub-name">'+esc(move)+'！</span><span class="ub-who">'+esc(u.name)+" 大招</span>";
-  banner.classList.remove("show"); void banner.offsetWidth; banner.classList.add("show");
-  var flash=$("flash"); flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
-  var arena=$("arena"); arena.classList.remove("shake-arena"); void arena.offsetWidth; arena.classList.add("shake-arena");
-  if(u.el){u.el.classList.remove("ult-anim");void u.el.offsetWidth;u.el.classList.add("ult-anim")}
   sUlt();
-  var r=arena.getBoundingClientRect();
-  particles(r.left+r.width*0.72,r.top+r.height*0.45,42,u.role==="burst");
   battleLog("🌟 <b>"+esc(u.name)+"</b> 放大招「"+esc(move)+"」！");
   if(u.role==="support"){
     alive(B.allies).forEach(function(a){

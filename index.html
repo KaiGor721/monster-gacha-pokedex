@@ -792,18 +792,6 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 .friend-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
 .friend-actions .soc-btn{padding:7px 14px;font-size:15px}
 .soc-sec-title{margin:18px 2px 0;font-size:19px;text-shadow:2px 2px 0 #000}
-/* ===== v2.9 存檔轉移 ===== */
-.transfer-card{border:4px solid #05081a;border-radius:18px;padding:14px;background:linear-gradient(150deg,rgba(34,197,94,.34),rgba(14,165,233,.30) 55%,rgba(124,58,237,.34));box-shadow:0 5px 0 #05081a}
-.transfer-card h3{margin:14px 0 6px;font-size:19px;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
-.transfer-card h3:first-child{margin-top:0}
-.transfer-card p{margin:0;color:#dbeafe;font-size:14.5px;line-height:1.6}
-.transfer-card p b{color:#fde68a}
-.transfer-code{width:100%;min-height:74px;margin-top:10px;border:3px solid #05081a;border-radius:13px;padding:10px 12px;font:inherit;font-size:12.5px;line-height:1.45;color:var(--ink);background:#fff;box-shadow:inset 0 3px 0 rgba(0,0,0,.10);word-break:break-all;resize:vertical}
-.transfer-code:focus{outline:3px solid var(--gold);outline-offset:1px}
-.transfer-meta{margin-top:8px;font-size:13.5px;color:#dbeafe;line-height:1.55;overflow-wrap:anywhere}
-.transfer-meta b{color:#fde68a}
-.transfer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.transfer-actions .soc-btn{padding:9px 15px;font-size:15.5px}
 /* ===== v2.9 好友借精靈 ===== */
 .loan-grid{display:grid;gap:9px;margin-top:11px}
 .loan-grid label{font-size:14px;color:#dbeafe;display:grid;gap:5px}
@@ -1159,8 +1147,8 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>📱 網頁 App 新圖 · 🎨 主畫面新圖 · 🤝 好友借精靈</small></span>
-        <span class="cl-ver" id="changelogVersion">v3.2</span>
+        <span class="cl-main">更新日誌<small>💾 取消存檔轉移 · 📱 網頁 App 新圖 · 🤝 好友借精靈</small></span>
+        <span class="cl-ver" id="changelogVersion">v3.3</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
@@ -1174,13 +1162,6 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
       <button class="changelog-btn" data-goto="rank" aria-label="前往全球排行榜與好友" style="background:linear-gradient(120deg,#ddd6fe,#a78bfa 55%,#7c3aed);color:#2e1065">
         <span class="cl-ico" aria-hidden="true">🏆</span>
         <span class="cl-main">全球排行榜 · 好友 · 借精靈<small style="color:#4c1d95">入暱稱上榜 · 加朋友 · 借精靈打關卡 24 小時</small></span>
-        <span class="cl-ver">v2.9</span>
-        <span class="cl-arrow" aria-hidden="true">›</span>
-      </button>
-
-      <button class="changelog-btn" id="gotoTransferBtn" aria-label="前往存檔轉移，匯出或匯入存檔碼" style="background:linear-gradient(120deg,#bbf7d0,#4ade80 55%,#16a34a);color:#052e16">
-        <span class="cl-ico" aria-hidden="true">💾</span>
-        <span class="cl-main">存檔轉移<small style="color:#14532d">舊連結匯出存檔碼 · 新連結匯入，進度同好友一齊搬</small></span>
         <span class="cl-ver">v2.9</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
@@ -1233,30 +1214,6 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
       <div class="section-head"><h2>本期精選</h2><span>點圖鑑查看全部 1025 隻</span></div>
       <div class="pool-strip" id="poolStrip"></div>
 
-      <div class="section-head" id="transferHead"><h2>💾 存檔轉移</h2><span>搬去新連結唔使重新開始</span></div>
-      <div class="transfer-card" id="transferCard">
-        <p>存檔存喺<b>目前網站</b>嘅裝置空間，換連結（例如由舊連結搬去 GitHub 新連結）會變新存檔。喺舊連結<b>匯出存檔碼</b>，再去新連結<b>貼上匯入</b>，寶石、圖鑑、裝備、訓練家、關卡進度，連排行榜／好友身份同借精靈都會一齊搬過去。</p>
-        <h3>📤 匯出存檔碼</h3>
-        <div class="transfer-actions">
-          <button class="soc-btn green" id="exportBtn">💾 產生存檔碼</button>
-          <button class="soc-btn blue" id="copyExportBtn" disabled>📋 複製存檔碼</button>
-          <button class="soc-btn ghost" id="downloadExportBtn" disabled>⬇️ 下載檔案</button>
-        </div>
-        <textarea class="transfer-code" id="exportCode" readonly placeholder="㩒「產生存檔碼」之後，完整存檔碼會顯示喺度" aria-label="匯出存檔碼"></textarea>
-        <div class="transfer-meta" id="exportMeta">存檔碼經壓縮同校驗，長度會喺產生後顯示。存檔碼等同你嘅帳號，唔好公開分享。</div>
-        <h3>📥 匯入存檔碼</h3>
-        <textarea class="transfer-code" id="importCode" placeholder="喺度貼上由舊連結複製嘅存檔碼（亦接受舊版原始存檔 JSON）" aria-label="貼上存檔碼匯入"></textarea>
-        <div class="transfer-actions">
-          <button class="soc-btn blue" id="previewImportBtn">🔍 預覽存檔</button>
-          <button class="soc-btn" id="confirmImportBtn" disabled>💾 確認匯入</button>
-        </div>
-        <div class="transfer-meta" id="importPreview">貼上存檔碼之後會自動預覽寶石／圖鑑／最高關卡，確認先匯入；匯入前自動備份目前存檔。</div>
-        <h3>🛟 備份還原</h3>
-        <div class="transfer-meta" id="backupMeta">未有備份。</div>
-        <div class="transfer-actions">
-          <button class="soc-btn ghost" id="restoreBackupBtn" disabled>↩️ 還原備份存檔</button>
-        </div>
-      </div>
     </section>
 
     <!-- Pokedex -->
@@ -3186,16 +3143,21 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加喺陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v3.3",date:"2026-12-13",title:"💾 取消存檔轉移",items:[
+    "取消存檔轉移：抽卡大廳移除「💾 存檔轉移」入口同匯出／匯入存檔碼、備份還原功能，大廳版面更簡潔",
+    "存檔本身全部保留、唔會刪除：寶石、圖鑑、色違、Level、合成 +5、裝備、訓練家、關卡進度照舊自動儲存，重新整理或者再開遊戲都繼續玩到",
+    "其他功能全部保留：抽卡、冒險對戰、神話裝備、訓練家召喚、全球排行榜、好友、好友借精靈、主畫面橫額、網頁 App 新圖同 💎 寶石公式不變"
+  ]},
   {version:"v3.2",date:"2026-12-13",title:"📱 網頁 App 新圖登場",items:[
     "全新 App 圖示登場：加入主畫面或者安裝做網頁 App 之後，會用新圖做圖示，喺手機主畫面一㩒就開遊戲，唔使再搵連結；瀏覽器分頁圖示（favicon）同 iPhone 主畫面圖示都換晒新圖",
     "抽卡大廳新增「📱 加入主畫面」提示卡：🍎 iPhone Safari 㩒「分享」→「加入主畫面」；🤖 Android Chrome 㩒「選單 ⋮」→「安裝應用程式」，跟住提示做就得，App 名會顯示「寶可夢抽卡」",
     "網頁 App 設定升級：加入 manifest 同主題色（深藍 #1b2260），安裝後以全螢幕 App 模式開啟，狀態列顏色同遊戲主畫面襯返晒",
-    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友、借精靈、存檔轉移、主畫面橫額同 💎 寶石公式全部保留，加入主畫面唔會影響進度"
+    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友、借精靈、主畫面橫額同 💎 寶石公式全部保留，加入主畫面唔會影響進度"
   ]},
   {version:"v3.0",date:"2026-12-13",title:"🎨 主畫面新圖登場",items:[
     "抽卡大廳頂部新增主畫面橫額圖：星空漸變底色，色違阿爾宙斯企正中，色違超夢、烈空坐、故勒頓、噴火龍圍住，皮卡丘企最前，四角精靈球裝飾，連標題同「抽卡・對戰・排行榜・好友借精靈」一齊設計；橫額闊度 100%、16:9 裁切、圓角顯示，手機同電腦都啱睇",
     "圖片載入唔到時會自動隱藏橫額，唔會爛版，原本標題、精選精靈同大廳版面照常顯示",
-    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友、借精靈、存檔轉移同 💎 寶石公式全部保留"
+    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友、借精靈同 💎 寶石公式全部保留"
   ]},
   {version:"v2.9",date:"2026-12-13",title:"🤝 好友借精靈＋💾 存檔轉移登場",items:[
     "新增好友借精靈：喺「🏆 排行榜／好友」嘅「👥 好友」頁揀已接受好友，再揀自己已擁有精靈（顯示稀有度／Lv／合成／✨色違／CP），一鍵借出 24 小時；借出者自己照用唔受影響，唔會扣精靈，借出時嘅等級、合成、星級、裝備同戰鬥數值會做快照畀對方用",
@@ -3204,7 +3166,6 @@ var CHANGELOG=[
     "借出列表顯示借畀邊個同剩餘時間，可以隨時收回；借入者亦可以提早歸還。24 小時到期自動歸還、借用位自動移除，列表會顯示「已到期」；提早歸還／被收回都會即時移出借用位",
     "離線或者伺服器暫時連唔到時，借精靈區會顯示錯誤同重試掣，抽卡、戰鬥、圖鑑照常玩；借用位選擇會存檔，重新開遊戲未到期會自動保留",
     "💾 新增存檔轉移（抽卡大廳「💾 存檔轉移」）：一鍵匯出完整存檔碼（經壓縮＋校驗，顯示長度，可複製或下載檔案），內容包括寶石、圖鑑、色違、Level、合成、裝備、訓練家、關卡進度，連排行榜／好友身份同借精靈一齊搬；匯入時貼上存檔碼會先預覽寶石／圖鑑數／最高關卡，確認後先覆蓋並重新載入",
-    "點樣搬去新連結：喺舊連結開遊戲 → 大廳「💾 存檔轉移」→ 產生存檔碼 → 複製；再開 GitHub 新連結 → 大廳「💾 存檔轉移」→ 貼上 → 預覽 → 確認匯入，進度即刻返晒嚟，唔使重新開始。朋友記得咁做！",
     "匯入安全：校驗失敗或者格式錯誤會顯示錯誤，唔會整壞現有存檔；匯入前自動備份目前存檔，之後可以一鍵還原備份；相容舊版本原始存檔格式。存檔碼等同帳號，唔好公開分享",
     "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友同 💎 寶石公式全部保留"
   ]},
@@ -3387,324 +3348,6 @@ $("resetBtn").addEventListener("click",function(){
   };
 });
 
-
-/* ---------- v2.9 存檔轉移（匯出／匯入存檔碼） ----------
-   舊連結存檔喺舊網站 localStorage，新連結（GitHub Pages）係新存檔：
-   匯出完整存檔（遊戲＋排行榜／好友身份）做一串存檔碼，貼去新連結匯入即可。
-   格式 MG29.<g|p>.<校驗>.<base64url>（g=gzip 壓縮、p=未壓縮後備）；
-   匯入接受舊版原始 JSON 存檔；校驗失敗／格式錯誤唔會郁現有存檔；
-   匯入前自動備份目前存檔，可一鍵還原。 */
-var BACKUP_KEY="monster-gacha-backup-v1";
-var pendingImport=null;
-function saveChecksum(str){
-  var h=0x811c9dc5;
-  for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}
-  return ("0000000"+h.toString(16)).slice(-8);
-}
-function bytesToB64url(bytes){
-  var bin="",CH=0x8000;
-  for(var i=0;i<bytes.length;i+=CH){
-    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
-  }
-  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-}
-function b64urlToBytes(s){
-  s=s.replace(/-/g,"+").replace(/_/g,"/");
-  while(s.length%4)s+="=";
-  var bin=atob(s),bytes=new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  return bytes;
-}
-function gzipBytes(bytes){
-  if(typeof CompressionStream==="undefined")return Promise.reject(new Error("no-gzip"));
-  var stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
-  return new Response(stream).arrayBuffer().then(function(buf){return new Uint8Array(buf)});
-}
-function gunzipBytes(bytes){
-  if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("no-gunzip"));
-  var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-  return new Response(stream).arrayBuffer().then(function(buf){return new Uint8Array(buf)});
-}
-function buildExportPayload(){
-  var socialData=null;
-  try{
-    if(typeof social!=="undefined"&&social&&social.playerId&&social.friendCode){
-      socialData={playerId:social.playerId,nickname:social.nickname,friendCode:social.friendCode,
-        peakStage:social.peakStage,lastSyncAt:0,lastHash:""};
-    }
-  }catch(e){}
-  return{
-    app:"monster-gacha-pokedex",
-    format:1,
-    version:typeof CURRENT_VERSION!=="undefined"?CURRENT_VERSION:"v3.2",
-    exportedAt:new Date().toISOString(),
-    game:state,
-    social:socialData
-  };
-}
-function encodeSaveCode(payload){
-  var json=JSON.stringify(payload);
-  var bytes=new TextEncoder().encode(json);
-  var sum=saveChecksum(json);
-  return gzipBytes(bytes).then(function(gz){
-    return "MG29.g."+sum+"."+bytesToB64url(gz);
-  },function(){
-    return "MG29.p."+sum+"."+bytesToB64url(bytes);
-  });
-}
-function normalizeImportedPayload(obj){
-  if(!obj||typeof obj!=="object"||Array.isArray(obj))throw new Error("bad-format");
-  var game=null,socialData=null,meta={};
-  if(obj.game&&typeof obj.game==="object"){game=obj.game;socialData=obj.social||null;
-    meta={version:obj.version||"",exportedAt:obj.exportedAt||""};}
-  else if(obj.state&&typeof obj.state==="object"){game=obj.state;socialData=obj.social||null}
-  else if(typeof obj.gems==="number"&&obj.owned&&typeof obj.owned==="object"){game=obj} /* 舊版原始存檔 JSON */
-  if(!game||typeof game!=="object"||Array.isArray(game))throw new Error("bad-format");
-  if(typeof game.gems!=="number"||!isFinite(game.gems)||game.gems<0)throw new Error("bad-format");
-  if(!game.owned||typeof game.owned!=="object"||Array.isArray(game.owned))throw new Error("bad-format");
-  if(socialData&&(!socialData.playerId||!socialData.friendCode))socialData=null;
-  return{game:game,social:socialData,meta:meta};
-}
-function decodeSaveCode(raw){
-  var text=String(raw||"").trim();
-  if(!text)throw new Error("empty");
-  if(text.length>3000000)throw new Error("too-large");
-  if(text.charAt(0)==="{"){ /* 舊版原始 JSON */
-    return Promise.resolve(normalizeImportedPayload(JSON.parse(text)));
-  }
-  var compact=text.replace(/\s+/g,"");
-  var m=compact.match(/^MG29\.([gp])\.([0-9a-f]{8})\.([A-Za-z0-9\-_]+)$/i);
-  var mode,sum,payload;
-  if(m){mode=m[1].toLowerCase();sum=m[2].toLowerCase();payload=m[3]}
-  else if(/^[A-Za-z0-9\-_+/=]+$/.test(compact)){mode="p";sum=null;payload=compact}
-  else throw new Error("bad-format");
-  var bytes;
-  try{bytes=b64urlToBytes(payload)}catch(e){throw new Error("bad-format")}
-  var toJson=function(b){return new TextDecoder().decode(b)};
-  var jsonPromise=mode==="g"?gunzipBytes(bytes).then(toJson):Promise.resolve(toJson(bytes));
-  return jsonPromise.then(function(json){
-    if(sum&&saveChecksum(json)!==sum)throw new Error("checksum");
-    return normalizeImportedPayload(JSON.parse(json));
-  }).catch(function(e){
-    if(e.message==="checksum"||e.message==="bad-format")throw e;
-    throw new Error("bad-format");
-  });
-}
-function savePreviewStats(game){
-  var owned=game.owned&&typeof game.owned==="object"?Object.keys(game.owned).filter(function(id){return BY_ID[id]}).length:0;
-  var shiny=game.shiny&&typeof game.shiny==="object"
-    ?Object.keys(game.shiny).filter(function(id){return BY_ID[id]&&game.shiny[id]>0}).length:0;
-  return{
-    gems:Math.max(0,Math.floor(+game.gems)||0),
-    candy:Math.max(0,Math.floor(+game.candy)||0),
-    dex:owned,shiny:shiny,
-    maxStage:Math.max(1,Math.floor(+game.maxStage)||Math.floor(+game.stage)||1),
-    team:Array.isArray(game.team)?game.team.filter(function(id){return BY_ID[id]}).length:0,
-    gear:Array.isArray(game.gear)?game.gear.length:0,
-    pulls:Math.max(0,Math.floor(+game.totalPulls)||0)
-  };
-}
-function savePreviewHTML(parsed){
-  var st=savePreviewStats(parsed.game);
-  var when="";
-  if(parsed.meta&&parsed.meta.exportedAt){
-    var d=new Date(parsed.meta.exportedAt);
-    if(!isNaN(d))when=" · 匯出於 "+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+" "+syncTimeTextSafe(d.getTime());
-  }
-  return "✅ 存檔碼有效"+(parsed.meta&&parsed.meta.version?"（"+esc(parsed.meta.version)+"）":"")+when+"<br>"+
-    "💎 寶石 <b>"+fmt(st.gems)+"</b> · 🍬 糖果 <b>"+fmt(st.candy)+"</b> · 📖 圖鑑 <b>"+st.dex+" / "+TOTAL+"</b> · ✨ 色違 <b>"+st.shiny+"</b><br>"+
-    "🏁 最高關卡 <b>第 "+fmt(st.maxStage)+" 關</b> · 👥 出戰隊伍 <b>"+st.team+" 隻</b> · 🎒 裝備 <b>"+fmt(st.gear)+" 件</b> · 🎴 累計抽卡 <b>"+fmt(st.pulls)+" 次</b>"+
-    (parsed.social
-      ?"<br>🏆 排行榜身份：「"+esc(parsed.social.nickname||"")+"」（"+esc(parsed.social.friendCode)+"）會一齊轉移，好友同借精靈保留"
-      :"<br>🏆 呢個存檔碼無排行榜身份，匯入後保留目前連結嘅身份（如有）");
-}
-function syncTimeTextSafe(ts){
-  var d=new Date(ts);
-  function p(n){return (n<10?"0":"")+n}
-  return p(d.getHours())+":"+p(d.getMinutes());
-}
-function readBackup(){
-  try{
-    var raw=localStorage.getItem(BACKUP_KEY);
-    if(!raw)return null;
-    var b=JSON.parse(raw);
-    return b&&typeof b==="object"&&typeof b.game==="string"?b:null;
-  }catch(e){return null}
-}
-function writeBackup(){
-  var backup={
-    at:new Date().toISOString(),
-    game:localStorage.getItem(SAVE_KEY),
-    social:localStorage.getItem(typeof SOCIAL_KEY!=="undefined"?SOCIAL_KEY:"monster-gacha-social-v1")
-  };
-  localStorage.setItem(BACKUP_KEY,JSON.stringify(backup));
-  return backup;
-}
-function renderBackupMeta(){
-  var meta=$("backupMeta"),btn=$("restoreBackupBtn");
-  if(!meta||!btn)return;
-  var b=readBackup();
-  if(!b){
-    meta.textContent="未有備份：匯入存檔碼之前會自動備份目前存檔，之後可以喺度還原。";
-    btn.disabled=true;
-    return;
-  }
-  var d=new Date(b.at),statsText="";
-  try{
-    var st=savePreviewStats(JSON.parse(b.game));
-    statsText="（💎 "+fmt(st.gems)+" · 📖 "+st.dex+"/"+TOTAL+" · 🏁 第 "+fmt(st.maxStage)+" 關）";
-  }catch(e){}
-  meta.textContent="🛟 已備份目前存檔："+(isNaN(d)?"":d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+" "+syncTimeTextSafe(d.getTime()))+statsText;
-  btn.disabled=false;
-}
-function copyTextToClipboard(text,okMsg){
-  function done(){toast(okMsg)}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,function(){fallbackCopyText(text,done)});
-  }else fallbackCopyText(text,done);
-}
-function fallbackCopyText(text,done){
-  try{
-    var ta=document.createElement("textarea");
-    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
-    document.body.appendChild(ta);ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);done();
-  }catch(e){toast("複製唔到，請長按存檔碼手動複製")}
-}
-function exportSaveCode(){
-  save(); /* 確保最新進度已寫入 */
-  var btn=$("exportBtn");
-  if(btn)btn.disabled=true;
-  encodeSaveCode(buildExportPayload()).then(function(code){
-    var ta=$("exportCode");
-    ta.value=code;
-    $("exportMeta").textContent="存檔碼長度："+fmt(code.length)+" 字元 · 包含完整遊戲存檔"+(buildExportPayload().social?"＋排行榜／好友身份":"")+"。貼去新連結「匯入」即可，唔好公開分享（等同你嘅帳號）。";
-    $("copyExportBtn").disabled=false;
-    $("downloadExportBtn").disabled=false;
-    if(btn)btn.disabled=false;
-    sCatch();
-    toast("💾 存檔碼已產生（"+fmt(code.length)+" 字元），㩒「複製存檔碼」啦");
-  }).catch(function(){
-    if(btn)btn.disabled=false;
-    toast("⚠️ 產生存檔碼失敗，稍後再試");
-  });
-}
-function previewImportCode(){
-  var raw=$("importCode").value;
-  var box=$("importPreview"),confirmBtn=$("confirmImportBtn");
-  pendingImport=null;
-  confirmBtn.disabled=true;
-  if(!String(raw||"").trim()){
-    box.innerHTML="貼上存檔碼之後㩒「預覽」，確認內容先匯入。";
-    return Promise.resolve(false);
-  }
-  box.innerHTML="🔄 檢查存檔碼中……";
-  return decodeSaveCode(raw).then(function(parsed){
-    pendingImport=parsed;
-    box.innerHTML=savePreviewHTML(parsed)+"<br>⚠️ 匯入會覆蓋目前存檔（匯入前自動備份，可還原）。";
-    confirmBtn.disabled=false;
-    return true;
-  }).catch(function(e){
-    var msg=e.message==="checksum"
-      ?"❌ 校驗失敗：存檔碼可能複製漏咗或者改過，請重新完整複製再試。現有存檔無受影響。"
-      :e.message==="too-large"
-        ?"❌ 存檔碼太長，唔似係呢個遊戲嘅存檔碼。現有存檔無受影響。"
-        :"❌ 讀唔到呢個存檔碼：格式唔啱或者內容損壞，請確認完整貼上。現有存檔無受影響。";
-    box.innerHTML=msg;
-    return false;
-  });
-}
-function applyImportedSave(parsed){
-  writeBackup(); /* 匯入前自動備份目前存檔 */
-  localStorage.setItem(SAVE_KEY,JSON.stringify(parsed.game));
-  if(parsed.social){
-    localStorage.setItem(typeof SOCIAL_KEY!=="undefined"?SOCIAL_KEY:"monster-gacha-social-v1",
-      JSON.stringify(parsed.social));
-  }
-  toast("💾 匯入成功，重新載入中……");
-  setTimeout(function(){location.reload()},450);
-}
-function confirmImportSave(){
-  if(!pendingImport){previewImportCode();return}
-  var st=savePreviewStats(pendingImport.game);
-  sClick();
-  openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
-    '<h2 style="margin:4px 0 0;font-size:25px">💾 確認匯入存檔？</h2>'+
-    '<p class="detail-desc">將會覆蓋目前存檔，換成存檔碼入面嘅進度：💎 '+fmt(st.gems)+' · 📖 圖鑑 '+st.dex+'/'+TOTAL+
-    ' · 🏁 最高第 '+fmt(st.maxStage)+' 關。匯入前會自動備份目前存檔，之後可以喺「存檔轉移」還原。</p>'+
-    '<div class="confirm-actions"><button data-close>取消</button><button class="yes" id="doImportBtn">確認匯入並重新載入</button></div>');
-  bindModalCommon();
-  $("doImportBtn").onclick=function(){
-    try{applyImportedSave(pendingImport)}
-    catch(e){closeModal();toast("⚠️ 匯入失敗，現有存檔無受影響")}
-  };
-}
-function confirmRestoreBackup(){
-  var b=readBackup();
-  if(!b){toast("未有備份可以還原");return}
-  var statsText="";
-  try{
-    var st=savePreviewStats(JSON.parse(b.game));
-    statsText="💎 "+fmt(st.gems)+" · 📖 圖鑑 "+st.dex+"/"+TOTAL+" · 🏁 最高第 "+fmt(st.maxStage)+" 關";
-  }catch(e){}
-  sClick();
-  openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
-    '<h2 style="margin:4px 0 0;font-size:25px">🛟 還原備份存檔？</h2>'+
-    '<p class="detail-desc">將會用備份（'+esc(statsText)+'）覆蓋目前存檔；目前存檔會先變成新備份，之後可以再還原返。</p>'+
-    '<div class="confirm-actions"><button data-close>取消</button><button class="yes" id="doRestoreBtn">確認還原並重新載入</button></div>');
-  bindModalCommon();
-  $("doRestoreBtn").onclick=function(){
-    try{
-      var current={at:new Date().toISOString(),
-        game:localStorage.getItem(SAVE_KEY),
-        social:localStorage.getItem(typeof SOCIAL_KEY!=="undefined"?SOCIAL_KEY:"monster-gacha-social-v1")};
-      localStorage.setItem(SAVE_KEY,b.game);
-      if(b.social)localStorage.setItem(typeof SOCIAL_KEY!=="undefined"?SOCIAL_KEY:"monster-gacha-social-v1",b.social);
-      localStorage.setItem(BACKUP_KEY,JSON.stringify(current));
-      toast("🛟 已還原備份，重新載入中……");
-      setTimeout(function(){location.reload()},450);
-    }catch(e){closeModal();toast("⚠️ 還原失敗，現有存檔無受影響")}
-  };
-}
-function initSaveTransfer(){
-  if(!$("transferCard"))return;
-  var gotoBtn=$("gotoTransferBtn");
-  if(gotoBtn)gotoBtn.addEventListener("click",function(){
-    sClick();
-    $("transferHead").scrollIntoView({behavior:"smooth",block:"start"});
-  });
-  renderBackupMeta();
-  $("exportBtn").addEventListener("click",function(){sClick();exportSaveCode()});
-  $("copyExportBtn").addEventListener("click",function(){
-    sClick();
-    var code=$("exportCode").value;
-    if(!code){toast("先㩒「產生存檔碼」啦");return}
-    copyTextToClipboard(code,"📋 存檔碼已複製，貼去新連結匯入啦！");
-  });
-  $("downloadExportBtn").addEventListener("click",function(){
-    sClick();
-    var code=$("exportCode").value;
-    if(!code){toast("先㩒「產生存檔碼」啦");return}
-    try{
-      var blob=new Blob([code],{type:"text/plain;charset=utf-8"});
-      var a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);
-      a.download="monster-gacha-save-code.txt";
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-      toast("⬇️ 存檔碼檔案已下載");
-    }catch(e){toast("下載唔到，請用複製存檔碼")}
-  });
-  $("previewImportBtn").addEventListener("click",function(){sClick();previewImportCode()});
-  $("confirmImportBtn").addEventListener("click",confirmImportSave);
-  $("restoreBackupBtn").addEventListener("click",confirmRestoreBackup);
-  var importTimer=null;
-  $("importCode").addEventListener("input",function(){
-    clearTimeout(importTimer);
-    importTimer=setTimeout(previewImportCode,600);
-  });
-}
 
 /* ---------- v1.9 裝備系統 ---------- */
 var GEAR_SLOTS=[
@@ -6260,7 +5903,6 @@ B.speed=state.battleSpeed; B.auto=state.autoAdvance;
 $("dexType").innerHTML='<option value="">全部屬性</option>'+ALL_TYPES.map(function(t){return '<option value="'+t+'">'+t+'屬性</option>'}).join("");
 renderAll();
 initSocial(); /* v2.6 排行榜＋好友 */
-initSaveTransfer(); /* v2.9 存檔轉移 */
 renderFeatured();
 renderPoolStrip();
 featuredTimer=setInterval(function(){

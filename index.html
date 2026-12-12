@@ -777,6 +777,44 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 .friend-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
 .friend-actions .soc-btn{padding:7px 14px;font-size:15px}
 .soc-sec-title{margin:18px 2px 0;font-size:19px;text-shadow:2px 2px 0 #000}
+/* ===== v2.9 存檔轉移 ===== */
+.transfer-card{border:4px solid #05081a;border-radius:18px;padding:14px;background:linear-gradient(150deg,rgba(34,197,94,.34),rgba(14,165,233,.30) 55%,rgba(124,58,237,.34));box-shadow:0 5px 0 #05081a}
+.transfer-card h3{margin:14px 0 6px;font-size:19px;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.transfer-card h3:first-child{margin-top:0}
+.transfer-card p{margin:0;color:#dbeafe;font-size:14.5px;line-height:1.6}
+.transfer-card p b{color:#fde68a}
+.transfer-code{width:100%;min-height:74px;margin-top:10px;border:3px solid #05081a;border-radius:13px;padding:10px 12px;font:inherit;font-size:12.5px;line-height:1.45;color:var(--ink);background:#fff;box-shadow:inset 0 3px 0 rgba(0,0,0,.10);word-break:break-all;resize:vertical}
+.transfer-code:focus{outline:3px solid var(--gold);outline-offset:1px}
+.transfer-meta{margin-top:8px;font-size:13.5px;color:#dbeafe;line-height:1.55;overflow-wrap:anywhere}
+.transfer-meta b{color:#fde68a}
+.transfer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.transfer-actions .soc-btn{padding:9px 15px;font-size:15.5px}
+/* ===== v2.9 好友借精靈 ===== */
+.loan-grid{display:grid;gap:9px;margin-top:11px}
+.loan-grid label{font-size:14px;color:#dbeafe;display:grid;gap:5px}
+.loan-select{width:100%;min-width:0;border:3px solid #05081a;border-radius:13px;padding:11px 10px;font:inherit;font-size:16px;color:var(--ink);background:#fff;box-shadow:inset 0 3px 0 rgba(0,0,0,.10)}
+.loan-select:focus{outline:3px solid var(--gold);outline-offset:1px}
+.loan-counts{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.loan-counts span{background:rgba(5,8,26,.58);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 11px;font-size:13.5px;color:#e0e7ff}
+.loan-counts b{color:var(--gold)}
+.loan-row{display:grid;grid-template-columns:64px 1fr;gap:11px;align-items:start;border:3px solid #05081a;border-radius:16px;padding:11px 12px;background:rgba(255,255,255,.09);box-shadow:0 4px 0 #05081a}
+.loan-row.ended{opacity:.62;filter:grayscale(.35)}
+.loan-row.joined{outline:3px solid #4ade80;outline-offset:-6px;background:linear-gradient(120deg,rgba(74,222,128,.30),rgba(56,189,248,.22))}
+.loan-img{width:64px;height:64px;object-fit:contain;background:rgba(5,8,26,.55);border:2px solid rgba(255,255,255,.4);border-radius:14px;padding:3px}
+.loan-name{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.loan-sub{margin-top:2px;font-size:13.5px;color:#c7d2fe;line-height:1.5;overflow-wrap:anywhere}
+.loan-sub b{color:#fde68a}
+.borrow-badge{display:inline-block;background:linear-gradient(#86efac,#22c55e);color:#052e16;border:2px solid #05081a;border-radius:8px;padding:0 8px;font-size:12.5px;line-height:1.7;vertical-align:2px;margin-left:6px}
+.loan-status{display:inline-block;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:0 9px;font-size:12.5px;line-height:1.7;background:rgba(5,8,26,.55);color:#e0e7ff}
+.loan-status.active{border-color:#4ade80;color:#bbf7d0}
+.loan-status.expired{border-color:#f87171;color:#fecaca}
+.unit .borrow-badge{margin-left:0;font-size:11px;padding:0 6px;line-height:1.6}
+.side.allies .unit.slot4{grid-column:1/-1;grid-row:3;transform:none;border-color:#4ade80;background:rgba(5,46,22,.55)}
+.side.allies .unit.slot4 img{width:50px;height:50px}
+.team-card.borrowed-card{cursor:default}
+.borrowed-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.borrowed-actions button{border:3px solid #05081a;border-radius:11px;padding:6px 12px;font-size:14px;box-shadow:0 3px 0 #05081a;background:#fff;color:var(--ink)}
+.borrowed-actions button.go{background:linear-gradient(#86efac,#22c55e);color:#052e16}
 .soc-sec-title span{font-size:13.5px;color:var(--muted);text-shadow:none}
 @media (max-width:380px){
   .soc-stats{grid-template-columns:repeat(2,1fr)}
@@ -1105,8 +1143,8 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>💎 寶石大放送：打關卡賺多啲 · 🏆 全球排行榜＋好友</small></span>
-        <span class="cl-ver" id="changelogVersion">v2.7</span>
+        <span class="cl-main">更新日誌<small>🤝 好友借精靈 · 💾 存檔轉移搬去新連結</small></span>
+        <span class="cl-ver" id="changelogVersion">v2.9</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
@@ -1119,8 +1157,15 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" data-goto="rank" aria-label="前往全球排行榜與好友" style="background:linear-gradient(120deg,#ddd6fe,#a78bfa 55%,#7c3aed);color:#2e1065">
         <span class="cl-ico" aria-hidden="true">🏆</span>
-        <span class="cl-main">全球排行榜 · 好友<small style="color:#4c1d95">入暱稱上榜 · 好友編號加朋友 · 同朋友鬥排名</small></span>
-        <span class="cl-ver">v2.7</span>
+        <span class="cl-main">全球排行榜 · 好友 · 借精靈<small style="color:#4c1d95">入暱稱上榜 · 加朋友 · 借精靈打關卡 24 小時</small></span>
+        <span class="cl-ver">v2.9</span>
+        <span class="cl-arrow" aria-hidden="true">›</span>
+      </button>
+
+      <button class="changelog-btn" id="gotoTransferBtn" aria-label="前往存檔轉移，匯出或匯入存檔碼" style="background:linear-gradient(120deg,#bbf7d0,#4ade80 55%,#16a34a);color:#052e16">
+        <span class="cl-ico" aria-hidden="true">💾</span>
+        <span class="cl-main">存檔轉移<small style="color:#14532d">舊連結匯出存檔碼 · 新連結匯入，進度同好友一齊搬</small></span>
+        <span class="cl-ver">v2.9</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
@@ -1163,6 +1208,31 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <div class="section-head"><h2>本期精選</h2><span>點圖鑑查看全部 1025 隻</span></div>
       <div class="pool-strip" id="poolStrip"></div>
+
+      <div class="section-head" id="transferHead"><h2>💾 存檔轉移</h2><span>搬去新連結唔使重新開始</span></div>
+      <div class="transfer-card" id="transferCard">
+        <p>存檔存喺<b>目前網站</b>嘅裝置空間，換連結（例如由舊連結搬去 GitHub 新連結）會變新存檔。喺舊連結<b>匯出存檔碼</b>，再去新連結<b>貼上匯入</b>，寶石、圖鑑、裝備、訓練家、關卡進度，連排行榜／好友身份同借精靈都會一齊搬過去。</p>
+        <h3>📤 匯出存檔碼</h3>
+        <div class="transfer-actions">
+          <button class="soc-btn green" id="exportBtn">💾 產生存檔碼</button>
+          <button class="soc-btn blue" id="copyExportBtn" disabled>📋 複製存檔碼</button>
+          <button class="soc-btn ghost" id="downloadExportBtn" disabled>⬇️ 下載檔案</button>
+        </div>
+        <textarea class="transfer-code" id="exportCode" readonly placeholder="㩒「產生存檔碼」之後，完整存檔碼會顯示喺度" aria-label="匯出存檔碼"></textarea>
+        <div class="transfer-meta" id="exportMeta">存檔碼經壓縮同校驗，長度會喺產生後顯示。存檔碼等同你嘅帳號，唔好公開分享。</div>
+        <h3>📥 匯入存檔碼</h3>
+        <textarea class="transfer-code" id="importCode" placeholder="喺度貼上由舊連結複製嘅存檔碼（亦接受舊版原始存檔 JSON）" aria-label="貼上存檔碼匯入"></textarea>
+        <div class="transfer-actions">
+          <button class="soc-btn blue" id="previewImportBtn">🔍 預覽存檔</button>
+          <button class="soc-btn" id="confirmImportBtn" disabled>💾 確認匯入</button>
+        </div>
+        <div class="transfer-meta" id="importPreview">貼上存檔碼之後會自動預覽寶石／圖鑑／最高關卡，確認先匯入；匯入前自動備份目前存檔。</div>
+        <h3>🛟 備份還原</h3>
+        <div class="transfer-meta" id="backupMeta">未有備份。</div>
+        <div class="transfer-actions">
+          <button class="soc-btn ghost" id="restoreBackupBtn" disabled>↩️ 還原備份存檔</button>
+        </div>
+      </div>
     </section>
 
     <!-- Pokedex -->
@@ -1239,7 +1309,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
       </div>
 
       <div class="subview active" id="sub-fight">
-        <div class="section-head" style="margin-top:2px"><h2>出戰隊伍</h2><span>🛡️ 前排 2 格＋🏹 後排 2 格 · 點精靈開裝備欄</span></div>
+        <div class="section-head" style="margin-top:2px"><h2>出戰隊伍</h2><span>🛡️ 前排 2 格＋🏹 後排 2 格＋🤝 借用位 · 點精靈開裝備欄</span></div>
         <div class="team-rows" id="teamSlots"></div>
         <div class="power-banner"><span>⚔️ 隊伍總戰力 CP</span><b id="teamPower">0</b></div>
         <div class="mythic-set-banner" id="mythicSetBanner" aria-live="polite">🌈 神話套裝：同一隻精靈穿齊 4 件神話裝備，全隊 ATK／HP +15%</div>
@@ -1247,7 +1317,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
           <button id="bestFormationBtn">✨ 一鍵最佳站位</button>
           <button id="swapModeBtn" aria-pressed="false">🔀 交換站位</button>
         </div>
-        <p class="formation-hint" id="formationHint">🛡️ <b>前排</b>（位置 1–2）企近敵方、優先承傷，建議坦克／全能；🏹 <b>後排</b>（位置 3–4）受傷 -20%，輸出定位喺後排傷害 +10%，建議輸出／高速連擊／輔助。㩒「🔀 交換站位」再點兩隻精靈即可交換，站位會自動存檔。</p>
+        <p class="formation-hint" id="formationHint">🛡️ <b>前排</b>（位置 1–2）企近敵方、優先承傷，建議坦克／全能；🏹 <b>後排</b>（位置 3–4）受傷 -20%，輸出定位喺後排傷害 +10%，建議輸出／高速連擊／輔助。㩒「🔀 交換站位」再點兩隻精靈即可交換，站位會自動存檔。🤝 向好友借入嘅精靈會企第 5 位「借用位」一齊出戰（24 小時，到期自動歸還），可以喺借用位卡切換前／後排。</p>
 
         <div class="stage-bar">
           <button class="stage-nav" id="stagePrev" aria-label="上一關">◀</button>
@@ -1425,6 +1495,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
         </div>
         <div id="friendRequests"></div>
         <div id="friendList"></div>
+        <div id="loanBox"></div>
       </div>
 
       <div id="socialFriendRank" hidden>
@@ -1437,7 +1508,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
       </div>
 
       <div class="dialogue" style="margin-top:18px">
-        <p>排行榜只會上傳你嘅暱稱、最高關卡、隊伍 CP、圖鑑／色違收集、出戰訓練家同出戰隊伍，唔會上傳電郵或者其他個人資料。通關、抽卡、換隊之後會自動同步；離線或者伺服器暫時連唔到都唔緊要，遊戲照常玩，之後㩒「🔄 立即同步」就得。</p><span class="tri"></span>
+        <p>排行榜只會上傳你嘅暱稱、最高關卡、隊伍 CP、圖鑑／色違收集、出戰訓練家同出戰隊伍；借精靈會上傳你揀選精靈嘅等級／合成／裝備數值快照畀借入嘅好友用。唔會上傳電郵或者其他個人資料。通關、抽卡、換隊之後會自動同步；離線或者伺服器暫時連唔到都唔緊要，遊戲照常玩，之後㩒「🔄 立即同步」就得。</p><span class="tri"></span>
       </div>
     </section>
   </main>
@@ -1527,7 +1598,7 @@ var SHINY_RATE=0.02; /* 每一抽獨立 2% 色違，與稀有度機率互不影�
 /* ---------- State ---------- */
 var SAVE_KEY="monster-gacha-pokedex-v1";
 var state=freshState();
-function freshState(){return{gems:3000,candy:0,owned:{},shiny:{},team:[],sound:true,totalPulls:0,gear:[],forge:0,equip:{},stage:1,maxStage:1,battleSpeed:1,autoAdvance:false,fusionMigrated:true,trainers:{unlocked:{},levels:{},active:null,shards:{},pulls:0,pity:0},trainerAuto:true}}
+function freshState(){return{gems:3000,candy:0,owned:{},shiny:{},team:[],sound:true,totalPulls:0,gear:[],forge:0,equip:{},stage:1,maxStage:1,battleSpeed:1,autoAdvance:false,fusionMigrated:true,trainers:{unlocked:{},levels:{},active:null,shards:{},pulls:0,pity:0},trainerAuto:true,borrowedLoan:null}}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){} if(typeof scheduleSocialSync==="function")scheduleSocialSync()} /* v2.6 通關／抽卡／換隊後自動同步排行榜（debounce） */
 function load(){
   var hadValidSave=false;
@@ -1554,6 +1625,7 @@ function load(){
   sanitizeFusion(); /* v2.2 合成向後相容：舊存檔補 +0 並按擁有數一次過換算材料 */
   sanitizeGearState(); /* v1.9 裝備/關卡欄位向後相容：舊存檔自動補空裝備資料，唔重置任何進度 */
   sanitizeTrainers(); /* v2.5 訓練家召喚向後相容：舊存檔已擁有／出戰／等級全部保留唔收回；新存檔無訓練家，要召喚先有 */
+  state.borrowedLoan=sanitizeBorrowedLoan(state.borrowedLoan); /* v2.9 借用位：舊存檔無此欄位補 null，已到期自動移除 */
   if(hadValidSave)save(); /* 將遷移旗標與材料即時寫回，避免重開頁面重複換算 */
 }
 function ownedCount(){return Object.keys(state.owned).length}
@@ -2153,10 +2225,11 @@ var MAX_FUSION=5,FUSION_RATE=0.12,modalContext=null;
 function fusionOf(id){var e=entry(id);return e?Math.min(MAX_FUSION,Math.max(0,Math.floor(e.fusion)||0)):0}
 function fusionMatsOf(id){var e=entry(id);return e?Math.max(0,Math.floor(e.fusionMats)||0):0}
 function fusionMult(fusion){return Math.pow(1+FUSION_RATE,Math.min(MAX_FUSION,Math.max(0,fusion||0)))}
-function fusionBadgeHTML(id){
-  var f=fusionOf(id);
+function fusionBadgeHTMLFor(f){
+  f=Math.min(MAX_FUSION,Math.max(0,Math.floor(f)||0));
   return '<span class="fusion-badge'+(f>=MAX_FUSION?" max":"")+'" aria-label="合成等級 +'+f+'">🔮 '+(f>=MAX_FUSION?"MAX +5":"+"+f)+'</span>';
 }
+function fusionBadgeHTML(id){return fusionBadgeHTMLFor(fusionOf(id))}
 function fusionSpeciesCount(minFusion){
   return Object.keys(state.owned||{}).filter(function(id){return BY_ID[id]&&fusionOf(id)>=minFusion}).length;
 }
@@ -2626,9 +2699,26 @@ function renderBag(){
       slots.push('<button class="team-card empty" data-team-slot="'+i+'" aria-label="揀精靈上'+rowLabel(rowOfSlot(i))+'"><span style="font-size:26px">＋<div style="font-size:13.5px">空位 · '+rowLabel(rowOfSlot(i))+'（位置 '+(i+1)+'）<br>點按揀精靈'+(rowOfSlot(i)==="front"?"（建議坦克／全能）":"（建議輸出／高速／輔助）")+'</div></span></button>');
     }
   }
+  var bl=typeof activeBorrowed==="function"?activeBorrowed():null;
+  var borrowedHTML;
+  if(bl){
+    var bp=bl.pokemon,bm=BY_ID[bp.id];
+    borrowedHTML='<div class="team-card borrowed-card '+bm.rarity+(bp.shiny?" shiny-owned":"")+'" aria-label="借用位 '+(bp.shiny?"色違":"")+esc(bm.name)+'">'+
+      '<img src="'+animFor(bp.id,bp.shiny)+'" alt="'+(bp.shiny?"色違":"")+esc(bm.name)+'"'+imgOnErr(bp.id,bp.shiny,"anim")+'>'+
+      '<span><span class="tc-name">'+(bp.shiny?"✨ ":"")+esc(bm.name)+' <span style="color:#fde68a;font-size:12.5px">'+bm.rarity+'</span><span class="borrow-badge">借</span></span><br>'+
+      '<span class="tc-role">'+esc(bp.roleName||"")+'</span> <span class="suggest-tag '+(bl.row==="front"?"front":"")+'">'+rowLabel(bl.row)+'</span>'+
+      '<span class="tc-stats" style="display:block"><span class="lv-badge">Lv.'+bp.level+'</span> '+fusionBadgeHTMLFor(bp.fusion)+(bp.stars?" ★"+bp.stars:"")+' CP <b>'+fmt(bp.cp)+'</b><br>ATK <b>'+fmt(bp.stats.atk)+'</b> · HP <b>'+fmt(bp.stats.hp)+'</b> · SPD <b>'+bp.stats.spdStat+'</b></span>'+
+      '<span class="tc-stats" style="display:block">🤝 由「'+esc(bl.lenderName||"好友")+'」借入 · ⏳ 剩 '+loanRemainingText(bl.expiresAt)+'</span>'+
+      '<span class="borrowed-actions"><button data-borrow-row-toggle>🔀 移到'+(bl.row==="front"?"🏹 後排":"🛡️ 前排")+'</button>'+
+      '<button data-borrow-remove>移出借用位</button></span></span></div>';
+  }else{
+    borrowedHTML='<div class="team-card empty" style="place-items:center;text-align:center;display:grid;grid-template-columns:1fr"><span style="font-size:15px">🤝 借用位（第 5 位）<div style="font-size:13px;margin:4px 0 8px">向好友借入精靈，24 小時內同你隊伍一齊打關卡</div>'+
+      '<span class="borrowed-actions" style="justify-content:center"><button class="go" data-goto-loans>👥 去好友頁借精靈</button></span></span></div>';
+  }
   $("teamSlots").innerHTML=
     '<div class="row-group front"><div class="row-head">🛡️ 前排 <small>位置 1–2 · 近敵方 · 優先承傷 · 建議坦克／全能</small></div><div class="team-cards">'+slots[0]+slots[1]+'</div></div>'+
-    '<div class="row-group back"><div class="row-head">🏹 後排 <small>位置 3–4 · 受傷 -20% · 輸出傷害 +10% · 建議輸出／高速連擊／輔助</small></div><div class="team-cards">'+slots[2]+slots[3]+'</div></div>';
+    '<div class="row-group back"><div class="row-head">🏹 後排 <small>位置 3–4 · 受傷 -20% · 輸出傷害 +10% · 建議輸出／高速連擊／輔助</small></div><div class="team-cards">'+slots[2]+slots[3]+'</div></div>'+
+    '<div class="row-group" style="border-color:rgba(74,222,128,.6);background:rgba(74,222,128,.07)"><div class="row-head">🤝 借用位 <small>第 5 位 · 好友借入 · 24 小時到期自動歸還</small></div><div class="team-cards" style="grid-template-columns:1fr">'+borrowedHTML+'</div></div>';
   var swapBtn=$("swapModeBtn");
   if(swapBtn){swapBtn.classList.toggle("on",swapMode);swapBtn.setAttribute("aria-pressed",swapMode);
     swapBtn.textContent=swapMode?(swapFirst>=0?"🔀 已揀一隻，點另一隻交換":"🔀 交換中：點兩隻精靈"):"🔀 交換站位"}
@@ -2974,6 +3064,9 @@ document.addEventListener("click",function(e){
   if(trUp){upgradeTrainer(trUp.dataset.trainerUp);return}
   var fusionBtn=e.target.closest("[data-fusion-action]");
   if(fusionBtn){performFusion(Number(fusionBtn.dataset.fusionId),fusionBtn.dataset.fusionAction,fusionBtn);return}
+  if(e.target.closest("[data-borrow-row-toggle]")){toggleBorrowedRow();return}
+  if(e.target.closest("[data-borrow-remove]")){removeBorrowedFromTeam(true);return}
+  if(e.target.closest("[data-goto-loans]")){sClick();switchView("rank");switchSocialTab("friends");return}
   var gotoBtn=e.target.closest("[data-goto]");
   if(gotoBtn){sClick();switchView(gotoBtn.dataset.goto);return}
   var gearBtn=e.target.closest("[data-gear]");
@@ -3069,6 +3162,17 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加喺陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v2.9",date:"2026-12-13",title:"🤝 好友借精靈＋💾 存檔轉移登場",items:[
+    "新增好友借精靈：喺「🏆 排行榜／好友」嘅「👥 好友」頁揀已接受好友，再揀自己已擁有精靈（顯示稀有度／Lv／合成／✨色違／CP），一鍵借出 24 小時；借出者自己照用唔受影響，唔會扣精靈，借出時嘅等級、合成、星級、裝備同戰鬥數值會做快照畀對方用",
+    "借用限制：同時最多借出 3 隻、借入 3 隻；同一隻精靈同一時間只可借畀一位好友；只可借畀已接受好友，借出前會即時檢查對方借入名額",
+    "借入列表顯示借出者暱稱、精靈、CP／ATK／HP 同剩餘時間；一鍵加入隊伍第 5 位「🤝 借用位」同自己 4 隻一齊打關卡，實際用快照數值同定位出戰，名牌有綠色「借」徽章，借用位卡可以切換前排／後排（前排承傷、後排受傷 -20% 照舊生效），借入精靈唔會拎 EXP、唔計入排行榜 CP",
+    "借出列表顯示借畀邊個同剩餘時間，可以隨時收回；借入者亦可以提早歸還。24 小時到期自動歸還、借用位自動移除，列表會顯示「已到期」；提早歸還／被收回都會即時移出借用位",
+    "離線或者伺服器暫時連唔到時，借精靈區會顯示錯誤同重試掣，抽卡、戰鬥、圖鑑照常玩；借用位選擇會存檔，重新開遊戲未到期會自動保留",
+    "💾 新增存檔轉移（抽卡大廳「💾 存檔轉移」）：一鍵匯出完整存檔碼（經壓縮＋校驗，顯示長度，可複製或下載檔案），內容包括寶石、圖鑑、色違、Level、合成、裝備、訓練家、關卡進度，連排行榜／好友身份同借精靈一齊搬；匯入時貼上存檔碼會先預覽寶石／圖鑑數／最高關卡，確認後先覆蓋並重新載入",
+    "點樣搬去新連結：喺舊連結開遊戲 → 大廳「💾 存檔轉移」→ 產生存檔碼 → 複製；再開 GitHub 新連結 → 大廳「💾 存檔轉移」→ 貼上 → 預覽 → 確認匯入，進度即刻返晒嚟，唔使重新開始。朋友記得咁做！",
+    "匯入安全：校驗失敗或者格式錯誤會顯示錯誤，唔會整壞現有存檔；匯入前自動備份目前存檔，之後可以一鍵還原備份；相容舊版本原始存檔格式。存檔碼等同帳號，唔好公開分享",
+    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友同 💎 寶石公式全部保留"
+  ]},
   {version:"v2.7",date:"2026-12-13",title:"💎 寶石大放送：打關卡賺多啲",items:[
     "💎 對戰寶石粒數大幅加碼（約舊公式 3 倍）：每波勝利 💎 50＋關卡×15（第 1 關 65、第 10 關 200、第 50 關 800）；👑 Boss 波 💎 500＋關卡×150（第 5 關 1,250、第 50 關 8,000）；🎉 首次通關新關卡額外 💎 300＋關卡×50（第 1 關 350、第 50 關 2,800）",
     "免費寶石維持取消、已有寶石全部保留；裝備詞條寶石掉落同訓練家被動寶石加成照舊喺新公式之上疊加，糖果／EXP／裝備掉落維持不變",
@@ -3248,6 +3352,325 @@ $("resetBtn").addEventListener("click",function(){
   };
 });
 
+
+/* ---------- v2.9 存檔轉移（匯出／匯入存檔碼） ----------
+   舊連結存檔喺舊網站 localStorage，新連結（GitHub Pages）係新存檔：
+   匯出完整存檔（遊戲＋排行榜／好友身份）做一串存檔碼，貼去新連結匯入即可。
+   格式 MG29.<g|p>.<校驗>.<base64url>（g=gzip 壓縮、p=未壓縮後備）；
+   匯入接受舊版原始 JSON 存檔；校驗失敗／格式錯誤唔會郁現有存檔；
+   匯入前自動備份目前存檔，可一鍵還原。 */
+var BACKUP_KEY="monster-gacha-backup-v1";
+var pendingImport=null;
+function saveChecksum(str){
+  var h=0x811c9dc5;
+  for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}
+  return ("0000000"+h.toString(16)).slice(-8);
+}
+function bytesToB64url(bytes){
+  var bin="",CH=0x8000;
+  for(var i=0;i<bytes.length;i+=CH){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  }
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64urlToBytes(s){
+  s=s.replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4)s+="=";
+  var bin=atob(s),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+function gzipBytes(bytes){
+  if(typeof CompressionStream==="undefined")return Promise.reject(new Error("no-gzip"));
+  var stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"));
+  return new Response(stream).arrayBuffer().then(function(buf){return new Uint8Array(buf)});
+}
+function gunzipBytes(bytes){
+  if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("no-gunzip"));
+  var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream).arrayBuffer().then(function(buf){return new Uint8Array(buf)});
+}
+function buildExportPayload(){
+  var socialData=null;
+  try{
+    if(typeof social!=="undefined"&&social&&social.playerId&&social.friendCode){
+      socialData={playerId:social.playerId,nickname:social.nickname,friendCode:social.friendCode,
+        peakStage:social.peakStage,lastSyncAt:0,lastHash:""};
+    }
+  }catch(e){}
+  return{
+    app:"monster-gacha-pokedex",
+    format:1,
+    version:typeof CURRENT_VERSION!=="undefined"?CURRENT_VERSION:"v2.9",
+    exportedAt:new Date().toISOString(),
+    game:state,
+    social:socialData
+  };
+}
+function encodeSaveCode(payload){
+  var json=JSON.stringify(payload);
+  var bytes=new TextEncoder().encode(json);
+  var sum=saveChecksum(json);
+  return gzipBytes(bytes).then(function(gz){
+    return "MG29.g."+sum+"."+bytesToB64url(gz);
+  },function(){
+    return "MG29.p."+sum+"."+bytesToB64url(bytes);
+  });
+}
+function normalizeImportedPayload(obj){
+  if(!obj||typeof obj!=="object"||Array.isArray(obj))throw new Error("bad-format");
+  var game=null,socialData=null,meta={};
+  if(obj.game&&typeof obj.game==="object"){game=obj.game;socialData=obj.social||null;
+    meta={version:obj.version||"",exportedAt:obj.exportedAt||""};}
+  else if(obj.state&&typeof obj.state==="object"){game=obj.state;socialData=obj.social||null}
+  else if(typeof obj.gems==="number"&&obj.owned&&typeof obj.owned==="object"){game=obj} /* 舊版原始存檔 JSON */
+  if(!game||typeof game!=="object"||Array.isArray(game))throw new Error("bad-format");
+  if(typeof game.gems!=="number"||!isFinite(game.gems)||game.gems<0)throw new Error("bad-format");
+  if(!game.owned||typeof game.owned!=="object"||Array.isArray(game.owned))throw new Error("bad-format");
+  if(socialData&&(!socialData.playerId||!socialData.friendCode))socialData=null;
+  return{game:game,social:socialData,meta:meta};
+}
+function decodeSaveCode(raw){
+  var text=String(raw||"").trim();
+  if(!text)throw new Error("empty");
+  if(text.length>3000000)throw new Error("too-large");
+  if(text.charAt(0)==="{"){ /* 舊版原始 JSON */
+    return Promise.resolve(normalizeImportedPayload(JSON.parse(text)));
+  }
+  var compact=text.replace(/\s+/g,"");
+  var m=compact.match(/^MG29\.([gp])\.([0-9a-f]{8})\.([A-Za-z0-9\-_]+)$/i);
+  var mode,sum,payload;
+  if(m){mode=m[1].toLowerCase();sum=m[2].toLowerCase();payload=m[3]}
+  else if(/^[A-Za-z0-9\-_+/=]+$/.test(compact)){mode="p";sum=null;payload=compact}
+  else throw new Error("bad-format");
+  var bytes;
+  try{bytes=b64urlToBytes(payload)}catch(e){throw new Error("bad-format")}
+  var toJson=function(b){return new TextDecoder().decode(b)};
+  var jsonPromise=mode==="g"?gunzipBytes(bytes).then(toJson):Promise.resolve(toJson(bytes));
+  return jsonPromise.then(function(json){
+    if(sum&&saveChecksum(json)!==sum)throw new Error("checksum");
+    return normalizeImportedPayload(JSON.parse(json));
+  }).catch(function(e){
+    if(e.message==="checksum"||e.message==="bad-format")throw e;
+    throw new Error("bad-format");
+  });
+}
+function savePreviewStats(game){
+  var owned=game.owned&&typeof game.owned==="object"?Object.keys(game.owned).filter(function(id){return BY_ID[id]}).length:0;
+  var shiny=game.shiny&&typeof game.shiny==="object"
+    ?Object.keys(game.shiny).filter(function(id){return BY_ID[id]&&game.shiny[id]>0}).length:0;
+  return{
+    gems:Math.max(0,Math.floor(+game.gems)||0),
+    candy:Math.max(0,Math.floor(+game.candy)||0),
+    dex:owned,shiny:shiny,
+    maxStage:Math.max(1,Math.floor(+game.maxStage)||Math.floor(+game.stage)||1),
+    team:Array.isArray(game.team)?game.team.filter(function(id){return BY_ID[id]}).length:0,
+    gear:Array.isArray(game.gear)?game.gear.length:0,
+    pulls:Math.max(0,Math.floor(+game.totalPulls)||0)
+  };
+}
+function savePreviewHTML(parsed){
+  var st=savePreviewStats(parsed.game);
+  var when="";
+  if(parsed.meta&&parsed.meta.exportedAt){
+    var d=new Date(parsed.meta.exportedAt);
+    if(!isNaN(d))when=" · 匯出於 "+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+" "+syncTimeTextSafe(d.getTime());
+  }
+  return "✅ 存檔碼有效"+(parsed.meta&&parsed.meta.version?"（"+esc(parsed.meta.version)+"）":"")+when+"<br>"+
+    "💎 寶石 <b>"+fmt(st.gems)+"</b> · 🍬 糖果 <b>"+fmt(st.candy)+"</b> · 📖 圖鑑 <b>"+st.dex+" / "+TOTAL+"</b> · ✨ 色違 <b>"+st.shiny+"</b><br>"+
+    "🏁 最高關卡 <b>第 "+fmt(st.maxStage)+" 關</b> · 👥 出戰隊伍 <b>"+st.team+" 隻</b> · 🎒 裝備 <b>"+fmt(st.gear)+" 件</b> · 🎴 累計抽卡 <b>"+fmt(st.pulls)+" 次</b>"+
+    (parsed.social
+      ?"<br>🏆 排行榜身份：「"+esc(parsed.social.nickname||"")+"」（"+esc(parsed.social.friendCode)+"）會一齊轉移，好友同借精靈保留"
+      :"<br>🏆 呢個存檔碼無排行榜身份，匯入後保留目前連結嘅身份（如有）");
+}
+function syncTimeTextSafe(ts){
+  var d=new Date(ts);
+  function p(n){return (n<10?"0":"")+n}
+  return p(d.getHours())+":"+p(d.getMinutes());
+}
+function readBackup(){
+  try{
+    var raw=localStorage.getItem(BACKUP_KEY);
+    if(!raw)return null;
+    var b=JSON.parse(raw);
+    return b&&typeof b==="object"&&typeof b.game==="string"?b:null;
+  }catch(e){return null}
+}
+function writeBackup(){
+  var backup={
+    at:new Date().toISOString(),
+    game:localStorage.getItem(SAVE_KEY),
+    social:localStorage.getItem(typeof SOCIAL_KEY!=="undefined"?SOCIAL_KEY:"monster-gacha-social-v1")
+  };
+  localStorage.setItem(BACKUP_KEY,JSON.stringify(backup));
+  return backup;
+}
+function renderBackupMeta(){
+  var meta=$("backupMeta"),btn=$("restoreBackupBtn");
+  if(!meta||!btn)return;
+  var b=readBackup();
+  if(!b){
+    meta.textContent="未有備份：匯入存檔碼之前會自動備份目前存檔，之後可以喺度還原。";
+    btn.disabled=true;
+    return;
+  }
+  var d=new Date(b.at),statsText="";
+  try{
+    var st=savePreviewStats(JSON.parse(b.game));
+    statsText="（💎 "+fmt(st.gems)+" · 📖 "+st.dex+"/"+TOTAL+" · 🏁 第 "+fmt(st.maxStage)+" 關）";
+  }catch(e){}
+  meta.textContent="🛟 已備份目前存檔："+(isNaN(d)?"":d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+" "+syncTimeTextSafe(d.getTime()))+statsText;
+  btn.disabled=false;
+}
+function copyTextToClipboard(text,okMsg){
+  function done(){toast(okMsg)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallbackCopyText(text,done)});
+  }else fallbackCopyText(text,done);
+}
+function fallbackCopyText(text,done){
+  try{
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);done();
+  }catch(e){toast("複製唔到，請長按存檔碼手動複製")}
+}
+function exportSaveCode(){
+  save(); /* 確保最新進度已寫入 */
+  var btn=$("exportBtn");
+  if(btn)btn.disabled=true;
+  encodeSaveCode(buildExportPayload()).then(function(code){
+    var ta=$("exportCode");
+    ta.value=code;
+    $("exportMeta").textContent="存檔碼長度："+fmt(code.length)+" 字元 · 包含完整遊戲存檔"+(buildExportPayload().social?"＋排行榜／好友身份":"")+"。貼去新連結「匯入」即可，唔好公開分享（等同你嘅帳號）。";
+    $("copyExportBtn").disabled=false;
+    $("downloadExportBtn").disabled=false;
+    if(btn)btn.disabled=false;
+    sCatch();
+    toast("💾 存檔碼已產生（"+fmt(code.length)+" 字元），㩒「複製存檔碼」啦");
+  }).catch(function(){
+    if(btn)btn.disabled=false;
+    toast("⚠️ 產生存檔碼失敗，稍後再試");
+  });
+}
+function previewImportCode(){
+  var raw=$("importCode").value;
+  var box=$("importPreview"),confirmBtn=$("confirmImportBtn");
+  pendingImport=null;
+  confirmBtn.disabled=true;
+  if(!String(raw||"").trim()){
+    box.innerHTML="貼上存檔碼之後㩒「預覽」，確認內容先匯入。";
+    return Promise.resolve(false);
+  }
+  box.innerHTML="🔄 檢查存檔碼中……";
+  return decodeSaveCode(raw).then(function(parsed){
+    pendingImport=parsed;
+    box.innerHTML=savePreviewHTML(parsed)+"<br>⚠️ 匯入會覆蓋目前存檔（匯入前自動備份，可還原）。";
+    confirmBtn.disabled=false;
+    return true;
+  }).catch(function(e){
+    var msg=e.message==="checksum"
+      ?"❌ 校驗失敗：存檔碼可能複製漏咗或者改過，請重新完整複製再試。現有存檔無受影響。"
+      :e.message==="too-large"
+        ?"❌ 存檔碼太長，唔似係呢個遊戲嘅存檔碼。現有存檔無受影響。"
+        :"❌ 讀唔到呢個存檔碼：格式唔啱或者內容損壞，請確認完整貼上。現有存檔無受影響。";
+    box.innerHTML=msg;
+    return false;
+  });
+}
+function applyImportedSave(parsed){
+  writeBackup(); /* 匯入前自動備份目前存檔 */
+  localStorage.setItem(SAVE_KEY,JSON.stringify(parsed.game));
+  if(parsed.social){
+    localStorage.setItem(typeof SOCIAL_KEY!=="undefined"?SOCIAL_KEY:"monster-gacha-social-v1",
+      JSON.stringify(parsed.social));
+  }
+  toast("💾 匯入成功，重新載入中……");
+  setTimeout(function(){location.reload()},450);
+}
+function confirmImportSave(){
+  if(!pendingImport){previewImportCode();return}
+  var st=savePreviewStats(pendingImport.game);
+  sClick();
+  openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
+    '<h2 style="margin:4px 0 0;font-size:25px">💾 確認匯入存檔？</h2>'+
+    '<p class="detail-desc">將會覆蓋目前存檔，換成存檔碼入面嘅進度：💎 '+fmt(st.gems)+' · 📖 圖鑑 '+st.dex+'/'+TOTAL+
+    ' · 🏁 最高第 '+fmt(st.maxStage)+' 關。匯入前會自動備份目前存檔，之後可以喺「存檔轉移」還原。</p>'+
+    '<div class="confirm-actions"><button data-close>取消</button><button class="yes" id="doImportBtn">確認匯入並重新載入</button></div>');
+  bindModalCommon();
+  $("doImportBtn").onclick=function(){
+    try{applyImportedSave(pendingImport)}
+    catch(e){closeModal();toast("⚠️ 匯入失敗，現有存檔無受影響")}
+  };
+}
+function confirmRestoreBackup(){
+  var b=readBackup();
+  if(!b){toast("未有備份可以還原");return}
+  var statsText="";
+  try{
+    var st=savePreviewStats(JSON.parse(b.game));
+    statsText="💎 "+fmt(st.gems)+" · 📖 圖鑑 "+st.dex+"/"+TOTAL+" · 🏁 最高第 "+fmt(st.maxStage)+" 關";
+  }catch(e){}
+  sClick();
+  openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
+    '<h2 style="margin:4px 0 0;font-size:25px">🛟 還原備份存檔？</h2>'+
+    '<p class="detail-desc">將會用備份（'+esc(statsText)+'）覆蓋目前存檔；目前存檔會先變成新備份，之後可以再還原返。</p>'+
+    '<div class="confirm-actions"><button data-close>取消</button><button class="yes" id="doRestoreBtn">確認還原並重新載入</button></div>');
+  bindModalCommon();
+  $("doRestoreBtn").onclick=function(){
+    try{
+      var current={at:new Date().toISOString(),
+        game:localStorage.getItem(SAVE_KEY),
+        social:localStorage.getItem(typeof SOCIAL_KEY!=="undefined"?SOCIAL_KEY:"monster-gacha-social-v1")};
+      localStorage.setItem(SAVE_KEY,b.game);
+      if(b.social)localStorage.setItem(typeof SOCIAL_KEY!=="undefined"?SOCIAL_KEY:"monster-gacha-social-v1",b.social);
+      localStorage.setItem(BACKUP_KEY,JSON.stringify(current));
+      toast("🛟 已還原備份，重新載入中……");
+      setTimeout(function(){location.reload()},450);
+    }catch(e){closeModal();toast("⚠️ 還原失敗，現有存檔無受影響")}
+  };
+}
+function initSaveTransfer(){
+  if(!$("transferCard"))return;
+  var gotoBtn=$("gotoTransferBtn");
+  if(gotoBtn)gotoBtn.addEventListener("click",function(){
+    sClick();
+    $("transferHead").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  renderBackupMeta();
+  $("exportBtn").addEventListener("click",function(){sClick();exportSaveCode()});
+  $("copyExportBtn").addEventListener("click",function(){
+    sClick();
+    var code=$("exportCode").value;
+    if(!code){toast("先㩒「產生存檔碼」啦");return}
+    copyTextToClipboard(code,"📋 存檔碼已複製，貼去新連結匯入啦！");
+  });
+  $("downloadExportBtn").addEventListener("click",function(){
+    sClick();
+    var code=$("exportCode").value;
+    if(!code){toast("先㩒「產生存檔碼」啦");return}
+    try{
+      var blob=new Blob([code],{type:"text/plain;charset=utf-8"});
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="monster-gacha-save-code.txt";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+      toast("⬇️ 存檔碼檔案已下載");
+    }catch(e){toast("下載唔到，請用複製存檔碼")}
+  });
+  $("previewImportBtn").addEventListener("click",function(){sClick();previewImportCode()});
+  $("confirmImportBtn").addEventListener("click",confirmImportSave);
+  $("restoreBackupBtn").addEventListener("click",confirmRestoreBackup);
+  var importTimer=null;
+  $("importCode").addEventListener("input",function(){
+    clearTimeout(importTimer);
+    importTimer=setTimeout(previewImportCode,600);
+  });
+}
+
 /* ---------- v1.9 裝備系統 ---------- */
 var GEAR_SLOTS=[
   {key:"weapon",name:"武器",icon:"⚔️",desc:"攻擊"},
@@ -3373,7 +3796,10 @@ function renderMythicSetUI(){
 }
 function totalPowerOf(id){return Math.round((powerOf(id)+gearCP(id))*trainerCPMult()*mythicSetMultFor(id))} /* v2.3 訓練家被動 + v2.4 神話套裝計入 CP */
 function teamAffixSum(key){
-  return state.team.reduce(function(sum,id){return sum+(entry(id)?monGearBonuses(id).affix[key]:0)},0);
+  var sum=state.team.reduce(function(acc,id){return acc+(entry(id)?monGearBonuses(id).affix[key]:0)},0);
+  var bl=typeof activeBorrowed==="function"?activeBorrowed():null; /* v2.9 借入精靈裝備詞條快照一齊生效 */
+  if(bl&&bl.pokemon.affixes)sum+=+bl.pokemon.affixes[key]||0;
+  return round1(sum);
 }
 /* 定位與衍生戰鬥數值 */
 function hashStat(id,salt){var x=Math.sin(id*127.1+salt*311.7)*43758.5453;return x-Math.floor(x)}
@@ -3950,7 +4376,9 @@ var B={running:false,paused:false,speed:1,auto:false,stage:1,wave:1,allies:[],en
 function stageLabel(n){return "Stage "+(Math.floor((n-1)/10)+1)+"-"+((n-1)%10+1)}
 function isBossStage(n){return n%5===0}
 function recommendedCP(n){return Math.round(1500*Math.pow(1.16,n-1))}
-function teamCP(){return state.team.reduce(function(s,id){return s+(entry(id)?totalPowerOf(id):0)},0)}
+function ownTeamCP(){return state.team.reduce(function(s,id){return s+(entry(id)?totalPowerOf(id):0)},0)}
+function borrowedCP(){var bl=typeof activeBorrowed==="function"?activeBorrowed():null;return bl?bl.pokemon.cp:0}
+function teamCP(){return ownTeamCP()+borrowedCP()} /* v2.9 戰鬥 CP 含借用位；排行榜用 ownTeamCP */
 function switchSub(name){
   document.querySelectorAll("[data-subtab]").forEach(function(b){
     b.classList.toggle("on",b.dataset.subtab===name);
@@ -3993,12 +4421,16 @@ function renderBattleInfo(){
   var trainerPrefix=_at
     ? "🧢 出戰訓練家 <b>"+esc(_at.name)+"</b>（"+_at.rarity+"）Lv."+trainerLevel(_at.id)+"：被動 "+esc(passiveDesc(_at,trainerLevel(_at.id)))+" · 主動「"+esc(_at.skill.name)+"」（戰鬥能量集滿施放）。<br>"
     : "🧢 <b>未有訓練家出戰</b>：戰鬥照常進行，但無訓練家被動同主動技能；去「🧢 訓練家」頁召喚抽角色啦（單抽 💎200、十連 💎1,800 保底 S+、50 抽必出 SSS）。<br>";
-  if(!state.team.length){
+  var _bl=typeof activeBorrowed==="function"?activeBorrowed():null;
+  var borrowedPrefix=_bl
+    ? "🤝 借用位：<b>"+esc(BY_ID[_bl.pokemon.id].name)+"</b>（由「"+esc(_bl.lenderName||"好友")+"」借入，"+rowLabel(_bl.row)+"，⏳ 剩 "+loanRemainingText(_bl.expiresAt)+"）會用借出時快照數值一齊出戰，唔拎 EXP。<br>"
+    : "";
+  if(!state.team.length&&!_bl){
     note.innerHTML=trainerPrefix+(ownedCount()
       ?"👥 出戰隊伍仲係空嘅：點上方空位，由已擁有精靈揀 4 隻上陣，或者去「👥 精靈背包」加入編隊。"
       :"🎴 你仲未有精靈：去抽卡大廳用開局寶石抽卡，抽中嘅精靈會自動加入隊伍；之後打冒險對戰關卡賺寶石，關卡越高越多！");
   }else{
-    note.innerHTML=trainerPrefix+mythicSetStatusText()+"<br>📈 每波勝利出戰全員得 EXP 升級（陣亡 50%），Boss 波經驗約 5 倍，通關再有額外 EXP！🛡️ 前排優先承傷（坦克嘲諷）· 🏹 後排受傷 -20%、輸出傷害 +10% · 🔥 輸出高倍傷害 · 💨 高速二連擊 · 💚 輔助大招回血。裝備詞條同 🔮 合成 +5 加成全部實際生效；點隊伍精靈開裝備欄、合成同糖果升級面板！";
+    note.innerHTML=trainerPrefix+borrowedPrefix+mythicSetStatusText()+"<br>📈 每波勝利出戰全員得 EXP 升級（陣亡 50%），Boss 波經驗約 5 倍，通關再有額外 EXP！🛡️ 前排優先承傷（坦克嘲諷）· 🏹 後排受傷 -20%、輸出傷害 +10% · 🔥 輸出高倍傷害 · 💨 高速二連擊 · 💚 輔助大招回血。裝備詞條同 🔮 合成 +5 加成全部實際生效；點隊伍精靈開裝備欄、合成同糖果升級面板！";
   }
 }
 function unitHTML(u){
@@ -4007,8 +4439,8 @@ function unitHTML(u){
     :'<img src="'+animFor(u.monId,u.shiny)+'" alt="'+esc(u.name)+'"'+imgOnErr(u.monId,u.shiny,"anim")+'>';
   var mythicN=u.side==="ally"&&!u.placeholder?(u.mythicCount!=null?u.mythicCount:mythicCountOf(u.monId)):0;
   return '<div class="unit '+(u.side==="enemy"?"enemy-side":"ally-side ally-"+(u.row||"front")+" slot"+(u.slot||0))+(u.isBoss?" boss":"")+(mythicN?" mythic-aura":"")+(mythicN>=4?" mythic-set-aura":"")+'" data-uid="'+u.uid+'"><span class="order-badge" hidden></span>'+img+
-    '<div class="u-name">'+(u.shiny?"✨ ":"")+(u.isBoss?"👑 ":"")+esc(u.name)+'</div>'+
-    '<div class="u-lv">Lv.'+u.level+(u.side==="ally"&&!u.placeholder?' '+fusionBadgeHTML(u.monId):"")+(u.roleName?' · <span class="u-role">'+u.roleName+'</span>':"")+'</div>'+
+    '<div class="u-name">'+(u.shiny?"✨ ":"")+(u.isBoss?"👑 ":"")+esc(u.name)+(u.borrowed?'<span class="borrow-badge">借</span>':"")+'</div>'+
+    '<div class="u-lv">Lv.'+u.level+(u.side==="ally"&&!u.placeholder?' '+fusionBadgeHTMLFor(u.fusion||0):"")+(u.roleName?' · <span class="u-role">'+u.roleName+'</span>':"")+'</div>'+
     (u.side==="ally"&&!u.placeholder?'<div><span class="row-tag">'+rowLabel(u.row||"front")+'</span></div>':"")+
     '<div class="hpbar"><i style="width:'+Math.max(0,u.hp/u.maxHp*100)+'%"></i></div>'+
     '<div class="atbbar"><i style="width:'+(u.atb||0)+'%"></i></div>'+
@@ -4019,12 +4451,23 @@ function makeAlly(id,slot){
   var m=BY_ID[id],cs=combatStats(id),e=entry(id);
   slot=slot||0;
   var row=rowOfSlot(slot);
-  return{uid:++B.uid,side:"ally",monId:id,name:m.name,shiny:hasShiny(id),level:levelOf(id),fusion:fusionOf(id),teamAtkBonus:0,
+  return{uid:++B.uid,side:"ally",monId:id,name:m.name,shiny:hasShiny(id),level:levelOf(id),fusion:fusionOf(id),borrowed:false,teamAtkBonus:0,
     slot:slot,row:row,
     role:cs.role.key,roleName:cs.role.icon+" "+cs.role.name,type:m.type,
     hp:cs.hp,maxHp:cs.hp,atk:cs.atk,crit:cs.crit,critDmg:cs.critDmg,atbRate:cs.atbRate,
     def:Math.min(70,cs.def+(row==="front"&&cs.role.key==="tank"?5:0)),dodge:cs.dodge,lifesteal:cs.lifesteal,charge:cs.charge,bossDmg:cs.bossDmg,
     mythicCount:cs.mythicCount,mythicSet:cs.mythicSet,
+    atb:Math.random()*35,ult:0,alive:true,el:null,shield:0,critBuffUntil:0};
+}
+function makeBorrowedAlly(){ /* v2.9 借用位：第 5 位，用借出時快照數值／定位／前後排 */
+  var bl=activeBorrowed(); if(!bl)return null;
+  var bp=bl.pokemon,m=BY_ID[bp.id],st=bp.stats,row=bl.row==="front"?"front":"back";
+  return{uid:++B.uid,side:"ally",monId:bp.id,name:m.name,shiny:!!bp.shiny,level:bp.level,fusion:bp.fusion,borrowed:true,loanId:bl.loanId,lenderName:bl.lenderName,teamAtkBonus:0,
+    slot:4,row:row,
+    role:bp.role,roleName:bp.roleName,type:m.type,
+    hp:st.hp,maxHp:st.hp,atk:st.atk,crit:st.crit,critDmg:st.critDmg,atbRate:st.atbRate,
+    def:Math.min(70,st.def+(row==="front"&&bp.role==="tank"?5:0)),dodge:st.dodge,lifesteal:st.lifesteal,charge:st.charge,bossDmg:st.bossDmg,
+    mythicCount:st.mythicCount,mythicSet:st.mythicCount>=4,
     atb:Math.random()*35,ult:0,alive:true,el:null,shield:0,critBuffUntil:0};
 }
 function makeEnemy(stage,wave,isBoss){
@@ -4056,6 +4499,8 @@ function makeEnemy(stage,wave,isBoss){
 function renderArenaIdle(){
   if(!$("allyRow")||B.running)return;
   B.allies=state.team.filter(function(id){return entry(id)}).map(function(id,i){var u=makeAlly(id,i);u.atb=0;return u});
+  var _ba=typeof makeBorrowedAlly==="function"?makeBorrowedAlly():null;
+  if(_ba){_ba.atb=0;B.allies.push(_ba)}
   B.enemies=[0,1,2].map(function(i){
     return{uid:++B.uid,side:"enemy",monId:25,name:"？？？",level:5+state.stage*2,placeholder:true,
       hp:1,maxHp:1,atb:0,alive:true,el:null};
@@ -4096,7 +4541,7 @@ function renderTurnOrder(){
       '<span class="turn-chip '+(u.side==="enemy"?"enemy":"ally")+(i===0?" next":"")+'">'+
       '<span class="turn-no">'+(i+1)+'</span>'+
       '<img src="'+animFor(u.monId,u.shiny)+'" alt=""'+imgOnErr(u.monId,u.shiny,"anim")+'>'+
-      '<span>'+(u.side==="enemy"?"敵方 ":"")+(u.shiny?"✨":"")+(u.isBoss?"👑":"")+esc(u.name)+'</span></span>';
+      '<span>'+(u.side==="enemy"?"敵方 ":"")+(u.shiny?"✨":"")+(u.isBoss?"👑":"")+esc(u.name)+(u.borrowed?"（借）":"")+'</span></span>';
   }).join("");
 }
 function bindUnitEls(){
@@ -4125,7 +4570,7 @@ function waveExpBase(stage,wave,bossWave){
 }
 function clearExpBase(stage){return Math.round((30+stage*8)*(isBossStage(stage)?2:1))}
 function syncAllyUnit(id,heal){
-  var u=B.allies.filter(function(a){return a.monId===id})[0];
+  var u=B.allies.filter(function(a){return a.monId===id&&!a.borrowed})[0];
   if(!u)return null;
   var cs=combatStats(id),ratio=u.maxHp>0?u.hp/u.maxHp:1;
   u.level=cs.level; u.fusion=fusionOf(id); u.maxHp=cs.hp; u.mythicCount=cs.mythicCount; u.mythicSet=cs.mythicSet;
@@ -4153,7 +4598,9 @@ function levelUpFx(u){
 function grantBattleExp(baseExp,label){
   if(!B.allies.length||!(baseExp>0))return[];
   var bonus=teamAffixSum("candy")+trainerPassive().exp,anyLevelUp=false,parts=[],levelParts=[]; /* v2.3 木博士 EXP 被動實際生效 */
-  var results=B.allies.map(function(u){
+  var expAllies=B.allies.filter(function(u){return !u.borrowed}); /* v2.9 借入精靈唔拎 EXP，唔會升自己嗰隻 */
+  if(!expAllies.length)return[];
+  var results=expAllies.map(function(u){
     var amt=Math.max(1,Math.round(baseExp*(u.alive?1:0.5)*(1+bonus/100)));
     var res=gainExp(u.monId,amt);
     B.rewards.exp+=amt;
@@ -4214,8 +4661,9 @@ function flyReward(emoji,amount){
 }
 function startBattle(){
   if(B.running)return;
+  if(typeof pruneBorrowedIfExpired==="function")pruneBorrowedIfExpired(true); /* v2.9 到期借用位開戰前自動移除 */
   state.team=state.team.filter(function(id){return entry(id)});
-  if(!state.team.length){
+  if(!state.team.length&&!activeBorrowed()){
     toast(ownedCount()?"👥 先揀精靈上陣啦":"🎴 未有精靈，去抽卡大廳抽卡先啦");
     if(ownedCount())switchSub("mons"); else switchView("lobby");
     return;
@@ -4231,6 +4679,12 @@ function startBattle(){
     u.atk=Math.round(u.atk*(1+teamAtkBonus/100));
     return u;
   });
+  var borrowedAlly=makeBorrowedAlly();
+  if(borrowedAlly){
+    borrowedAlly.teamAtkBonus=teamAtkBonus;
+    borrowedAlly.atk=Math.round(borrowedAlly.atk*(1+teamAtkBonus/100));
+    B.allies.push(borrowedAlly);
+  }
   renderMythicSetUI();
   battleLog("⚔️ <b>"+stageLabel(B.stage)+" 第 "+B.stage+" 關</b>開始！我方 CP <b>"+fmt(teamCP())+"</b>"+(teamAtkBonus?" · 全隊攻擊詞條 +"+teamAtkBonus+"%":"")+(teamMythicSetActive()?" · 🌈 <b>神話套裝啟動，全隊 ATK/HP +15%</b>":teamMythicBest().count?" · 🌈 神話套裝 "+teamMythicBest().count+"／4":""));
   if(activeTrainer()){
@@ -4239,7 +4693,8 @@ function startBattle(){
   }else{
     battleLog("🧢 未有訓練家出戰：今場無訓練家被動同主動技能，打完去「🧢 訓練家召喚」抽角色啦！");
   }
-  battleLog("🛡️ 前排：<b>"+B.allies.filter(function(u){return u.row==="front"}).map(function(u){return esc(u.name)}).join("、")+"</b>"+(B.allies.some(function(u){return u.row==="back"})?" · 🏹 後排：<b>"+B.allies.filter(function(u){return u.row==="back"}).map(function(u){return esc(u.name)}).join("、")+"</b>（受傷 -20%）":""));
+  battleLog("🛡️ 前排：<b>"+B.allies.filter(function(u){return u.row==="front"}).map(function(u){return esc(u.name)+(u.borrowed?"（借）":"")}).join("、")+"</b>"+(B.allies.some(function(u){return u.row==="back"})?" · 🏹 後排：<b>"+B.allies.filter(function(u){return u.row==="back"}).map(function(u){return esc(u.name)+(u.borrowed?"（借）":"")}).join("、")+"</b>（受傷 -20%）":""));
+  if(borrowedAlly)battleLog("🤝 借用位：<b>"+esc(borrowedAlly.name)+"</b> 由「"+esc(borrowedAlly.lenderName||"好友")+"」借入，用快照數值出戰（唔拎 EXP）");
   setupWave();
   renderBattleInfo();
   clearInterval(B.timer);
@@ -4748,7 +5203,7 @@ function socialPayload(){
   return {
     nickname:social.nickname,
     stage:social.peakStage,
-    team_cp:teamCP(),
+    team_cp:ownTeamCP(), /* v2.9 排行榜 CP 只計自己隊伍，借入唔計 */
     dex_count:ownedCount(),
     shiny_count:shinySpeciesCount(),
     trainer:t?t.name:null,
@@ -4852,7 +5307,7 @@ function registerSocial(){
     sCatch();
     toast("🏆 歡迎加入排行榜，"+social.nickname+"！你嘅好友編號係 "+social.friendCode);
     renderSocialProfile();
-    loadRank();loadFriends();
+    loadRank();loadFriends();loadLoans();
   }).catch(function(){
     registering=false;
     if(btn){btn.disabled=false;btn.textContent="🏆 加入排行榜"}
@@ -5114,16 +5569,19 @@ function renderFriends(){
   if(!socialRegistered()){
     reqBox.innerHTML='<div class="soc-empty">👥 加入排行榜之後，先可以加好友。<br>喺上面入暱稱，拎你嘅好友編號啦！</div>';
     listBox.innerHTML="";
+    renderLoans();
     return;
   }
   if(friendsError&&!friendsCache){
     reqBox.innerHTML=socErrorHTML(friendsError,"data-retry-friends");
     listBox.innerHTML="";
+    renderLoans();
     return;
   }
   if(!friendsCache){
     reqBox.innerHTML='<div class="soc-loading"><span class="spin">👥</span><br>載入好友中……</div>';
     listBox.innerHTML="";
+    renderLoans();
     return;
   }
   var hot="stage";
@@ -5160,6 +5618,7 @@ function renderFriends(){
       }).join("")+'</div>';
   }
   listBox.innerHTML=html;
+  renderLoans(); /* v2.9 好友列表更新後同步借精靈揀選 */
 }
 function renderFriendRank(){
   var box=$("friendRankList");
@@ -5243,6 +5702,7 @@ function friendMutation(fid,method,body,successMsg){
   var path="friendships?id=eq."+encodeURIComponent(fid);
   return sbFetch(path,{method:method,body:body||undefined}).then(function(){
     toast(successMsg);
+    loadLoans();
     return loadFriends();
   }).catch(function(){
     toast("⚠️ 操作失敗，稍後再試");
@@ -5260,6 +5720,408 @@ function confirmDeleteFriend(fid,name){
     friendMutation(fid,"DELETE",null,"🗑️ 已刪除好友");
   };
 }
+/* ---------- v2.9 好友借精靈（Supabase loans 表） ----------
+   借出 24 小時、同時最多借出 3／借入 3、同一隻只可借畀一人、只可借畀已接受好友。
+   pokemon jsonb 存借出時快照（等級／合成／色違／星級／裝備摘要／戰鬥數值／CP）；
+   借入者用快照企第 5 位「借用位」出戰，唔拎 EXP、唔計排行榜 CP。
+   後端失敗只顯示錯誤同重試，唔阻玩。 */
+var LOAN_HOURS=24,LOAN_MAX_LENT=3,LOAN_MAX_BORROWED=3;
+var loansCache=null,loansLoading=false,loansError="",loanBusy=false;
+var loanPickFriend="",loanPickMon="";
+function loanClamp(v,min,max,dflt){
+  v=+v; if(!isFinite(v))return dflt;
+  return Math.min(max,Math.max(min,v));
+}
+function sanitizeLoanSnapshot(p){
+  if(!p||typeof p!=="object"||Array.isArray(p))return null;
+  var id=Math.floor(+p.id)||0,m=BY_ID[id];
+  if(!m)return null;
+  var st=(p.stats&&typeof p.stats==="object")?p.stats:{};
+  var roleKey=["tank","burst","speed","support","all"].indexOf(p.role)>=0?p.role:roleOf(m).key;
+  var roleName={tank:"🛡️ 前排坦克",burst:"🔥 高爆發輸出",speed:"💨 高速連擊",support:"💚 輔助",all:"⭐ 全能"}[roleKey];
+  var gear=[];
+  if(Array.isArray(p.gear)){
+    p.gear.slice(0,4).forEach(function(g){
+      if(!g||typeof g!=="object"||!GEAR_SLOT_MAP[g.slot])return;
+      gear.push({slot:g.slot,name:String(g.name||"").slice(0,30),
+        q:Math.min(4,Math.max(0,Math.floor(+g.q)||0)),
+        lv:Math.min(20,Math.max(0,Math.floor(+g.lv)||0)),
+        score:Math.round(loanClamp(g.score,0,10000000,0))});
+    });
+  }
+  var affixes={};
+  AFFIX_KEYS.forEach(function(k){
+    affixes[k]=round1(loanClamp(p.affixes&&p.affixes[k],0,200,0));
+  });
+  return{
+    id:id,name:m.name,rarity:m.rarity,
+    level:Math.min(100,Math.max(1,Math.floor(+p.level)||1)),
+    fusion:Math.min(5,Math.max(0,Math.floor(+p.fusion)||0)),
+    shiny:!!p.shiny,
+    stars:Math.min(5,Math.max(0,Math.floor(+p.stars)||0)),
+    cp:Math.round(loanClamp(p.cp,0,10000000,0)),
+    role:roleKey,roleName:roleName,
+    stats:{
+      atk:Math.max(1,Math.round(loanClamp(st.atk,1,10000000,1))),
+      hp:Math.max(1,Math.round(loanClamp(st.hp,1,10000000,1))),
+      crit:round1(loanClamp(st.crit,0,70,5)),
+      critDmg:round1(loanClamp(st.critDmg,100,600,150)),
+      atbRate:round1(loanClamp(st.atbRate,10,400,70)),
+      def:round1(loanClamp(st.def,0,70,0)),
+      dodge:round1(loanClamp(st.dodge,0,40,0)),
+      lifesteal:round1(loanClamp(st.lifesteal,0,200,0)),
+      charge:round1(loanClamp(st.charge,0,300,0)),
+      bossDmg:round1(loanClamp(st.bossDmg,0,300,0)),
+      spdStat:Math.round(loanClamp(st.spdStat,1,400,60)),
+      spdBonus:round1(loanClamp(st.spdBonus,0,300,0)),
+      mythicCount:Math.min(4,Math.max(0,Math.floor(+st.mythicCount)||0))
+    },
+    gear:gear,
+    gearCP:Math.round(loanClamp(p.gearCP,0,10000000,0)),
+    affixes:affixes
+  };
+}
+function buildLoanSnapshot(id){
+  var m=BY_ID[id],cs=combatStats(id),bonuses=monGearBonuses(id);
+  var gear=[];
+  GEAR_SLOTS.forEach(function(s){
+    var item=equippedItem(id,s.key);
+    if(item)gear.push({slot:s.key,name:item.name,q:item.q,lv:item.lv||0,score:gearScore(item)});
+  });
+  return sanitizeLoanSnapshot({
+    id:m.id,name:m.name,rarity:m.rarity,
+    level:levelOf(id),fusion:fusionOf(id),shiny:hasShiny(id),stars:starsOf(id),
+    cp:totalPowerOf(id),role:cs.role.key,roleName:cs.role.icon+" "+cs.role.name,
+    stats:{atk:cs.atk,hp:cs.hp,crit:cs.crit,critDmg:cs.critDmg,atbRate:round1(cs.atbRate),
+      def:cs.def,dodge:cs.dodge,lifesteal:cs.lifesteal,charge:cs.charge,bossDmg:cs.bossDmg,
+      spdStat:cs.spdStat,spdBonus:cs.spdBonus,mythicCount:cs.mythicCount},
+    gear:gear,gearCP:gearCP(id),affixes:bonuses.affix
+  });
+}
+function sanitizeBorrowedLoan(x){
+  if(!x||typeof x!=="object"||Array.isArray(x))return null;
+  var snap=sanitizeLoanSnapshot(x.pokemon);
+  var expiresAt=+x.expiresAt||0;
+  if(!snap||!x.loanId||!(expiresAt>Date.now()))return null;
+  return{
+    loanId:String(x.loanId),
+    lenderId:x.lenderId?String(x.lenderId):"",
+    lenderName:String(x.lenderName||"好友").slice(0,30),
+    expiresAt:expiresAt,
+    row:x.row==="front"?"front":"back",
+    pokemon:snap
+  };
+}
+function activeBorrowed(){
+  var bl=sanitizeBorrowedLoan(state.borrowedLoan);
+  if(!bl&&state.borrowedLoan)state.borrowedLoan=null;
+  return bl;
+}
+function pruneBorrowedIfExpired(notify){
+  if(state.borrowedLoan&&!sanitizeBorrowedLoan(state.borrowedLoan)){
+    state.borrowedLoan=null;
+    try{save()}catch(e){}
+    if(typeof renderBag==="function")renderBag();
+    if(typeof renderBattleInfo==="function")renderBattleInfo();
+    if(typeof B!=="undefined"&&!B.running&&typeof renderArenaIdle==="function")renderArenaIdle();
+    if(notify)toast("⏰ 借入精靈已到期歸還，借用位已移除");
+    return true;
+  }
+  return false;
+}
+function loanRemainingText(expiresAt){
+  var ms=(+expiresAt||0)-Date.now();
+  if(!(ms>0))return "已到期";
+  var mins=Math.floor(ms/60000),h=Math.floor(mins/60),m=mins%60;
+  if(h>=1)return h+" 小時 "+m+" 分";
+  if(mins>=1)return mins+" 分鐘";
+  return Math.max(1,Math.ceil(ms/1000))+" 秒";
+}
+function loanRowStatus(row){
+  if(row.status==="active"&&!(new Date(row.expires_at).getTime()>Date.now()))return "expired";
+  return row.status;
+}
+function loanRows(kind){ /* kind: "lent" | "borrowed" */
+  if(!loansCache||!socialRegistered())return[];
+  return loansCache.rows.filter(function(r){
+    return kind==="lent"?r.lender_id===social.playerId:r.borrower_id===social.playerId;
+  });
+}
+function activeLoanRows(kind){
+  return loanRows(kind).filter(function(r){return loanRowStatus(r)==="active"});
+}
+function loanOtherName(row){
+  var otherId=row.lender_id===social.playerId?row.borrower_id:row.lender_id;
+  var p=loansCache&&loansCache.players[otherId];
+  if(p&&p.nickname)return p.nickname;
+  if(friendsCache){
+    var hit=friendsCache.friends.filter(function(f){return f.player.id===otherId})[0];
+    if(hit)return hit.player.nickname||"好友";
+  }
+  return "好友";
+}
+function loadLoans(){
+  if(!socialRegistered()){
+    loansCache=null;renderLoans();
+    return Promise.resolve();
+  }
+  if(loansLoading)return Promise.resolve();
+  loansLoading=true;loansError="";
+  var me=encodeURIComponent(social.playerId);
+  return sbFetch("loans?select=id,lender_id,borrower_id,pokemon,status,created_at,expires_at"+
+      "&or=(lender_id.eq."+me+",borrower_id.eq."+me+")&order=created_at.desc&limit=60")
+  .then(function(r){
+    var rows=(Array.isArray(r.data)?r.data:[]).filter(function(row){
+      return row&&row.id&&sanitizeLoanSnapshot(row.pokemon);
+    });
+    rows.forEach(function(row){row.pokemon=sanitizeLoanSnapshot(row.pokemon)});
+    var otherIds=[];
+    rows.forEach(function(row){
+      var other=row.lender_id===social.playerId?row.borrower_id:row.lender_id;
+      if(other&&otherIds.indexOf(other)<0)otherIds.push(other);
+    });
+    var finish=function(players){
+      loansCache={rows:rows,players:players||{}};
+      /* 到期但仲係 active：本地視為 expired，並 best-effort PATCH 返後端 */
+      rows.forEach(function(row){
+        if(row.status==="active"&&loanRowStatus(row)==="expired"){
+          row.status="expired";
+          sbFetch("loans?id=eq."+encodeURIComponent(row.id),{method:"PATCH",body:{status:"expired"}}).catch(function(){});
+        }
+      });
+      /* 借用位嗰隻如果已被收回／歸還／到期，即刻移出 */
+      var bl=state.borrowedLoan;
+      if(bl){
+        var stillActive=rows.some(function(row){
+          return String(row.id)===String(bl.loanId)&&row.borrower_id===social.playerId&&loanRowStatus(row)==="active";
+        });
+        if(!stillActive){
+          state.borrowedLoan=null;save();
+          renderBag();renderBattleInfo();
+          if(!B.running)renderArenaIdle();
+          toast("🤝 借入精靈已歸還／到期，借用位已移除");
+        }
+      }
+      renderLoans();
+    };
+    if(!otherIds.length){finish({});return}
+    var inList=otherIds.map(function(id){return encodeURIComponent(id)}).join(",");
+    return sbFetch("players?select=id,nickname,friend_code&id=in.("+inList+")")
+      .then(function(pr){
+        var players={};
+        (Array.isArray(pr.data)?pr.data:[]).forEach(function(pl){players[pl.id]=pl});
+        finish(players);
+      },function(){finish({})});
+  }).catch(function(){
+    loansError="載入唔到借精靈資料";
+    renderLoans();
+  }).then(function(){loansLoading=false});
+}
+function loanGearText(snap){
+  if(!snap.gear.length)return "無裝備";
+  return snap.gear.map(function(g){
+    var slot=GEAR_SLOT_MAP[g.slot];
+    return (slot?slot.icon:"🎒")+esc(g.name)+(g.lv?" +"+g.lv:"")+"（"+GEAR_QUALITY[g.q].name+"）";
+  }).join(" · ");
+}
+function loanRowHTML(row,kind){
+  var snap=row.pokemon,m=BY_ID[snap.id],status=loanRowStatus(row);
+  var expiresAt=new Date(row.expires_at).getTime();
+  var statusTag=status==="active"
+    ?'<span class="loan-status active">⏳ 剩 '+loanRemainingText(expiresAt)+'</span>'
+    :status==="expired"
+      ?'<span class="loan-status expired">⏰ 已到期</span>'
+      :'<span class="loan-status">↩️ 已歸還</span>';
+  var joined=kind==="borrowed"&&state.borrowedLoan&&String(state.borrowedLoan.loanId)===String(row.id)&&status==="active";
+  var actions="";
+  if(status==="active"&&kind==="borrowed"){
+    actions='<div class="friend-actions">'+
+      (joined
+        ?'<button class="soc-btn green" data-goto-battle>⚔️ 已加入借用位，去戰鬥</button><button class="soc-btn ghost" data-borrow-remove>移出借用位</button>'
+        :'<button class="soc-btn green" data-loan-join="'+esc(row.id)+'">🤝 加入借用位出戰</button>')+
+      '<button class="soc-btn red" data-loan-return="'+esc(row.id)+'">↩️ 提早歸還</button></div>';
+  }else if(status==="active"&&kind==="lent"){
+    actions='<div class="friend-actions"><button class="soc-btn red" data-loan-recall="'+esc(row.id)+'">↩️ 收回精靈</button></div>';
+  }
+  return '<div class="loan-row'+(status!=="active"?" ended":"")+(joined?" joined":"")+'">'+
+    '<img class="loan-img" src="'+animFor(snap.id,snap.shiny)+'" alt="'+(snap.shiny?"色違":"")+esc(m.name)+'"'+imgOnErr(snap.id,snap.shiny,"anim")+'>'+
+    '<div><div class="loan-name">'+(snap.shiny?"✨ ":"")+esc(m.name)+
+      ' <span style="color:#fde68a;font-size:13px">'+m.rarity+'</span>'+
+      (kind==="borrowed"?'<span class="borrow-badge">借</span>':"")+' '+statusTag+'</div>'+
+    '<div class="loan-sub">'+(kind==="borrowed"?"🤝 由「":"📤 借畀「")+'<b>'+esc(loanOtherName(row))+'</b>」 · '+
+      esc(snap.roleName)+' · Lv.'+snap.level+' '+fusionBadgeHTMLFor(snap.fusion)+(snap.stars?" ★"+snap.stars:"")+
+      '<br>CP <b>'+fmt(snap.cp)+'</b> · ATK <b>'+fmt(snap.stats.atk)+'</b> · HP <b>'+fmt(snap.stats.hp)+'</b> · SPD <b>'+snap.stats.spdStat+'</b>'+
+      '<br>🎒 '+loanGearText(snap)+'</div>'+actions+'</div></div>';
+}
+function renderLoans(){
+  var box=$("loanBox");
+  if(!box)return;
+  if(!socialRegistered()){
+    box.innerHTML='<div class="soc-sec-title">🤝 好友借精靈</div>'+
+      '<div class="soc-empty">加入排行榜同加好友之後，<br>就可以借精靈畀朋友打關卡 24 小時！</div>';
+    return;
+  }
+  var lentActive=activeLoanRows("lent"),borrowedActive=activeLoanRows("borrowed");
+  var lentIds={};
+  lentActive.forEach(function(r){lentIds[r.pokemon.id]=true});
+  var friendOpts='<option value="">— 揀好友 —</option>';
+  if(friendsCache&&friendsCache.friends.length){
+    friendOpts+=friendsCache.friends.map(function(f){
+      var id=f.player.id;
+      return '<option value="'+esc(id)+'"'+(loanPickFriend===id?" selected":"")+'>'+
+        esc(f.player.nickname||"好友")+'（第 '+fmt(f.player.stage||0)+' 關 · CP '+fmt(f.player.team_cp||0)+'）</option>';
+    }).join("");
+  }
+  var ownedIds=Object.keys(state.owned).map(Number).filter(function(id){return BY_ID[id]})
+    .sort(function(a,b){return totalPowerOf(b)-totalPowerOf(a)});
+  var monOpts='<option value="">— 揀自己精靈 —</option>'+ownedIds.map(function(id){
+    var m=BY_ID[id],lent=!!lentIds[id];
+    return '<option value="'+id+'"'+(String(id)===String(loanPickMon)?" selected":"")+(lent?" disabled":"")+'>'+
+      (hasShiny(id)?"✨ ":"")+esc(m.name)+' · '+m.rarity+' · Lv.'+levelOf(id)+' · 合成 +'+fusionOf(id)+
+      ' · CP '+fmt(totalPowerOf(id))+(lent?"（已借出）":"")+'</option>';
+  }).join("");
+  var html='<div class="soc-sec-title">🤝 好友借精靈 <span>借出 24 小時 · 自己照用唔扣精靈</span></div>'+
+    '<div class="soc-card" style="margin-top:11px">'+
+      '<h3>📤 借精靈畀好友</h3>'+
+      '<p>揀一位已接受好友，再揀自己一隻精靈借出 24 小時。對方會用借出時嘅等級／合成／裝備快照企第 5 位「借用位」打關卡；你自己照用唔受影響。同時最多借出 '+LOAN_MAX_LENT+' 隻、借入 '+LOAN_MAX_BORROWED+' 隻，同一隻精靈同一時間只可借畀一人。</p>'+
+      '<div class="loan-grid">'+
+        '<label>👥 借畀邊位好友<select class="loan-select" id="loanFriendSelect" aria-label="揀借精靈好友">'+friendOpts+'</select></label>'+
+        '<label>🎴 借邊隻精靈<select class="loan-select" id="loanMonSelect" aria-label="揀借出精靈">'+monOpts+'</select></label>'+
+      '</div>'+
+      '<div class="loan-counts"><span>📤 借出中 <b>'+lentActive.length+' / '+LOAN_MAX_LENT+'</b></span>'+
+      '<span>📥 借入中 <b>'+borrowedActive.length+' / '+LOAN_MAX_BORROWED+'</b></span></div>'+
+      '<div class="soc-row"><button class="soc-btn green" id="lendBtn"'+(loanBusy?" disabled":"")+'>🤝 借出 24 小時</button>'+
+      '<button class="soc-btn blue" data-loan-refresh>🔄 重新整理</button></div>'+
+      (friendsCache&&!friendsCache.friends.length
+        ?'<p style="margin-top:9px">🌱 未有已接受好友：先用好友編號加朋友，等對方接受之後先可以借精靈。</p>':"")+
+      (!ownedIds.length?'<p style="margin-top:9px">🎴 你仲未有精靈：去抽卡大廳抽到精靈之後先可以借出。</p>':"")+
+    '</div>';
+  if(loansError&&!loansCache){
+    html+=socErrorHTML(loansError,"data-retry-loans");
+    box.innerHTML=html;
+    return;
+  }
+  if(!loansCache){
+    html+='<div class="soc-loading"><span class="spin">🤝</span><br>載入借精靈資料中……</div>';
+    box.innerHTML=html;
+    return;
+  }
+  var borrowed=loanRows("borrowed"),lent=loanRows("lent");
+  html+='<div class="soc-sec-title">📥 我借入嘅精靈 <span>（借入中 '+borrowedActive.length+' / '+LOAN_MAX_BORROWED+'）</span></div>';
+  html+=borrowed.length
+    ?'<div class="rank-list">'+borrowed.slice(0,9).map(function(r){return loanRowHTML(r,"borrowed")}).join("")+'</div>'
+    :'<div class="soc-empty">📭 未有好友借精靈畀你<br>叫朋友喺呢頁揀你做好友，借隻強精靈畀你打關卡啦！</div>';
+  html+='<div class="soc-sec-title">📤 我借出嘅精靈 <span>（借出中 '+lentActive.length+' / '+LOAN_MAX_LENT+'）</span></div>';
+  html+=lent.length
+    ?'<div class="rank-list">'+lent.slice(0,9).map(function(r){return loanRowHTML(r,"lent")}).join("")+'</div>'
+    :'<div class="soc-empty">📭 你未借出任何精靈<br>揀好友同精靈，借畀朋友用 24 小時啦！</div>';
+  box.innerHTML=html;
+}
+function lendPokemon(){
+  if(loanBusy)return;
+  if(!socialRegistered()){toast("👥 先加入排行榜同加好友啦");return}
+  var friendId=loanPickFriend,monId=Math.floor(+loanPickMon)||0;
+  if(!friendId){toast("👥 先揀借畀邊位好友");return}
+  if(!monId||!entry(monId)){toast("🎴 先揀一隻自己已擁有嘅精靈");return}
+  loanBusy=true;renderLoans();
+  var done=function(){loanBusy=false;renderLoans()};
+  Promise.all([loadFriends(),loadLoans()]).then(function(){
+    var isFriend=friendsCache&&friendsCache.friends.some(function(f){return f.player.id===friendId});
+    if(!isFriend)throw new Error("not-friend");
+    var lentActive=activeLoanRows("lent");
+    if(lentActive.length>=LOAN_MAX_LENT)throw new Error("lent-full");
+    if(lentActive.some(function(r){return r.pokemon.id===monId}))throw new Error("already-lent");
+    return sbFetch("loans?select=id,status,expires_at&borrower_id=eq."+encodeURIComponent(friendId)+"&status=eq.active")
+      .then(function(r){
+        var now=Date.now();
+        var count=(Array.isArray(r.data)?r.data:[]).filter(function(row){
+          return new Date(row.expires_at).getTime()>now;
+        }).length;
+        if(count>=LOAN_MAX_BORROWED)throw new Error("borrower-full");
+        var snapshot=buildLoanSnapshot(monId);
+        return sbFetch("loans",{method:"POST",body:{
+          lender_id:social.playerId,
+          borrower_id:friendId,
+          pokemon:snapshot,
+          status:"active",
+          expires_at:new Date(now+LOAN_HOURS*3600000).toISOString()
+        }}).then(function(){return snapshot});
+      });
+  }).then(function(snapshot){
+    done();
+    sCatch();
+    var friend=friendsCache.friends.filter(function(f){return f.player.id===friendId})[0];
+    toast("🤝 已將「"+snapshot.name+"」借畀「"+(friend?friend.player.nickname:"好友")+"」24 小時，你自己照用唔受影響！");
+    loadLoans();
+  }).catch(function(e){
+    done();
+    if(e.message==="not-friend")toast("👥 只可借畀已接受好友，呢位朋友未接受邀請");
+    else if(e.message==="lent-full")toast("📤 同時最多借出 "+LOAN_MAX_LENT+" 隻，等歸還／到期或者收回一隻先啦");
+    else if(e.message==="already-lent")toast("🎴 呢隻精靈已經借出緊，同一時間只可借畀一人");
+    else if(e.message==="borrower-full")toast("📥 對方已經借入 "+LOAN_MAX_BORROWED+" 隻，名額已滿");
+    else toast("⚠️ 借出失敗（離線或者伺服器暫時未開通），稍後再試");
+  });
+}
+function returnLoan(loanId,kind){
+  if(loanBusy)return;
+  loanBusy=true;
+  sbFetch("loans?id=eq."+encodeURIComponent(loanId),{method:"PATCH",body:{status:"returned"}})
+  .then(function(){
+    loanBusy=false;
+    if(state.borrowedLoan&&String(state.borrowedLoan.loanId)===String(loanId)){
+      state.borrowedLoan=null;save();renderBag();renderBattleInfo();
+      if(!B.running)renderArenaIdle();
+    }
+    toast(kind==="lent"?"↩️ 已收回精靈":"↩️ 已提早歸還精靈，多謝好友！");
+    loadLoans();
+  }).catch(function(){
+    loanBusy=false;
+    toast("⚠️ 操作失敗（離線或者伺服器暫時未開通），稍後再試");
+    renderLoans();
+  });
+}
+function joinBorrowedTeam(loanId){
+  var row=loanRows("borrowed").filter(function(r){return String(r.id)===String(loanId)})[0];
+  if(!row||loanRowStatus(row)!=="active"){
+    toast("⏰ 呢隻借入精靈已到期／歸還，重新整理睇下啦");
+    loadLoans();
+    return;
+  }
+  var snap=sanitizeLoanSnapshot(row.pokemon);
+  state.borrowedLoan={
+    loanId:String(row.id),
+    lenderId:String(row.lender_id),
+    lenderName:loanOtherName(row),
+    expiresAt:new Date(row.expires_at).getTime(),
+    row:suggestedRow(BY_ID[snap.id]),
+    pokemon:snap
+  };
+  save();
+  renderBag();renderBattleInfo();
+  if(!B.running)renderArenaIdle();
+  renderLoans();
+  sCatch();
+  toast("🤝 「"+snap.name+"」已加入借用位（"+rowLabel(state.borrowedLoan.row)+"），去冒險對戰一齊打關卡啦！");
+}
+function removeBorrowedFromTeam(notify){
+  if(!state.borrowedLoan)return;
+  state.borrowedLoan=null;
+  save();
+  renderBag();renderBattleInfo();
+  if(!B.running)renderArenaIdle();
+  renderLoans();
+  if(notify)toast("🤝 已移出借用位（精靈仲借入緊，可以再加入或者提早歸還）");
+}
+function toggleBorrowedRow(){
+  var bl=activeBorrowed();
+  if(!bl){toast("🤝 未有借入精靈喺借用位");return}
+  state.borrowedLoan.row=bl.row==="front"?"back":"front";
+  save();
+  renderBag();renderBattleInfo();
+  if(!B.running)renderArenaIdle();
+  sClick();
+  toast("🔀 借用位「"+BY_ID[bl.pokemon.id].name+"」移到"+rowLabel(state.borrowedLoan.row));
+}
 function switchSocialTab(tab){
   socialTab=tab;
   document.querySelectorAll("[data-social-tab]").forEach(function(b){
@@ -5271,13 +6133,13 @@ function switchSocialTab(tab){
   $("socialFriends").hidden=tab!=="friends";
   $("socialFriendRank").hidden=tab!=="friendrank";
   if(tab==="global")loadRank();
-  if(tab==="friends"||tab==="friendrank")loadFriends();
+  if(tab==="friends"||tab==="friendrank"){loadFriends();if(tab==="friends")loadLoans()}
 }
 function onEnterRankView(){
   renderSocialProfile();
-  renderRank();renderFriends();renderFriendRank();
+  renderRank();renderFriends();renderFriendRank();renderLoans();
   if(socialRegistered()){
-    syncSocial(false).then(function(){loadRank();loadFriends()});
+    syncSocial(false).then(function(){loadRank();loadFriends();loadLoans()});
   }else{
     loadRank();
   }
@@ -5318,6 +6180,21 @@ function initSocial(){
       if(rej){sClick();friendMutation(rej.dataset.rejectFriend,"DELETE",null,"已拒絕／取消邀請");return}
       var del=e.target.closest("[data-del-friend]");
       if(del){confirmDeleteFriend(del.dataset.delFriend,del.dataset.delName);return}
+      if(e.target.closest("#lendBtn")){sClick();lendPokemon();return}
+      if(e.target.closest("[data-loan-refresh]")||e.target.closest("[data-retry-loans]")){
+        sClick();loansCache=null;loansError="";loadFriends();loadLoans();return}
+      var join=e.target.closest("[data-loan-join]");
+      if(join){sClick();joinBorrowedTeam(join.dataset.loanJoin);return}
+      var ret=e.target.closest("[data-loan-return]");
+      if(ret){sClick();returnLoan(ret.dataset.loanReturn,"borrowed");return}
+      var rec=e.target.closest("[data-loan-recall]");
+      if(rec){sClick();returnLoan(rec.dataset.loanRecall,"lent");return}
+      if(e.target.closest("[data-goto-battle]")){sClick();switchView("battle");return}
+      if(e.target.closest("[data-borrow-remove]")){removeBorrowedFromTeam(true);return}
+    });
+    view.addEventListener("change",function(e){
+      if(e.target.id==="loanFriendSelect")loanPickFriend=e.target.value;
+      else if(e.target.id==="loanMonSelect")loanPickMon=e.target.value;
     });
     view.addEventListener("keydown",function(e){
       if(e.key!=="Enter")return;
@@ -5326,11 +6203,18 @@ function initSocial(){
       else if(e.target.id==="friendCodeInput"){e.preventDefault();addFriendByCode()}
     });
   }
+  setInterval(function(){ /* v2.9 每分鐘檢查借用位到期＋更新剩餘時間 */
+    var pruned=pruneBorrowedIfExpired(true);
+    if(pruned)loadLoans();
+    else if(loansCache&&$("view-rank").classList.contains("active")&&socialTab==="friends"&&
+      !(document.activeElement&&document.activeElement.classList.contains("loan-select")))renderLoans();
+  },60000);
   if(socialRegistered()){
     /* 開遊戲後背景同步一次＋檢查好友邀請（失敗唔出聲，唔阻玩） */
     setTimeout(function(){
       syncSocial(false);
       loadFriends();
+      loadLoans(); /* v2.9 背景檢查借入／到期，失敗唔出聲 */
     },1800);
   }
 }
@@ -5341,6 +6225,7 @@ B.speed=state.battleSpeed; B.auto=state.autoAdvance;
 $("dexType").innerHTML='<option value="">全部屬性</option>'+ALL_TYPES.map(function(t){return '<option value="'+t+'">'+t+'屬性</option>'}).join("");
 renderAll();
 initSocial(); /* v2.6 排行榜＋好友 */
+initSaveTransfer(); /* v2.9 存檔轉移 */
 renderFeatured();
 renderPoolStrip();
 featuredTimer=setInterval(function(){
@@ -5350,7 +6235,7 @@ document.querySelector(".hero").addEventListener("click",function(){
   featuredIdx=(featuredIdx+1)%featuredList.length; renderFeatured(); sClick();
 });
 dialogue(ownedCount()>0
-  ? "歡迎回來！圖鑑已收集 "+ownedCount()+" / "+TOTAL+"，✨ 色違 "+shinySpeciesCount()+" / "+TOTAL+"。去「⚔️ 冒險對戰」打到第 "+state.stage+" 關刷裝備同賺 EXP 升級（Lv.1–100），抽重複精靈儲 🔮 合成材料升至 +5；訓練家角色要抽先有，去「🧢 訓練家召喚」抽 SSS（2%，50 抽保底）；去「🏆 排行榜」入暱稱，仲可以上全球排行榜同加好友鬥排名！"
+  ? "歡迎回來！圖鑑已收集 "+ownedCount()+" / "+TOTAL+"，✨ 色違 "+shinySpeciesCount()+" / "+TOTAL+"。去「⚔️ 冒險對戰」打到第 "+state.stage+" 關刷裝備同賺 EXP 升級（Lv.1–100），抽重複精靈儲 🔮 合成材料升至 +5；訓練家角色要抽先有，去「🧢 訓練家召喚」抽 SSS（2%，50 抽保底）；去「🏆 排行榜」入暱稱上全球排行榜、加好友，仲可以喺好友頁借精靈畀朋友打關卡 24 小時！"
   : "歡迎來到抽卡大廳！全國圖鑑 1025 隻全部登場，UR 機率 1%，每一抽仲有 ✨ 2% 色違機率。你有 3,000 寶石，先抽精靈；訓練家角色要抽先可以有，去「🧢 訓練家召喚」單抽 200 寶石抽第一名角色指揮隊伍啦！");
 </script>
 </body>

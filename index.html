@@ -1102,8 +1102,25 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
   .trainer-bubble{width:136px}
   .subtab-btn{font-size:12.5px}
 }
+/* v3.5 大技橫額標誌：招式名橫額平穩淡入淡出，唔閃白、無光暈粒子、無震動 */
+.ult-banner{position:absolute;left:50%;top:42%;z-index:12;width:min(88%,430px);transform:translate(-50%,-50%) translateY(6px);
+  display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;pointer-events:none;
+  padding:9px 18px 10px;border:3.5px solid #facc15;border-radius:16px;background:rgba(5,8,26,.88);color:#fff;
+  box-shadow:0 5px 0 rgba(5,8,26,.85);opacity:0;visibility:hidden;
+  transition:opacity .24s ease,transform .24s ease,visibility 0s linear .24s}
+.ult-banner.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) translateY(0);
+  transition:opacity .24s ease,transform .24s ease}
+.ult-banner .ub-kind{font-size:12.5px;font-weight:800;letter-spacing:2px;color:#fde68a;line-height:1.3}
+.ult-banner .ub-main{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 9px;line-height:1.25}
+.ult-banner .ub-caster{font-size:16px;font-weight:700;color:#c7d2fe}
+.ult-banner .ub-move{font-size:25px;font-weight:900;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.55)}
+.ult-banner.trainer{border-color:#38bdf8}
+.ult-banner.trainer .ub-kind{color:#7dd3fc}
+@media (max-width:370px){.ult-banner .ub-move{font-size:21px}.ult-banner .ub-caster{font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .ult-banner{transform:translate(-50%,-50%);transition:opacity .25s ease,visibility 0s linear .25s!important}
+  .ult-banner.show{transform:translate(-50%,-50%);transition:opacity .25s ease!important}
 }
 </style>
 </head>
@@ -1140,8 +1157,8 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>🌟 大技取消閃爍特效 · 💾 取消存檔轉移 · 📱 網頁 App 新圖</small></span>
-        <span class="cl-ver" id="changelogVersion">v3.4</span>
+        <span class="cl-main">更新日誌<small>🏳️ 大技橫額標誌 · 🌟 唔閃白 · 💾 取消存檔轉移</small></span>
+        <span class="cl-ver" id="changelogVersion">v3.5</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
@@ -1317,6 +1334,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
             <div class="trainer-fig" id="trainerFig"></div>
             <span class="trainer-tag" id="trainerTag"></span>
           </div>
+          <div class="ult-banner" id="ultBanner" aria-live="polite" aria-hidden="true"><span class="ub-kind" id="ultBannerKind">🌟 大技</span><span class="ub-main"><b class="ub-caster" id="ultBannerCaster"></b><span class="ub-move" id="ultBannerMove"></span></span></div>
           <div class="trainer-skill-wrap">
             <button class="trainer-skill" id="trainerSkillBtn"><span id="trainerSkillName">🧢 訓練家技能</span><small id="trainerEnergyText">戰鬥中集滿能量施放</small><span class="ts-energy"><i id="trainerEnergyFill"></i></span></button>
             <button class="trainer-auto" id="trainerAutoBtn" aria-pressed="true">🤖 自動施放：開</button>
@@ -2121,7 +2139,8 @@ function castTrainerSkill(){
   if(B.paused){toast("⏸️ 戰鬥暫停中，繼續後先可以施放訓練家技能");return false}
   var t=activeTrainer();
   B.trainerEnergy=0;
-  /* v3.4：訓練家主動技保留效果同傷害，但唔出橫額／白閃／粒子，畫面唔閃 */
+  /* v3.5：訓練家主動技有橫額標誌（平穩淡入淡出），唔閃白、無光暈粒子、無震動；效果同傷害不變 */
+  showUltBanner("🧢 訓練家主動技",t.name,t.skill.name,true);
   var fig=$("trainerFig");
   if(fig){fig.classList.remove("casting");void fig.offsetWidth;fig.classList.add("casting");
     setTimeout(function(){fig.classList.remove("casting")},680)}
@@ -3128,6 +3147,12 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加喺陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v3.5",date:"2026-12-13",title:"🏳️ 大技橫額標誌登場",items:[
+    "出大技有橫額標誌：精靈大技能量集滿自動施放時，戰鬥舞台中央會平穩淡入一條橫額，寫明邊隻精靈放大招同招式名（例如「超夢 · 精神強念」），停留一陣再淡出；連續出大技會順序逐個顯示，唔會疊埋一齊",
+    "訓練家主動技同樣有橫額標誌：手動或自動施放主動技時，橫額會顯示訓練家名同技能名，藍色邊框同精靈大技金色邊框分得開",
+    "唔閃白、無光暈粒子、無震動：橫額只係淡入淡出，畫面唔會白色閃爍；大技能量累積、大技傷害、輔助回血、訓練家技能效果同戰鬥節奏全部照舊不變",
+    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友、借精靈、主畫面橫額、網頁 App 新圖同 💎 寶石公式全部保留（無存檔轉移）"
+  ]},
   {version:"v3.4",date:"2026-12-13",title:"🌟 大技取消閃爍特效",items:[
     "精靈大技／終極技保留：大技能量條照舊累積、集滿自動施放，大技傷害、輔助回血同大招充能詞綴全部不變，戰鬥節奏同以前一樣",
     "取消閃爍特效：出大技唔再白色閃爍／全屏白閃，亦唔出彩色光暈、粒子同招式名橫額，畫面唔閃；只保留正常攻擊動作、傷害數字、戰鬥紀錄同能量條變化",
@@ -4234,6 +4259,37 @@ function floater(u,text,cls,ms){
   setTimeout(function(){f.remove()},ms||900);
 }
 /* v2.0 戰鬥經驗：每波勝利全員得 EXP（陣亡 50%），糖果／經驗詞條實際加成；升級即時同步戰鬥數值 */
+/* v3.5 大技橫額標誌：招式名橫額平穩淡入淡出（排隊逐個顯示），唔閃白、無光暈粒子、無震動 */
+var ultBannerQueue=[],ultBannerBusy=false,ultBannerTimer=null;
+function showUltBanner(kind,caster,move,isTrainer){
+  ultBannerQueue.push({kind:kind,caster:caster,move:move,isTrainer:!!isTrainer});
+  if(ultBannerQueue.length>6)ultBannerQueue.splice(0,ultBannerQueue.length-6);
+  if(!ultBannerBusy)nextUltBanner();
+}
+function nextUltBanner(){
+  var el=$("ultBanner");
+  if(!el||!ultBannerQueue.length){ultBannerBusy=false;return}
+  ultBannerBusy=true;
+  var item=ultBannerQueue.shift();
+  $("ultBannerKind").textContent=item.kind;
+  $("ultBannerCaster").textContent=item.caster;
+  $("ultBannerMove").textContent="「"+item.move+"」";
+  el.classList.toggle("trainer",item.isTrainer);
+  el.setAttribute("aria-hidden","false");
+  void el.offsetWidth;
+  el.classList.add("show");
+  ultBannerTimer=setTimeout(function(){
+    el.classList.remove("show");
+    el.setAttribute("aria-hidden","true");
+    ultBannerTimer=setTimeout(nextUltBanner,270);
+  },1150);
+}
+function clearUltBanner(){
+  ultBannerQueue=[]; ultBannerBusy=false;
+  if(ultBannerTimer){clearTimeout(ultBannerTimer);ultBannerTimer=null}
+  var el=$("ultBanner");
+  if(el){el.classList.remove("show");el.setAttribute("aria-hidden","true")}
+}
 function waveExpBase(stage,wave,bossWave){
   return Math.round((24+stage*6)*[1,1.15,1.3][wave-1]*(bossWave?5:1));
 }
@@ -4330,6 +4386,7 @@ function flyReward(emoji,amount){
 }
 function startBattle(){
   if(B.running)return;
+  clearUltBanner();
   if(typeof pruneBorrowedIfExpired==="function")pruneBorrowedIfExpired(true); /* v2.9 到期借用位開戰前自動移除 */
   state.team=state.team.filter(function(id){return entry(id)});
   if(!state.team.length&&!activeBorrowed()){
@@ -4453,10 +4510,11 @@ function dealDamage(attacker,target,mult,isUlt){
   return dmg;
 }
 function castUlt(u){
-  /* v3.4：大技系統保留（能量條集滿自動施放、傷害／回血不變），
-     只取消白色閃爍同所有閃爍／光暈／粒子／招式名橫額特效，出大技時畫面唔閃 */
+  /* v3.5：大技系統保留（能量條集滿自動施放、傷害／回血不變），
+     出大技有招式名橫額標誌平穩淡入淡出；唔閃白、無光暈粒子、無震動 */
   u.ult=0;
   var move=MOVE_BY_TYPE[u.type]||"破壞光線";
+  showUltBanner("🌟 大技",u.name,move,false);
   sUlt();
   battleLog("🌟 <b>"+esc(u.name)+"</b> 放大招「"+esc(move)+"」！");
   if(u.role==="support"){
@@ -4623,6 +4681,7 @@ function waveWin(){
   }
 }
 function stageClear(){
+  clearUltBanner();
   var cleared=B.stage;
   var isFirstClear=cleared>=state.maxStage; /* v2.6 首次通關新關卡先有額外寶石 */
   grantRewards(isFirstClear?firstClearGemReward(cleared):0,5+cleared*2,0,
@@ -4649,6 +4708,7 @@ function stageClear(){
   renderGear(); renderTrainers(); renderTrainerBar();
 }
 function defeat(reason){
+  clearUltBanner();
   if(!B.running)return;
   B.running=false; B.transition=false; B.waitingChest=false;
   clearInterval(B.timer);
@@ -4667,6 +4727,7 @@ function defeat(reason){
   }
 }
 function retreat(){
+  clearUltBanner();
   if(!B.running)return;
   B.running=false; B.transition=false; B.waitingChest=false;
   clearInterval(B.timer);

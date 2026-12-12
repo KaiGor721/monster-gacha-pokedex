@@ -52,6 +52,8 @@ main{padding:14px 15px calc(var(--bottom) + max(env(safe-area-inset-bottom,0px),
 .view{display:none;animation:viewIn .22s steps(4)}
 .view.active{display:block}
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* v3.0 主畫面橫額（banner.png 同 index.html 放埋一齊；載入失敗自動隱藏，保留原本標題同大廳版面） */
+.main-banner{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border:4px solid #05081a;border-radius:22px;box-shadow:0 6px 0 #05081a,inset 0 0 0 3px rgba(255,255,255,.35);margin-bottom:14px;background:linear-gradient(160deg,#1b2450,#0a0f2b);image-rendering:auto}
 .hero{position:relative;border:4px solid #05081a;border-radius:22px;overflow:hidden;background:
   radial-gradient(circle at 50% 38%,rgba(255,255,255,.9) 0 9%,rgba(125,211,252,.55) 10% 25%,transparent 46%),
   linear-gradient(160deg,#7c3aed,#2563eb 48%,#0ea5e9);box-shadow:0 6px 0 #05081a,inset 0 0 0 3px rgba(255,255,255,.35);min-height:330px}
@@ -1130,6 +1132,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
   <main>
     <!-- Lobby -->
     <section class="view active" id="view-lobby">
+      <img class="main-banner" src="banner.png" alt="Monster Gacha &amp; Pokedex 主畫面" onerror="this.style.display='none'">
       <div class="hero">
         <div class="hero-badge">🌈 UR 降臨！</div>
         <div class="hero-rate">UR <b>1%</b> · SSR <b>4%</b><br>SR <b>20%</b> · R 75%<br><span class="shiny-rate">✨ 色違機率 <b>2%</b></span></div>
@@ -1143,8 +1146,8 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>🤝 好友借精靈 · 💾 存檔轉移搬去新連結</small></span>
-        <span class="cl-ver" id="changelogVersion">v2.9</span>
+        <span class="cl-main">更新日誌<small>🎨 主畫面新圖 · 🤝 好友借精靈 · 💾 存檔轉移</small></span>
+        <span class="cl-ver" id="changelogVersion">v3.0</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
@@ -3162,6 +3165,11 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加喺陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v3.0",date:"2026-12-13",title:"🎨 主畫面新圖登場",items:[
+    "抽卡大廳頂部新增主畫面橫額圖：星空漸變底色，色違阿爾宙斯企正中，色違超夢、烈空坐、故勒頓、噴火龍圍住，皮卡丘企最前，四角精靈球裝飾，連標題同「抽卡・對戰・排行榜・好友借精靈」一齊設計；橫額闊度 100%、16:9 裁切、圓角顯示，手機同電腦都啱睇",
+    "圖片載入唔到時會自動隱藏橫額，唔會爛版，原本標題、精選精靈同大廳版面照常顯示",
+    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友、借精靈、存檔轉移同 💎 寶石公式全部保留"
+  ]},
   {version:"v2.9",date:"2026-12-13",title:"🤝 好友借精靈＋💾 存檔轉移登場",items:[
     "新增好友借精靈：喺「🏆 排行榜／好友」嘅「👥 好友」頁揀已接受好友，再揀自己已擁有精靈（顯示稀有度／Lv／合成／✨色違／CP），一鍵借出 24 小時；借出者自己照用唔受影響，唔會扣精靈，借出時嘅等級、合成、星級、裝備同戰鬥數值會做快照畀對方用",
     "借用限制：同時最多借出 3 隻、借入 3 隻；同一隻精靈同一時間只可借畀一位好友；只可借畀已接受好友，借出前會即時檢查對方借入名額",
@@ -3401,7 +3409,7 @@ function buildExportPayload(){
   return{
     app:"monster-gacha-pokedex",
     format:1,
-    version:typeof CURRENT_VERSION!=="undefined"?CURRENT_VERSION:"v2.9",
+    version:typeof CURRENT_VERSION!=="undefined"?CURRENT_VERSION:"v3.0",
     exportedAt:new Date().toISOString(),
     game:state,
     social:socialData

@@ -470,6 +470,25 @@ nav{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:0;width
 .bag-actions .fusion-card-max-btn{background:linear-gradient(#fde68a,#f59e0b);color:#451a03}
 .bag-actions .fusion-card-btn small,.bag-actions .fusion-card-max-btn small{display:block;font-size:10.5px;opacity:.88;margin-top:1px}
 .bag-actions .cant{opacity:.58;filter:grayscale(.35)}
+/* v3.6 一鍵合成全部精靈 */
+.bulk-fusion-btn{width:100%;margin:10px 0 4px;border:4px solid #05081a;border-radius:16px;padding:12px 10px;color:#fff;
+  background:linear-gradient(120deg,#7e22ce,#db2777 55%,#f59e0b);font-size:19px;line-height:1.25;box-shadow:0 5px 0 #05081a,0 0 20px rgba(219,39,119,.5);
+  text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.bulk-fusion-btn small{display:block;font-size:13px;margin-top:3px;text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+.bulk-fusion-btn.cant{filter:grayscale(.45);opacity:.75;box-shadow:0 5px 0 #05081a}
+.bulk-fusion-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.bulk-fusion-summary .stat{background:rgba(255,255,255,.08);border:2px solid rgba(216,180,254,.5);border-radius:14px;padding:9px 4px;text-align:center}
+.bulk-fusion-summary .stat small{display:block;font-size:12px;opacity:.85}
+.bulk-fusion-summary .stat b{font-size:19px;color:#fde68a}
+.bulk-fusion-list{display:grid;gap:8px;margin-top:12px;max-height:46vh;overflow-y:auto;padding-right:2px}
+.bulk-fusion-row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.07);
+  border:2px solid rgba(216,180,254,.45);border-radius:14px;padding:7px 10px;text-align:left}
+.bulk-fusion-row img{width:52px;height:52px;object-fit:contain}
+.bulk-fusion-row h4{margin:0;font-size:16px;line-height:1.3}
+.bulk-fusion-row p{margin:2px 0 0;font-size:12.5px;line-height:1.45;opacity:.92}
+.bulk-fusion-row .bf-to{font-family:"Press Start 2P",monospace;font-size:12px;color:#fde68a;text-align:right;line-height:1.7;white-space:nowrap}
+.bulk-fusion-row .bf-to small{display:block;font-family:inherit;font-size:11.5px;color:#f5d0fe}
+.detail-actions .bulk-fusion-confirm{background:linear-gradient(120deg,#7e22ce,#db2777);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.4)}
 .unit .fusion-badge{font-size:10.5px;padding:0 6px;border-width:1.5px}
 .dex-card .fusion-badge{font-size:11px;padding:0 6px}
 @media (max-width:370px){.fusion-btns{grid-template-columns:1fr}.fusion-action-btn{min-height:52px}}
@@ -1157,8 +1176,8 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>🏳️ 大技橫額標誌 · 🌟 唔閃白 · 💾 取消存檔轉移</small></span>
-        <span class="cl-ver" id="changelogVersion">v3.5</span>
+        <span class="cl-main">更新日誌<small>⚡ 一鍵合成全部精靈 · 🏳️ 大技橫額標誌 · 🌟 唔閃白</small></span>
+        <span class="cl-ver" id="changelogVersion">v3.6</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
@@ -1235,6 +1254,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
         <div class="progress shiny-progress"><i id="shinyProgressBar"></i></div>
       </div>
       <div class="section-head"><h2>精靈圖鑑</h2><span id="dexHint">未遇見的精靈是剪影</span></div>
+      <button class="bulk-fusion-btn" data-bulk-fusion aria-haspopup="dialog" aria-label="一鍵合成全部可合成精靈">⚡ 一鍵合成全部精靈<small data-bulk-fusion-summary>用現有同種材料，將全部可合成精靈升到最高可達（上限 +5）</small></button>
       <div class="dex-tools">
         <label class="search-box"><span aria-hidden="true">🔍</span><input id="dexSearch" type="search" inputmode="search" placeholder="搜尋編號或名稱（例：25、皮卡丘、Pikachu）" aria-label="搜尋圖鑑"></label>
         <div class="select-row">
@@ -1303,6 +1323,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
         <div class="section-head" style="margin-top:2px"><h2>出戰隊伍</h2><span>🛡️ 前排 2 格＋🏹 後排 2 格＋🤝 借用位 · 點精靈開裝備欄</span></div>
         <div class="team-rows" id="teamSlots"></div>
         <div class="power-banner"><span>⚔️ 隊伍總戰力 CP</span><b id="teamPower">0</b></div>
+        <button class="bulk-fusion-btn" data-bulk-fusion aria-haspopup="dialog" aria-label="一鍵合成全部可合成精靈">⚡ 一鍵合成全部精靈<small data-bulk-fusion-summary>用現有同種材料，將全部可合成精靈升到最高可達（上限 +5）</small></button>
         <div class="mythic-set-banner" id="mythicSetBanner" aria-live="polite">🌈 神話套裝：同一隻精靈穿齊 4 件神話裝備，全隊 ATK／HP +15%</div>
         <div class="formation-actions">
           <button id="bestFormationBtn">✨ 一鍵最佳站位</button>
@@ -1408,6 +1429,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <div class="subview" id="sub-mons">
         <div class="section-head" style="margin-top:2px"><h2>精靈背包</h2><span id="bagCount">尚未獲得精靈</span></div>
+        <button class="bulk-fusion-btn" data-bulk-fusion aria-haspopup="dialog" aria-label="一鍵合成全部可合成精靈">⚡ 一鍵合成全部精靈<small data-bulk-fusion-summary>用現有同種材料，將全部可合成精靈升到最高可達（上限 +5）</small></button>
         <div class="filters" id="bagFilters" aria-label="背包稀有度篩選">
           <button class="chip on" data-bag-filter="all">全部</button>
           <button class="chip ur-chip" data-bag-filter="UR">UR</button>
@@ -2291,6 +2313,111 @@ function performFusion(id,mode,btn){
   }
   return true;
 }
+
+/* ---------- v3.6 一鍵合成全部精靈（預覽 → 確認 → 結果清單） ---------- */
+function bulkFusionPlan(){
+  var rows=[];
+  Object.keys(state.owned||{}).forEach(function(k){
+    var id=Number(k),m=BY_ID[id]; if(!m||!entry(id))return;
+    var from=fusionOf(id),mats=fusionMatsOf(id);
+    if(from>=MAX_FUSION||mats<1)return;
+    var use=Math.min(mats,MAX_FUSION-from),to=from+use;
+    rows.push({id:id,from:from,to:to,use:use,matsBefore:mats,matsAfter:mats-use,
+      beforeCP:totalPowerOf(id),afterCP:totalPowerAtFusion(id,to),inTeam:state.team.indexOf(id)>=0});
+  });
+  rows.sort(function(a,b){
+    return RARITY_ORDER[BY_ID[a.id].rarity]-RARITY_ORDER[BY_ID[b.id].rarity]||b.use-a.use||b.afterCP-a.afterCP||a.id-b.id;
+  });
+  var levels=0,mats=0,maxed=0;
+  rows.forEach(function(r){levels+=r.use;mats+=r.use;if(r.to>=MAX_FUSION)maxed++});
+  return {rows:rows,levels:levels,mats:mats,maxed:maxed};
+}
+function bulkFusionStats(){
+  var owned=0,maxed=0,waiting=0;
+  Object.keys(state.owned||{}).forEach(function(k){
+    var id=Number(k); if(!BY_ID[id]||!entry(id))return;
+    owned++;
+    if(fusionOf(id)>=MAX_FUSION)maxed++; else if(fusionMatsOf(id)<1)waiting++;
+  });
+  return {owned:owned,maxed:maxed,waiting:waiting};
+}
+function updateBulkFusionButtons(){
+  var plan=bulkFusionPlan(),st=bulkFusionStats(),text;
+  if(plan.rows.length)text="可合成 "+plan.rows.length+" 隻 · 共升 "+plan.levels+" 級 · 消耗材料 "+fmt(plan.mats)+" · 㩒入去先睇預覽";
+  else if(!st.owned)text="尚未獲得精靈 · 抽卡後儲重複精靈做合成材料";
+  else if(st.maxed>=st.owned)text="全部已擁有精靈都係 🌈 MAX +5，唔使再合成";
+  else text="暫時冇可用合成材料 · 抽到重複精靈先有材料（重複色違 +2）";
+  document.querySelectorAll("[data-bulk-fusion]").forEach(function(b){
+    b.classList.toggle("cant",!plan.rows.length);
+    var sm=b.querySelector("[data-bulk-fusion-summary]");
+    if(sm)sm.textContent=text;
+  });
+}
+function bulkFusionRowHTML(r,done){
+  var m=BY_ID[r.id],sh=hasShiny(r.id);
+  return '<div class="bulk-fusion-row"><img loading="lazy" decoding="async" src="'+animFor(r.id,sh)+'" alt="'+(sh?"色違":"")+esc(m.name)+'"'+imgOnErr(r.id,sh,"anim")+'>'+
+    '<div><h4>'+(sh?"✨ ":"")+esc(m.name)+' <span style="color:#fde68a;font-size:12.5px">'+m.rarity+'</span>'+(r.inTeam?' <span style="color:#86efac;font-size:12px">✓ 出戰中</span>':"")+'</h4>'+
+    '<p>合成 +'+r.from+' → <b style="color:#fde68a">+'+r.to+(r.to>=MAX_FUSION?" 🌈 MAX":"")+'</b> · 升 '+r.use+' 級<br>'+
+    (done?"已消耗":"消耗")+'材料 '+fmt(r.use)+'（剩 '+fmt(r.matsAfter)+'） · CP '+fmt(r.beforeCP)+' → <b style="color:#fde68a">'+fmt(r.afterCP)+'</b></p></div>'+
+    '<span class="bf-to">+'+r.to+'<small>'+(done?"完成 ✓":"升 "+r.use+" 級")+'</small></span></div>';
+}
+function bulkFusionSummaryHTML(plan){
+  return '<div class="bulk-fusion-summary">'+
+    '<div class="stat"><small>合成精靈</small><b>'+plan.rows.length+' 隻</b></div>'+
+    '<div class="stat"><small>總共升</small><b>'+plan.levels+' 級</b></div>'+
+    '<div class="stat"><small>消耗材料</small><b>🔮 '+fmt(plan.mats)+'</b></div></div>';
+}
+function openBulkFusionPreview(){
+  sClick();
+  var plan=bulkFusionPlan(),st=bulkFusionStats();
+  if(!plan.rows.length){
+    var msg=!st.owned?"你仲未獲得任何精靈。去抽卡大廳抽卡，抽到重複精靈就會自動轉成同種合成材料（普通重複 +1、✨ 重複色違 +2），儲夠材料再嚟一鍵合成啦！"
+      :st.maxed>=st.owned?"你全部 "+st.owned+" 種已擁有精靈都已經係 🌈 MAX +5，唔使再合成！之後抽到重複會照舊返還寶石。"
+      :"暫時冇精靈有可用合成材料（"+st.waiting+" 種未滿 +5 但材料係 0"+(st.maxed?"，另有 "+st.maxed+" 種已達 🌈 MAX +5":"")+"）。抽到重複精靈先有同種材料：普通重複 +1、✨ 重複色違 +2，儲夠之後㩒「⚡ 一鍵合成全部精靈」就會一次過升晒。";
+    openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
+      '<div class="detail-title"><h2>⚡ 一鍵合成全部精靈</h2></div>'+
+      '<p class="detail-desc">🔮 '+msg+'</p>'+
+      '<div class="detail-actions"><button data-close>知道了</button><button id="bulkFusionGoDraw">🎴 去抽卡儲材料</button></div>');
+    bindModalCommon();
+    $("bulkFusionGoDraw").onclick=function(){sClick();closeModal();switchView("lobby")};
+    return;
+  }
+  openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
+    '<div class="detail-title"><h2>⚡ 一鍵合成預覽</h2></div>'+
+    '<p class="detail-desc">以下精靈會用各自嘅同種合成材料，一次過升到目前材料可以去到嘅最高合成等級（上限 +5，每 +1 令 HP／ATK／CP 約 +12%）。確認之前唔會消耗任何材料；單隻合成照舊可以喺背包／詳情慢慢揀。</p>'+
+    bulkFusionSummaryHTML(plan)+
+    (plan.maxed?'<p class="detail-desc" style="margin-top:10px">🌈 其中 <b style="color:#fde68a">'+plan.maxed+' 隻</b>會直達 MAX +5！</p>':"")+
+    '<div class="bulk-fusion-list">'+plan.rows.map(function(r){return bulkFusionRowHTML(r,false)}).join("")+'</div>'+
+    '<div class="detail-actions"><button data-close>取消</button>'+
+    '<button class="bulk-fusion-confirm" id="bulkFusionConfirm">⚡ 確認合成 '+plan.rows.length+' 隻（共升 '+plan.levels+' 級）</button></div>');
+  bindModalCommon();
+  $("bulkFusionConfirm").onclick=function(){executeBulkFusion(this)};
+}
+function executeBulkFusion(btn){
+  var plan=bulkFusionPlan(); /* 執行前重新計算，確保跟最新存檔一致 */
+  if(!plan.rows.length){openBulkFusionPreview();return}
+  var results=[];
+  plan.rows.forEach(function(r){
+    var e=entry(r.id); if(!e)return;
+    e.fusion=r.to;
+    e.fusionMats=Math.max(0,fusionMatsOf(r.id)-r.use);
+    results.push(r);
+  });
+  save();
+  if(typeof B!=="undefined"&&B.running)results.forEach(function(r){syncAllyUnit(r.id,false)});
+  renderAll();
+  sFusion(plan.maxed>0);
+  var rect=btn&&btn.getBoundingClientRect?btn.getBoundingClientRect():null;
+  if(rect)particles(rect.left+rect.width/2,rect.top+rect.height/2,plan.maxed?110:70,true,true);
+  toast("⚡ 一鍵合成完成！"+results.length+" 隻共升 "+plan.levels+" 級，消耗材料 "+fmt(plan.mats)+(plan.maxed?"，"+plan.maxed+" 隻直達 🌈 MAX +5":""));
+  openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
+    '<div class="detail-title"><h2>🎉 一鍵合成完成！</h2></div>'+
+    '<p class="detail-desc">以下精靈已經升好，材料已扣除，CP／HP／ATK 即時生效並自動存檔'+(plan.maxed?"；🌈 有 "+plan.maxed+" 隻直達 MAX +5":"")+'。</p>'+
+    bulkFusionSummaryHTML(plan)+
+    '<div class="bulk-fusion-list">'+results.map(function(r){return bulkFusionRowHTML(r,true)}).join("")+'</div>'+
+    '<div class="detail-actions"><button data-close style="grid-column:1/-1">完成</button></div>');
+  bindModalCommon();
+}
 /* ---------- v2.0 精靈 Level / EXP 系統（Lv.1–100，每種精靈獨立，色違與普通版共用） ---------- */
 var MAX_LEVEL=100,EXP_PER_CANDY=10; /* 1 粒全域糖果 = 10 EXP */
 function levelOf(id){var e=entry(id);return e?Math.min(MAX_LEVEL,Math.max(1,Math.floor(e.level)||1)):1}
@@ -2743,7 +2870,7 @@ function renderBag(){
       '<button class="fusion-card-max-btn'+((fusionOf(id)>=MAX_FUSION||fusionMatsOf(id)<1)?" cant":"")+'" data-fusion-action="max" data-fusion-id="'+id+'" aria-label="一鍵合成'+esc(m.name)+'至最高可用等級">⚡ 一鍵最高<small>'+(fusionOf(id)>=MAX_FUSION?'已達 MAX +5':'可用材料 '+Math.min(fusionMatsOf(id),MAX_FUSION-fusionOf(id)))+'</small></button></span></div>';
   }).join("");
 }
-function renderAll(){renderHeader();renderDex();renderBag();renderGear();renderBattleInfo();renderTrainers();renderTrainerLobby();renderTrainerBar();if(typeof B!=="undefined"&&!B.running)renderArenaIdle()}
+function renderAll(){renderHeader();renderDex();renderBag();renderGear();renderBattleInfo();renderTrainers();renderTrainerLobby();renderTrainerBar();updateBulkFusionButtons();if(typeof B!=="undefined"&&!B.running)renderArenaIdle()}
 
 /* ---------- Navigation ---------- */
 function switchView(name){
@@ -3047,6 +3174,7 @@ document.addEventListener("click",function(e){
   if(trSummonGo){sClick();var sp=$("trainerSummon");if(sp)sp.scrollIntoView({behavior:"smooth",block:"center"});return}
   var trUp=e.target.closest("[data-trainer-up]");
   if(trUp){upgradeTrainer(trUp.dataset.trainerUp);return}
+  if(e.target.closest("[data-bulk-fusion]")){openBulkFusionPreview();return}
   var fusionBtn=e.target.closest("[data-fusion-action]");
   if(fusionBtn){performFusion(Number(fusionBtn.dataset.fusionId),fusionBtn.dataset.fusionAction,fusionBtn);return}
   if(e.target.closest("[data-borrow-row-toggle]")){toggleBorrowedRow();return}
@@ -3147,6 +3275,14 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加喺陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v3.6",date:"2026-12-13",title:"⚡ 一鍵合成全部精靈登場",items:[
+    "新增「⚡ 一鍵合成全部精靈」：精靈圖鑑、冒險對戰出戰隊伍同精靈背包頁頂都有明顯大按鈕，按鈕會即時顯示可合成幾多隻、共升幾多級、消耗幾多材料；一㩒就將全部可合成精靈用各自現有嘅同種合成材料，一次過升到最高可達等級（上限 +5）",
+    "先預覽、後執行：㩒掣會先彈預覽，列明幾多隻、總共升幾多級、消耗材料總數，仲逐隻顯示合成 +幾 → +幾、消耗材料同剩餘、CP 前後變化；㩒「確認合成」先真正扣除材料，取消唔會郁任何嘢",
+    "結果清單：合成完成後會顯示邊啲精靈升到 +幾（直達 🌈 MAX +5 會特別標示）、每隻消耗材料同新 CP，HP／ATK／CP 即時生效並自動存檔",
+    "冇材料有提示：如果暫時冇可用合成材料、未獲得精靈，或者全部已經 MAX +5，按鈕會顯示狀態，㩒入去會解釋點儲材料（普通重複 +1、✨ 重複色違 +2）並可直達抽卡大廳",
+    "單隻合成照舊保留：背包每隻嘅「🔮 合成 +1／⚡ 一鍵最高」同詳情合成面板不變，想慢慢揀邊隻升都得",
+    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友、借精靈、主畫面橫額、網頁 App 新圖、大技橫額標誌同 💎 寶石公式全部保留（無存檔轉移）"
+  ]},
   {version:"v3.5",date:"2026-12-13",title:"🏳️ 大技橫額標誌登場",items:[
     "出大技有橫額標誌：精靈大技能量集滿自動施放時，戰鬥舞台中央會平穩淡入一條橫額，寫明邊隻精靈放大招同招式名（例如「超夢 · 精神強念」），停留一陣再淡出；連續出大技會順序逐個顯示，唔會疊埋一齊",
     "訓練家主動技同樣有橫額標誌：手動或自動施放主動技時，橫額會顯示訓練家名同技能名，藍色邊框同精靈大技金色邊框分得開",

@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<!-- v3.9 主畫面 App 快取更新修正：每次開啟都向伺服器攞最新版，唔好用舊快取（存檔喺 localStorage，唔受影響） -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -166,6 +170,13 @@ main{padding:14px 15px calc(var(--bottom) + max(env(safe-area-inset-bottom,0px),
 .changelog-btn .cl-ver{flex:0 0 auto;font-family:"Press Start 2P",monospace;font-size:10px;background:#e3352b;color:#fff;
   border:2px solid #05081a;border-radius:8px;padding:6px 7px;box-shadow:2px 2px 0 #05081a}
 .changelog-btn .cl-arrow{flex:0 0 auto;font-size:20px;color:#92400e}
+/* v3.9 大廳版本＋主畫面 App 更新提示 */
+.update-tip{margin-top:10px;border:3px solid #05081a;border-radius:14px;padding:9px 12px;
+  background:linear-gradient(120deg,rgba(56,189,248,.28),rgba(37,99,235,.30));box-shadow:0 4px 0 #05081a;
+  font-size:13.5px;line-height:1.55;color:#dbeafe}
+.update-tip b{color:#fde68a}
+.update-tip .ut-ver{font-family:"Press Start 2P",monospace;font-size:10px;background:#e3352b;color:#fff;
+  border:2px solid #05081a;border-radius:7px;padding:4px 6px;margin-left:4px;vertical-align:1px}
 .log-head-row{display:flex;align-items:flex-start;gap:10px;padding-right:44px}
 .log-head-row h2{margin:2px 0 0;font-size:27px;line-height:1.15}
 .log-current{margin:7px 0 0;color:#c7d2fe;font-size:14px;line-height:1.5}
@@ -1199,10 +1210,12 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>🌈 UR 200 抽保底 · 🔁 戰敗返返去 1-1 · ⚡ 一鍵合成</small></span>
-        <span class="cl-ver" id="changelogVersion">v3.8</span>
+        <span class="cl-main">更新日誌<small>📱 主畫面 App 更新修正 · 🌈 UR 200 抽保底 · 🔁 戰敗返 1-1</small></span>
+        <span class="cl-ver" id="changelogVersion">v3.9</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
+
+      <div class="update-tip" aria-label="目前版本與更新提示">📱 目前版本<span class="ut-ver" id="lobbyVersion">v3.9</span><br>如未更新請<b>完全關閉 App 再開</b>，<b>唔好刪 App</b> 以免存檔唔見。</div>
 
       <button class="changelog-btn" data-goto="battle" aria-label="前往冒險對戰刷裝備" style="background:linear-gradient(120deg,#fecaca,#f87171 55%,#dc2626);color:#450a0a">
         <span class="cl-ico" aria-hidden="true">⚔️</span>
@@ -3335,6 +3348,12 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加喺陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v3.9",date:"2026-12-13",title:"📱 主畫面 App 快取更新修正",items:[
+    "主畫面 App 唔再停留舊版：加入 no-cache 設定（Cache-Control: no-cache／no-store／must-revalidate、Pragma: no-cache、Expires: 0），每次開啟遊戲都會向伺服器攞最新版本，唔會再因為快取而停留喺 v3.7／舊版冇保底",
+    "大廳顯示目前版本：抽卡大廳更新日誌下方新增「📱 目前版本 v3.9」提示卡，一眼睇到自己玩緊邊個版本；更新日誌按鈕同日誌入面嘅版本亦同步顯示 v3.9",
+    "如未更新點做：提示卡寫明「如未更新請完全關閉 App 再開，唔好刪 App 以免存檔唔見」— 完全關閉（喺多工畫面滑走）再重新開啟就會更新到最新版，存檔會保留；唔好刪走主畫面 App 再加，刪 App 有機會令原本存檔唔見",
+    "存檔相容：原本存檔、🌈 UR 200 抽保底（進度照舊）、抽卡、圖鑑、色違、Level、合成 +5、一鍵合成、神話裝備、訓練家召喚（50 抽 SSS 保底）、冒險對戰、戰敗返 1-1、全球排行榜、好友、借精靈、主畫面橫額、網頁 App 新圖、大技橫額標誌同 💎 寶石公式全部保留（無存檔轉移）"
+  ]},
   {version:"v3.8",date:"2026-12-13",title:"🌈 UR 保底 200 抽登場",items:[
     "🌈 UR 保底：精靈抽卡累計抽數，200 抽內必出 UR — 第 200 抽強制 UR（隨機 UR 物種，✨ 色違照舊獨立 2% 判定，可以係色違 UR）；UR 自然機率維持 1%，SSR 4%／SR 20%／R 75% 不變",
     "抽到 UR 即重置：無論自然抽中定保底出 UR，保底計數即刻歸零重新累計；單抽同十連每一抽都計入保底，十連中途出 UR 之後嘅抽數會由 0 重新計",
@@ -3544,6 +3563,7 @@ function openChangelog(){
   $("modalCard").scrollTop=0;
 }
 $("changelogVersion").textContent=CURRENT_VERSION;
+if($("lobbyVersion"))$("lobbyVersion").textContent=CURRENT_VERSION; /* v3.9 大廳版本同步 */
 $("changelogBtn").addEventListener("click",openChangelog);
 function tearPackFx(){
   var pack=$("pack"); sTear();

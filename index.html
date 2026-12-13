@@ -1176,8 +1176,8 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>⚡ 一鍵合成全部精靈 · 🏳️ 大技橫額標誌 · 🌟 唔閃白</small></span>
-        <span class="cl-ver" id="changelogVersion">v3.6</span>
+        <span class="cl-main">更新日誌<small>🔁 戰敗返返去 1-1 · ⚡ 一鍵合成 · 🏳️ 大技橫額標誌</small></span>
+        <span class="cl-ver" id="changelogVersion">v3.7</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
@@ -1370,7 +1370,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
           <button class="battle-btn" id="battleAutoBtn" aria-pressed="false">🚀 自動推進<small>勝利自動下一關</small></button>
         </div>
         <div class="fail-actions" id="failActions">
-          <button class="farm" id="failFarmBtn">🔁 刷上一關<small style="display:block;font-size:11.5px;opacity:.8">安全掛機刷資源</small></button>
+          <button class="farm" id="failFarmBtn">🔁 由 1-1 重新挑戰<small style="display:block;font-size:11.5px;opacity:.8">戰敗，返返去 Stage 1-1 重新打過</small></button>
           <button id="failDexBtn">📖 去圖鑑升級</button>
           <button id="failLobbyBtn">🎴 回大廳抽卡</button>
         </div>
@@ -1611,7 +1611,7 @@ var SHINY_RATE=0.02; /* 每一抽獨立 2% 色違，與稀有度機率互不影�
 /* ---------- State ---------- */
 var SAVE_KEY="monster-gacha-pokedex-v1";
 var state=freshState();
-function freshState(){return{gems:3000,candy:0,owned:{},shiny:{},team:[],sound:true,totalPulls:0,gear:[],forge:0,equip:{},stage:1,maxStage:1,battleSpeed:1,autoAdvance:false,fusionMigrated:true,trainers:{unlocked:{},levels:{},active:null,shards:{},pulls:0,pity:0},trainerAuto:true,borrowedLoan:null}}
+function freshState(){return{gems:3000,candy:0,owned:{},shiny:{},team:[],sound:true,totalPulls:0,gear:[],forge:0,equip:{},stage:1,maxStage:1,unlockStage:1,runRewards:{gems:0,candy:0,stones:0,gear:0,exp:0,mats:0,stages:0},battleSpeed:1,autoAdvance:false,fusionMigrated:true,trainers:{unlocked:{},levels:{},active:null,shards:{},pulls:0,pity:0},trainerAuto:true,borrowedLoan:null}} /* v3.7 maxStage=歷史最高紀錄（排行榜用，戰敗唔跌）；unlockStage=本輪可挑戰上限（戰敗重置返 1） */
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){} if(typeof scheduleSocialSync==="function")scheduleSocialSync()} /* v2.6 通關／抽卡／換隊後自動同步排行榜（debounce） */
 function load(){
   var hadValidSave=false;
@@ -2151,7 +2151,7 @@ function trainerMaterialDrop(chance,label){
   var ids=state.team.filter(function(id){return entry(id)});
   if(!ids.length)return false;
   var id=ids[Math.floor(Math.random()*ids.length)],e=entry(id);
-  e.fusionMats=(e.fusionMats||0)+1; save();
+  e.fusionMats=(e.fusionMats||0)+1; addBattleReward("mats",1); save(); /* v3.7 計入沿途結算 */
   battleLog("🔮 "+label+"：<b>"+esc(BY_ID[id].name)+"</b> 合成材料 +1（持有 "+e.fusionMats+"）");
   return true;
 }
@@ -2195,7 +2195,7 @@ function castTrainerSkill(){
     enemies.forEach(function(e){dealDamage(atk4,e,2.4,true)});
   }else if(t.id==="xi"){
     allies.forEach(function(a){a.shield=Math.min(a.maxHp,(a.shield||0)+Math.round(a.maxHp*0.25));a.ult=Math.min(100,a.ult+35);floater(a,"🛡️+⚡","shield");updateUnitBar(a)});
-    state.forge+=3; B.rewards.stones+=3; save(); renderGear();
+    state.forge+=3; addBattleReward("stones",3); save(); renderGear();
     battleLog("🔩 發明支援：強化石 +3（持有 "+fmt(state.forge)+"）");
   }else if(t.id==="hao"){
     var atk5=trainerAttacker(15,160);
@@ -3275,6 +3275,15 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加喺陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v3.7",date:"2026-12-13",title:"🔁 戰敗返返去 1-1 重新打過",items:[
+    "戰敗重新打過：全隊戰敗或者 Boss 超時，唔再退回上一關，目前挑戰關卡直接重置返 Stage 1-1，要由 1-1 一關一關重新打上去；戰敗結算會清楚顯示「戰敗，返返去 1-1 重新挑戰」，㩒「🔁 由 1-1 重新挑戰」即刻再戰",
+    "唔可以跳關：戰敗後本輪可挑戰上限同步重置返 1-1，唔可以用 ▶ 跳返去之前打到嘅關卡；每通關一關，本輪上限先逐關解鎖返上去",
+    "最高紀錄保留唔跌：歷史最高關卡紀錄同全球排行榜最高關照舊保留，關卡資訊會顯示「🏆 最高紀錄」畀你睇返打到邊；首次通關額外寶石只會喺打破紀錄嗰陣派，重新打過舊關唔會重複拎",
+    "沿途獎勵照入袋、唔會扣返：返 1-1 之前，沿途打贏關卡／波次拎到嘅 💎 寶石、🍬 糖果、🔩 強化石、🎒 裝備、🔮 合成材料同 📈 EXP 全部照有、即時入袋；戰敗結算會顯示今次沿途打贏幾多關、共拎到幾多寶石同獎勵（連同今場已打贏波次嘅獎勵），結算完先返 1-1，之後重新累計",
+    "存檔全部保留：精靈、色違、Level、合成 +5、裝備、寶石、糖果、圖鑑、訓練家同好友借精靈全部唔受影響；主動撤退唔算戰敗，唔會重置關卡，撤退前拎到嘅獎勵同樣照入袋並計入沿途結算",
+    "自動推進照舊：開咗自動推進嘅話，勝利自動下一關；一旦戰敗，會自動由 Stage 1-1 重新打過，一路再推上去",
+    "存檔相容：原本存檔、抽卡、圖鑑、色違、Level、合成 +5、一鍵合成、神話裝備、訓練家召喚、冒險對戰、全球排行榜、好友、借精靈、主畫面橫額、網頁 App 新圖、大技橫額標誌同 💎 寶石公式全部保留（無存檔轉移）；舊存檔之前已解鎖嘅關卡照舊可揀，第一次戰敗先重置返 1-1"
+  ]},
   {version:"v3.6",date:"2026-12-13",title:"⚡ 一鍵合成全部精靈登場",items:[
     "新增「⚡ 一鍵合成全部精靈」：精靈圖鑑、冒險對戰出戰隊伍同精靈背包頁頂都有明顯大按鈕，按鈕會即時顯示可合成幾多隻、共升幾多級、消耗幾多材料；一㩒就將全部可合成精靈用各自現有嘅同種合成材料，一次過升到最高可達等級（上限 +5）",
     "先預覽、後執行：㩒掣會先彈預覽，列明幾多隻、總共升幾多級、消耗材料總數，仲逐隻顯示合成 +幾 → +幾、消耗材料同剩餘、CP 前後變化；㩒「確認合成」先真正扣除材料，取消唔會郁任何嘢",
@@ -3785,6 +3794,14 @@ function sanitizeGearState(){
   if(typeof state.stage!=="number"||!(state.stage>=1))state.stage=1;
   if(typeof state.maxStage!=="number"||!(state.maxStage>=1))state.maxStage=1;
   state.stage=Math.floor(state.stage); state.maxStage=Math.max(state.stage,Math.floor(state.maxStage));
+  /* v3.7 本輪可挑戰上限：舊存檔未有 unlockStage 時，之前已解鎖嘅關卡照舊可揀，第一次戰敗先重置返 1-1 */
+  if(typeof state.unlockStage!=="number"||!(state.unlockStage>=1))state.unlockStage=state.maxStage;
+  state.unlockStage=Math.min(state.maxStage,Math.max(state.stage,Math.floor(state.unlockStage)));
+  /* v3.7 沿途獎勵累計（戰敗結算顯示，之後清零重新累計） */
+  if(!state.runRewards||typeof state.runRewards!=="object"||Array.isArray(state.runRewards))state.runRewards={gems:0,candy:0,stones:0,gear:0,exp:0,mats:0,stages:0};
+  ["gems","candy","stones","gear","exp","mats","stages"].forEach(function(k){
+    var v=+state.runRewards[k]; state.runRewards[k]=(isFinite(v)&&v>0)?Math.floor(v):0;
+  });
   state.battleSpeed=state.battleSpeed===2?2:1;
   state.autoAdvance=!!state.autoAdvance;
   state.team=(state.team||[]).filter(function(id,i,arr){return BY_ID[id]&&entry(id)&&arr.indexOf(id)===i}).slice(0,4);
@@ -4228,9 +4245,10 @@ function renderBattleInfo(){
   var theme=ALL_TYPES[(Math.floor((n-1)/10))%ALL_TYPES.length];
   $("stageSub").innerHTML=theme+"屬性地帶 · 建議 CP <b>"+fmt(recommendedCP(n))+"</b> · 我方 CP <b>"+fmt(teamCP())+"</b><br>"+
     (boss?"Boss 關：必掉 🎁 精靈寶箱（2 件裝備＋強化石）":"每波 35% 掉裝備 · 第 5 關倍數有 Boss 寶箱")+
-    " · "+(state.maxStage>1?"已解鎖至 Stage "+stageLabel(state.maxStage).slice(6):"未通關 · 已解鎖 Stage 1-1");
+    " · "+(state.maxStage>1?"🏆 最高紀錄 "+stageLabel(state.maxStage-1)+" 第 "+(state.maxStage-1)+" 關 · 本輪可挑戰至 "+stageLabel(state.unlockStage||state.maxStage):"未通關 · 由 Stage 1-1 開始")+
+    "<br>⚠️ 全隊戰敗或 Boss 超時，會返返去 1-1 重新打過（沿途獎勵照入袋、最高紀錄保留）";
   $("stagePrev").disabled=B.running||n<=1;
-  $("stageNext").disabled=B.running||n>=state.maxStage;
+  $("stageNext").disabled=B.running||n>=(state.unlockStage||state.maxStage);
   var sb=$("battleSpeedBtn");
   sb.innerHTML="⏩ 速度 ×"+B.speed+"<small>點按切換 ×"+(B.speed===1?2:1)+"</small>";
   sb.classList.toggle("on",B.speed===2); sb.setAttribute("aria-pressed",B.speed===2?"true":"false");
@@ -4464,7 +4482,8 @@ function grantBattleExp(baseExp,label){
   var results=expAllies.map(function(u){
     var amt=Math.max(1,Math.round(baseExp*(u.alive?1:0.5)*(1+bonus/100)));
     var res=gainExp(u.monId,amt);
-    B.rewards.exp+=amt;
+    addBattleReward("exp",amt);
+    if(res.convertedGems)addBattleReward("gems",res.convertedGems); /* v3.7 EXP 溢出轉寶石都計入結算 */
     if(res.levelsUp>0){
       anyLevelUp=true;
       B.levelUps.push({id:u.monId,name:u.name,from:res.from,to:res.to});
@@ -4493,6 +4512,29 @@ function expSummaryText(){
   if(!B.rewards||!B.rewards.exp)return"";
   var ups=levelUpSummaryList();
   return " · 📈 EXP +"+fmt(B.rewards.exp)+(ups.length?"（升級："+ups.join("、")+"）":"");
+}
+/* v3.7 沿途獎勵累計：獎勵一入袋即累計，戰敗結算顯示總數，之後清零重新累計 */
+function emptyRunRewards(){return{gems:0,candy:0,stones:0,gear:0,exp:0,mats:0,stages:0}}
+function ensureRunRewards(){
+  if(!state.runRewards||typeof state.runRewards!=="object"||Array.isArray(state.runRewards))state.runRewards=emptyRunRewards();
+  ["gems","candy","stones","gear","exp","mats","stages"].forEach(function(k){
+    var v=+state.runRewards[k]; state.runRewards[k]=(isFinite(v)&&v>0)?Math.floor(v):0;
+  });
+  return state.runRewards;
+}
+function addBattleReward(key,amt){
+  if(!B.rewards||!amt)return;
+  B.rewards[key]=(B.rewards[key]||0)+amt;
+  var r=ensureRunRewards(); r[key]=(r[key]||0)+amt; /* 獎勵一入袋即計入沿途累計，中途重新整理都唔會少計 */
+}
+function countRunStageClear(){ensureRunRewards().stages++}
+function runRewardSummaryText(r){
+  var parts=["💎 寶石 +"+fmt(r.gems),"🍬 糖果 +"+fmt(r.candy)];
+  if(r.stones)parts.push("🔩 強化石 +"+fmt(r.stones));
+  if(r.gear)parts.push("🎒 裝備 "+fmt(r.gear)+" 件");
+  if(r.mats)parts.push("🔮 合成材料 +"+fmt(r.mats));
+  if(r.exp)parts.push("📈 EXP +"+fmt(r.exp));
+  return parts.join(" · ");
 }
 function updateUnitBar(u){
   if(!u.el)return;
@@ -4533,7 +4575,7 @@ function startBattle(){
   $("failActions").classList.remove("show");
   B.running=true; B.paused=false; B.transition=false; B.waitingChest=false; B.chestShown=false;
   B.stage=state.stage; B.wave=1; B.trainerEnergy=30; B.time=0; /* v2.3 訓練家技能能量由 30 開始累積 */
-  B.rewards={gems:0,candy:0,stones:0,gear:0,exp:0}; B.levelUps=[];
+  B.rewards={gems:0,candy:0,stones:0,gear:0,exp:0,mats:0}; B.levelUps=[];
   var teamAtkBonus=teamAffixSum("teamAtk");
   B.allies=state.team.map(function(id,i){
     var u=makeAlly(id,i);
@@ -4743,7 +4785,7 @@ function grantRewards(gems,candy,stones,label){
   var gemBonus=teamAffixSum("gem")+tp.gem,candyBonus=teamAffixSum("candy")+tp.candy;
   var g=Math.round(gems*(1+gemBonus/100)),c=Math.round(candy*(1+candyBonus/100));
   state.gems+=g; state.candy+=c; state.forge+=stones||0;
-  B.rewards.gems+=g; B.rewards.candy+=c; B.rewards.stones+=stones||0;
+  addBattleReward("gems",g); addBattleReward("candy",c); addBattleReward("stones",stones||0);
   save(); renderHeader(); renderGear();
   if(g>0)flyReward("💎",g);
   if(c>0)setTimeout(function(){flyReward("🍬",c)},180);
@@ -4763,7 +4805,7 @@ function addLootChip(item){
 }
 function dropGear(boss,deferMythicFx){
   var item=addGear(genGear(B.stage,boss));
-  B.rewards.gear++;
+  addBattleReward("gear",1);
   save(); renderGear(); addLootChip(item);
   var slot=GEAR_SLOT_MAP[item.slot];
   battleLog((item.q===MYTHIC_Q?"🌈 <b>神話裝備掉落！</b>":"🎁 掉落裝備：")+"<b>"+esc(item.name)+"</b>（"+slot.icon+" "+slot.name+" · "+GEAR_QUALITY[item.q].name+" · 評分 "+fmt(gearScore(item))+"）");
@@ -4795,7 +4837,7 @@ function waveWin(){
   if(bossWave){
     var chestGear=[dropGear(true,true),dropGear(true,true)]; /* 神話全屏提示延至開箱時顯示 */
     var chestStones=Math.round((8+B.stage*2)*(1+tp.stoneDrop/100));
-    state.forge+=chestStones; B.rewards.stones+=chestStones;
+    state.forge+=chestStones; addBattleReward("stones",chestStones);
     save(); renderGear();
     B.waitingChest=true;
     B.afterChest=function(){stageClear()};
@@ -4823,7 +4865,9 @@ function stageClear(){
   grantRewards(isFirstClear?firstClearGemReward(cleared):0,5+cleared*2,0,
     "🎉 <b>"+stageLabel(cleared)+" 第 "+cleared+" 關通關"+(isFirstClear?" · 首次通關額外獎勵":"獎勵")+"</b>");
   grantBattleExp(clearExpBase(cleared),"通關額外");
-  if(cleared>=state.maxStage)state.maxStage=cleared+1;
+  if(cleared>=state.maxStage)state.maxStage=cleared+1; /* 歷史最高紀錄，只升唔跌 */
+  state.unlockStage=Math.max(state.unlockStage||1,cleared+1); /* v3.7 本輪可挑戰上限逐關解鎖 */
+  countRunStageClear(); /* v3.7 沿途打贏關數 +1（獎勵已即時入袋累計） */
   trainerSayActive("win",3000); /* v2.5 通關唔再解鎖訓練家，角色要召喚先有 */
   save(); sWin();
   battleLog("🎉 <b>"+stageLabel(cleared)+" 通關！</b>本關共 💎 +"+fmt(B.rewards.gems)+" · 🍬 +"+fmt(B.rewards.candy)+
@@ -4850,15 +4894,23 @@ function defeat(reason){
   clearInterval(B.timer);
   sLose();
   var failed=B.stage;
-  if(state.stage>1)state.stage=state.stage-1;
-  save();
-  battleLog(reason+" 退回 <b>"+stageLabel(state.stage)+" 第 "+state.stage+" 關</b>安全掛機。已賺獎勵保留"+expSummaryText()+"。用糖果升級精靈、穿好裝備，或者重新抽卡再挑戰！");
-  toast("😵 第 "+failed+" 關挑戰失敗，退回第 "+state.stage+" 關");
+  /* v3.7 沿途獎勵照入袋、唔扣返：先結算今次沿途（連同今場已打贏波次）拎到幾多，再返 1-1 */
+  var run=ensureRunRewards(); /* 獎勵已即時入袋累計，呢度只讀總數結算 */
+  var settlement={gems:run.gems,candy:run.candy,stones:run.stones,gear:run.gear,exp:run.exp,mats:run.mats,stages:run.stages};
+  state.runRewards=emptyRunRewards(); /* 結算完清零，下一輪重新累計 */
+  state.stage=1; state.unlockStage=1; /* 目前挑戰關卡同本輪上限重置返 1-1；maxStage 最高紀錄／排行榜保留唔跌 */
+  save(); renderHeader(); renderGear();
+  battleLog(reason+" 第 "+failed+" 關（"+stageLabel(failed)+"）挑戰失敗。");
+  battleLog("🧾 <b>今次沿途結算（已入袋，唔會扣返）</b>：沿途打贏 <b>"+settlement.stages+" 關</b>，共拎到 "+runRewardSummaryText(settlement)+"。");
+  battleLog("🔁 <b>戰敗，返返去 1-1 重新挑戰</b>（Stage 1-1 第 1 關，要一關一關重新打上去）。"+
+    (state.maxStage>1?"🏆 最高紀錄保留："+stageLabel(state.maxStage-1)+" 第 "+(state.maxStage-1)+" 關，排行榜最高關唔會跌；":"")+
+    "精靈、裝備、寶石、圖鑑存檔全部保留。用糖果升級精靈、穿好裝備，或者重新抽卡再由 1-1 打上去！");
+  toast("😵 戰敗，返返去 1-1 重新挑戰 · 💎+"+fmt(settlement.gems)+" 已入袋");
   trainerSayActive("lose",3200);
   $("failActions").classList.add("show");
   renderBattleInfo(); renderArenaIdle();
   if(B.auto){
-    battleLog("🔁 自動連戰：喺第 "+state.stage+" 關刷資源同裝備……");
+    battleLog("🔁 自動連戰：由 Stage 1-1 重新打過……");
     setTimeout(function(){if(!B.running&&B.auto)startBattle()},1800);
   }
 }
@@ -4867,8 +4919,9 @@ function retreat(){
   if(!B.running)return;
   B.running=false; B.transition=false; B.waitingChest=false;
   clearInterval(B.timer);
-  battleLog("🏳️ 已撤退。已獲得獎勵保留：💎 +"+fmt(B.rewards.gems)+" · 🍬 +"+fmt(B.rewards.candy)+" · 🎒 裝備 "+B.rewards.gear+" 件"+expSummaryText());
-  toast("🏳️ 已撤退，獎勵已保留");
+  save(); /* v3.7 撤退獎勵已即時入袋累計，唔重置關卡 */
+  battleLog("🏳️ 已撤退，關卡唔重置。已獲得獎勵照入袋、唔會扣返：💎 +"+fmt(B.rewards.gems)+" · 🍬 +"+fmt(B.rewards.candy)+" · 🎒 裝備 "+B.rewards.gear+" 件"+expSummaryText());
+  toast("🏳️ 已撤退，獎勵已入袋");
   trainerSayActive("idle",2600); renderTrainerBar();
   renderBattleInfo(); renderArenaIdle();
 }
@@ -4921,7 +4974,7 @@ $("stagePrev").addEventListener("click",function(){
   state.stage--; save(); sClick(); renderBattleInfo(); renderArenaIdle();
 });
 $("stageNext").addEventListener("click",function(){
-  if(B.running||state.stage>=state.maxStage)return;
+  if(B.running||state.stage>=(state.unlockStage||state.maxStage))return; /* v3.7 戰敗後本輪上限重置，唔可以跳返去之前關卡 */
   state.stage++; save(); sClick(); renderBattleInfo(); renderArenaIdle();
 });
 $("battleStartBtn").addEventListener("click",function(){
@@ -4939,7 +4992,7 @@ $("battleSpeedBtn").addEventListener("click",function(){
 });
 $("battleAutoBtn").addEventListener("click",function(){
   B.auto=!B.auto; state.autoAdvance=B.auto; save(); sClick(); renderBattleInfo();
-  toast(B.auto?"🚀 自動推進已開啟：勝利自動下一關，失敗退回上一關刷資源":"🚀 自動推進已關閉");
+  toast(B.auto?"🚀 自動推進已開啟：勝利自動下一關，戰敗結算沿途獎勵後返返去 1-1 重新打過":"🚀 自動推進已關閉");
   if(B.auto&&!B.running)startBattle();
 });
 $("failFarmBtn").addEventListener("click",function(){sClick();$("failActions").classList.remove("show");startBattle()});

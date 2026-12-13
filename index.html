@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<!-- v3.9 主畫面 App 快取更新修正：每次開啟都向伺服器攞最新版，唔好用舊快取（存檔喺 localStorage，唔受影響） -->
+<!-- v4.0 裝備等級 S/A/B/C/D 整合版；保留 v3.9 主畫面 App 快取更新修正（存檔喺 localStorage，唔受影響） -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -907,6 +907,28 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 .gear-card .gc-foot b{color:#fff}
 .gear-card .wearer{position:absolute;top:7px;right:7px;background:var(--gold);color:#451a03;border:2px solid #05081a;border-radius:999px;padding:1px 8px;font-size:11.5px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gear-lv{color:#fde68a}
+/* v4.0 裝備等級徽章：S金 A紫 B藍 C綠 D灰 */
+.grade-badge{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 5px;border:2px solid #05081a;border-radius:8px;font-family:"Press Start 2P",monospace;font-size:11px;line-height:1;vertical-align:middle;box-shadow:0 2px 0 #05081a;margin-left:5px}
+.grade-badge.small{min-width:20px;height:20px;font-size:9px;border-radius:6px;margin-left:4px}
+.grade-badge.gS{background:linear-gradient(#fde68a,#f59e0b);color:#451a03}
+.grade-badge.gA{background:linear-gradient(#c084fc,#7e22ce);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.45)}
+.grade-badge.gB{background:linear-gradient(#7dd3fc,#2563eb);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.45)}
+.grade-badge.gC{background:linear-gradient(#86efac,#22c55e);color:#052e16}
+.grade-badge.gD{background:linear-gradient(#d1d5db,#9ca3af);color:#111827}
+.chip[data-gear-grade="S"]{background:linear-gradient(#fde68a,#f59e0b);color:#451a03}
+.chip[data-gear-grade="A"]{background:linear-gradient(#c084fc,#7e22ce);color:#fff}
+.chip[data-gear-grade="B"]{background:linear-gradient(#7dd3fc,#2563eb);color:#fff}
+.chip[data-gear-grade="C"]{background:linear-gradient(#86efac,#22c55e);color:#052e16}
+.chip[data-gear-grade="D"]{background:linear-gradient(#d1d5db,#9ca3af);color:#111827}
+.chip[data-gear-grade].on{outline:3px solid #fff;outline-offset:1px}
+.grade-note{margin-top:12px;border:3px solid rgba(250,204,21,.8);border-radius:15px;padding:10px 12px;background:rgba(250,204,21,.12);color:#fef3c7;font-size:14px;line-height:1.55}
+.grade-note b{color:#fde68a}
+.grade-reroll-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.grade-reroll-row button{border:3px solid #05081a;border-radius:13px;background:linear-gradient(#fde68a,#f59e0b);color:#451a03;padding:9px 6px;font-size:15.5px;box-shadow:0 4px 0 #05081a;line-height:1.2}
+.grade-reroll-row button small{display:block;font-size:12.5px;opacity:.8;margin-top:2px}
+.reroll-rolls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.reroll-rolls .grade-badge{margin-left:0;opacity:.55}
+.reroll-rolls .grade-badge.best{opacity:1;outline:3px solid #fff;outline-offset:1px}
 /* gear detail / equip modal */
 .gear-detail-head{display:flex;gap:13px;align-items:center;padding-right:40px}
 .gear-detail-icon{flex:0 0 auto;width:86px;height:86px;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.85),rgba(125,211,252,.35) 55%,transparent 72%),rgba(5,8,26,.55);border:3px solid var(--qc,#fff);border-radius:19px}
@@ -1210,12 +1232,12 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>📱 主畫面 App 更新修正 · 🌈 UR 200 抽保底 · 🔁 戰敗返 1-1</small></span>
-        <span class="cl-ver" id="changelogVersion">v3.9</span>
+        <span class="cl-main">更新日誌<small>⭐ 裝備等級 S/A/B/C/D · 🌈 UR 200 抽保底 · 🔁 戰敗返 1-1</small></span>
+        <span class="cl-ver" id="changelogVersion">v4.0</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
-      <div class="update-tip" aria-label="目前版本與更新提示">📱 目前版本<span class="ut-ver" id="lobbyVersion">v3.9</span><br>如未更新請<b>完全關閉 App 再開</b>，<b>唔好刪 App</b> 以免存檔唔見。</div>
+      <div class="update-tip" aria-label="目前版本與更新提示">📱 目前版本<span class="ut-ver" id="lobbyVersion">v4.0</span><br>如未更新請<b>完全關閉 App 再開</b>，<b>唔好刪 App</b> 以免存檔唔見。</div>
 
       <button class="changelog-btn" data-goto="battle" aria-label="前往冒險對戰刷裝備" style="background:linear-gradient(120deg,#fecaca,#f87171 55%,#dc2626);color:#450a0a">
         <span class="cl-ico" aria-hidden="true">⚔️</span>
@@ -1430,6 +1452,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
         <div class="gear-tools">
           <select id="gearSort" aria-label="裝備排序">
             <option value="quality">排序：品質優先</option>
+            <option value="grade">排序：等級 S→D</option>
             <option value="score">排序：評分最高</option>
             <option value="newest">排序：最新獲得</option>
           </select>
@@ -1450,18 +1473,29 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
           <button class="chip" data-gear-q="3">傳說</button>
           <button class="chip mythic-chip" data-gear-q="4">🌈 神話</button>
         </div>
+        <div class="filters" id="gearGradeFilters" aria-label="裝備等級篩選" style="margin-top:2px">
+          <span class="filter-label">等級</span>
+          <button class="chip on" data-gear-grade="all">全部</button>
+          <button class="chip" data-gear-grade="S">S 級</button>
+          <button class="chip" data-gear-grade="A">A 級</button>
+          <button class="chip" data-gear-grade="B">B 級</button>
+          <button class="chip" data-gear-grade="C">C 級</button>
+          <button class="chip" data-gear-grade="D">D 級</button>
+        </div>
         <div class="gear-rates" aria-label="裝備品質掉落機率">
-          <h3>🌈 裝備品質機率（傳說之上：神話 Mythic）</h3>
+          <h3>⭐ 裝備品質＋等級機率（等級同品質分開抽）</h3>
           <div class="gr-row"><span class="gr-tag">⚔️ 普通波次掉裝時</span><span>普通 <b>54%</b> · 稀有 <b>29%</b> · 史詩 <b>12%</b> · 傳說 <b>4%</b> · <span class="gr-mythic">🌈 神話 1%</span></span></div>
           <div class="gr-row"><span class="gr-tag">🎁 Boss 精靈寶箱（每件獨立）</span><span>普通 <b>15%</b> · 稀有 <b>38%</b> · 史詩 <b>30%</b> · 傳說 <b>12%</b> · <span class="gr-mythic">🌈 神話 5%</span></span></div>
-          <small>神話基礎屬性約為同關卡傳說 1.6 倍，固定 3 條隨機詞條，強化上限 +20（其他品質 +15）；同一隻精靈穿齊 4 件神話觸發「神話套裝」，全隊 ATK／HP +15%。</small>
+          <div class="gr-row"><span class="gr-tag">⭐ 等級（普通掉裝）</span><span><b>S 5%</b> · A 15% · B 30% · C 35% · D 15%</span></div>
+          <div class="gr-row"><span class="gr-tag">⭐ 等級（Boss 寶箱）</span><span><b>S 12%</b> · A 23% · B 30% · C 25% · D 10%（S 機率提高）</span></div>
+          <small>等級影響基礎數值：<b>S +50%</b> · A +30% · B +15% · C ±0% · D −10%（同品質、同關卡比較）。神話基礎屬性約為同關卡傳說 1.6 倍，固定 3 條隨機詞條，強化上限 +20（其他品質 +15）；同一隻精靈穿齊 4 件神話觸發「神話套裝」，全隊 ATK／HP +15%。點裝備詳情仲可以用 🔩 20 強化石刷一次等級（刷 10 次 🔩 200 取最高），刷出嚟先揀保留新定舊。</small>
         </div>
         <button class="bulk-btn" id="bulkSalvageBtn">♻️ 一鍵分解低階裝備</button>
         <p class="dex-count" id="gearCount"></p>
         <div class="gear-grid" id="gearGrid"></div>
         <button class="load-more" id="gearMore" hidden>顯示更多裝備 ↓</button>
         <div class="dialogue">
-          <p>去「⚔️ 戰鬥」打關刷裝備啦！每波勝利 35% 掉一件，每 5 關 Boss 必掉精靈寶箱（2 件裝備＋強化石）。傳說裝備金光閃爍，🌈 神話裝備仲有紅彩虹流光邊框同全屏提示！點裝備可以強化（神話上限 +20、其他品質 +15）、分解，或者穿到精靈身上；同一隻精靈穿齊 4 件神話，全隊 ATK／HP +15%！</p><span class="tri"></span>
+          <p>去「⚔️ 戰鬥」打關刷裝備啦！每波勝利 35% 掉一件，每 5 關 Boss 必掉精靈寶箱（2 件裝備＋強化石）。傳說裝備金光閃爍，🌈 神話裝備仲有紅彩虹流光邊框同全屏提示！每件裝備仲有 S／A／B／C／D 等級徽章（S 金、A 紫、B 藍、C 綠、D 灰），S 級基礎數值 +50%！點裝備可以強化（神話上限 +20、其他品質 +15）、分解（高等級多啲強化石），或者穿到精靈身上；同一隻精靈穿齊 4 件神話，全隊 ATK／HP +15%！</p><span class="tri"></span>
         </div>
       </div>
 
@@ -3348,6 +3382,18 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加喺陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v4.0",date:"2026-12-13",title:"⭐ 裝備等級 S／A／B／C／D 登場",items:[
+    "每件裝備新增等級：掉落時隨機 S／A／B／C／D（S 最高），同品質（普通／稀有／史詩／傳說／🌈 神話）分開抽 — 即係普通裝都可以 S 級，神話裝亦可能 D 級，兩樣一齊睇先知有幾勁",
+    "等級影響基礎數值：S +50%、A +30%、B +15%、C ±0%、D −10%（同品質、同關卡比較；倍率已計入裝備顯示嘅 ATK／HP／減傷／暴擊／攻速同評分，詞條照舊）",
+    "等級機率：普通掉裝 S 5%／A 15%／B 30%／C 35%／D 15%；🎁 Boss 精靈寶箱每件 S 機率提高到 12%（A 23%／B 30%／C 25%／D 10%），刷 Boss 更易出 S 級",
+    "等級徽章一眼睇：裝備卡、裝備詳情、已裝備欄、揀裝清單、掉落提示同寶箱獎勵都顯示等級徽章 — S 金色、A 紫色、B 藍色、C 綠色、D 灰色，詳情仲會寫明該等級嘅基礎數值倍率",
+    "背包篩選＋排序：裝備背包新增「等級」篩選（全部／S／A／B／C／D，附數量），排序新增「等級 S→D」；品質排序同級時亦會優先高等級",
+    "自動裝備優先高等級：一鍵穿戴最強裝備會先保 🌈 神話套裝，其次優先高等級（S＞A＞B＞C＞D），再比較品質同評分",
+    "分解高等級多啲強化石：分解收益按等級倍增 — S ×2、A ×1.5、B ×1.25、C ×1、D ×0.8；一鍵分解低階裝備會保護未穿戴嘅 S／A 級唔會誤刪，要分解高等級請逐件確認",
+    "自己刷等級：裝備詳情新增「🎲 刷等級」，每次消耗 🔩 20 強化石隨機重置等級（機率同普通掉裝：S 5%／A 15%／B 30%／C 35%／D 15%），可刷 1 次或一次過刷 10 次（🔩 200，取 10 次入面最高嗰個）；刷出新等級後會顯示新舊等級、數值同評分對比，由你揀「保留新等級」定「保留舊等級」，刷衰咗唔會被迫接受（強化石刷咗就唔退）；詳情會顯示強化石餘額同消耗，唔夠會提示去刷關賺石，保留新等級後數值即時更新",
+    "舊裝備自動補等級：更新前已有嘅裝備，會按佢嘅品質、掉落關卡同期望數值嘅高低合理補上 S／A／B／C／D（原本數值高嘅補高等級），原有數值、強化等級同穿戴狀態全部唔變，唔會扣屬性",
+    "存檔相容：原本存檔、🌈 UR 200 抽保底、抽卡、圖鑑、色違、Level、合成 +5、一鍵合成、神話裝備同套裝、訓練家召喚（50 抽 SSS 保底）、冒險對戰、戰敗返 1-1、全球排行榜、好友、借精靈、主畫面橫額、網頁 App 新圖、主畫面 App 更新修正、大技橫額標誌同 💎 寶石公式全部保留（無存檔轉移）；大廳版本同步顯示 v4.0"
+  ]},
   {version:"v3.9",date:"2026-12-13",title:"📱 主畫面 App 快取更新修正",items:[
     "主畫面 App 唔再停留舊版：加入 no-cache 設定（Cache-Control: no-cache／no-store／must-revalidate、Pragma: no-cache、Expires: 0），每次開啟遊戲都會向伺服器攞最新版本，唔會再因為快取而停留喺 v3.7／舊版冇保底",
     "大廳顯示目前版本：抽卡大廳更新日誌下方新增「📱 目前版本 v3.9」提示卡，一眼睇到自己玩緊邊個版本；更新日誌按鈕同日誌入面嘅版本亦同步顯示 v3.9",
@@ -3620,6 +3666,48 @@ var GEAR_QUALITY=[
   {name:"神話",mult:7.2,salvage:60,forgeBase:8,maxLv:20} /* v2.4 神話基礎屬性 = 傳說 4.5 × 1.6 */
 ];
 var MYTHIC_Q=4;
+/* v4.0 裝備等級 S/A/B/C/D：同品質分開抽，倍率計入基礎數值（stats），baseStats 為未計等級嘅原始數值，刷等級時按倍率重算 */
+var GEAR_GRADES=[
+  {key:"S",mult:1.5,pct:"+50%",salvageMult:2,rank:4},
+  {key:"A",mult:1.3,pct:"+30%",salvageMult:1.5,rank:3},
+  {key:"B",mult:1.15,pct:"+15%",salvageMult:1.25,rank:2},
+  {key:"C",mult:1,pct:"±0%",salvageMult:1,rank:1},
+  {key:"D",mult:0.9,pct:"−10%",salvageMult:0.8,rank:0}
+];
+var GEAR_GRADE_MAP={}; GEAR_GRADES.forEach(function(g){GEAR_GRADE_MAP[g.key]=g});
+var GRADE_REROLL_COST=20; /* v4.0 刷等級每次消耗強化石 */
+function gearGradeOf(item){return item&&GEAR_GRADE_MAP[item.grade]?item.grade:"C"}
+function gradeRank(item){return GEAR_GRADE_MAP[gearGradeOf(item)].rank}
+function gradePct(item){return GEAR_GRADE_MAP[gearGradeOf(item)].pct}
+function gradeLabel(item){return gearGradeOf(item)+"級（基礎數值 "+gradePct(item)+"）"}
+function gradeBadgeHTML(item,small){
+  var g=gearGradeOf(item);
+  return '<span class="grade-badge g'+g+(small?" small":"")+'" title="'+g+'級裝備 · 基礎數值 '+GEAR_GRADE_MAP[g].pct+'" aria-label="'+g+'級裝備">'+g+'</span>';
+}
+function rollGearGrade(boss){ /* 普通 S5/A15/B30/C35/D15；Boss 寶箱 S12/A23/B30/C25/D10 */
+  var w=boss?[12,23,30,25,10]:[5,15,30,35,15],r=Math.random()*100,acc=0;
+  for(var i=0;i<5;i++){acc+=w[i];if(r<acc)return GEAR_GRADES[i].key}
+  return "C";
+}
+function scaleGearStats(base,gradeKey){
+  var m=GEAR_GRADE_MAP[gradeKey].mult,out={};
+  Object.keys(base||{}).forEach(function(k){
+    if(!(base[k]>0))return;
+    out[k]=(k==="atk"||k==="hp")?Math.max(1,Math.round(base[k]*m)):Math.max(0.1,round1(base[k]*m));
+  });
+  return out;
+}
+function legacyGearGrade(g){ /* 舊裝備遷移：按品質倍率同期望數值比較原本數值高低補等級，唔改原有數值 */
+  var stage=Math.max(1,g.stage|0||1),mult=GEAR_QUALITY[Math.min(MYTHIC_Q,Math.max(0,g.q|0))].mult,st=g.stats||{},ratios=[];
+  function ratio(v,expected){if(+v>0&&expected>0)ratios.push((+v)/expected/mult)}
+  if(g.slot==="weapon"){ratio(st.atk,8+stage*3.2)}
+  else if(g.slot==="armor"){ratio(st.hp,60+stage*26);ratio(st.def,1.5+stage*0.12)}
+  else if(g.slot==="charm"){ratio(st.crit,1.2+stage*0.08);ratio(st.spd,2+stage*0.15)}
+  else{ratio(st.atk,4+stage*1.4);ratio(st.hp,30+stage*12);ratio(st.crit,0.6+stage*0.04);ratio(st.spd,1+stage*0.07)}
+  if(!ratios.length)return "C";
+  var avg=ratios.reduce(function(a,b){return a+b},0)/ratios.length;
+  return avg>=1.135?"S":avg>=1.09?"A":avg>=1?"B":avg>=0.895?"C":"D";
+}
 var AFFIXES={ /* v2.4 第 5 個數值為神話詞條上限（約傳說 1.5 倍） */
   boss:{name:"對 Boss 傷害",icon:"👑",base:[4,7,11,16,24]},
   charge:{name:"大招充能速度",icon:"⚡",base:[6,10,15,22,33]},
@@ -3864,6 +3952,16 @@ function sanitizeGearState(){
     var clean={};
     ["atk","hp","def","crit","spd"].forEach(function(k){if(+g.stats[k]>0)clean[k]=round1(+g.stats[k])});
     g.stats=clean;
+    if(!GEAR_GRADE_MAP[g.grade])g.grade=legacyGearGrade(g); /* v4.0 舊裝備補等級，原有數值不變 */
+    var baseClean={};
+    if(g.baseStats&&typeof g.baseStats==="object"){
+      ["atk","hp","def","crit","spd"].forEach(function(k){if(+g.baseStats[k]>0)baseClean[k]=round1(+g.baseStats[k])});
+    }
+    if(!Object.keys(baseClean).length){ /* 由現有數值反推未計等級原始數值，畀刷等級重算用 */
+      var gm=GEAR_GRADE_MAP[g.grade].mult;
+      Object.keys(g.stats).forEach(function(k){baseClean[k]=round1(g.stats[k]/gm)});
+    }
+    g.baseStats=baseClean;
     return g;
   });
   if(typeof state.forge!=="number"||!(state.forge>=0))state.forge=0;
@@ -3904,12 +4002,14 @@ function genGear(stage,boss){
   var slot=GEAR_SLOTS[Math.floor(Math.random()*4)].key;
   var pool=GEAR_ITEMS[slot],pick=pool[Math.floor(Math.random()*pool.length)];
   var q=rollGearQuality(boss),mult=GEAR_QUALITY[q].mult,vary=0.85+Math.random()*0.3;
-  var stats={};
-  if(slot==="weapon"){stats.atk=Math.round((8+stage*3.2)*mult*vary)}
-  else if(slot==="armor"){stats.hp=Math.round((60+stage*26)*mult*vary);stats.def=round1((1.5+stage*0.12)*mult*vary)}
-  else if(slot==="charm"){stats.crit=round1((1.2+stage*0.08)*mult*vary);stats.spd=round1((2+stage*0.15)*mult*vary)}
-  else{stats.atk=Math.round((4+stage*1.4)*mult*vary);stats.hp=Math.round((30+stage*12)*mult*vary);
-    stats.crit=round1((0.6+stage*0.04)*mult*vary);stats.spd=round1((1+stage*0.07)*mult*vary)}
+  var grade=rollGearGrade(boss); /* v4.0 等級同品質分開抽，Boss 寶箱 S 機率提高 */
+  var baseStats={};
+  if(slot==="weapon"){baseStats.atk=Math.round((8+stage*3.2)*mult*vary)}
+  else if(slot==="armor"){baseStats.hp=Math.round((60+stage*26)*mult*vary);baseStats.def=round1((1.5+stage*0.12)*mult*vary)}
+  else if(slot==="charm"){baseStats.crit=round1((1.2+stage*0.08)*mult*vary);baseStats.spd=round1((2+stage*0.15)*mult*vary)}
+  else{baseStats.atk=Math.round((4+stage*1.4)*mult*vary);baseStats.hp=Math.round((30+stage*12)*mult*vary);
+    baseStats.crit=round1((0.6+stage*0.04)*mult*vary);baseStats.spd=round1((1+stage*0.07)*mult*vary)}
+  var stats=scaleGearStats(baseStats,grade);
   var affixCount=q===MYTHIC_Q?3:q===0?1:q===1?(Math.random()<0.5?2:1):2; /* 神話固定 3 條詞條 */
   var keys=AFFIX_KEYS.slice(),affixes=[];
   for(var i=0;i<affixCount;i++){
@@ -3917,7 +4017,7 @@ function genGear(stage,boss){
     affixes.push({k:k,v:round1(AFFIXES[k].base[q]*(0.8+Math.random()*0.45))});
   }
   return{id:"g"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),
-    slot:slot,item:pick[0],name:pick[1],q:q,stage:stage,lv:0,stats:stats,affixes:affixes,ts:Date.now()};
+    slot:slot,item:pick[0],name:pick[1],q:q,grade:grade,stage:stage,lv:0,stats:stats,baseStats:baseStats,affixes:affixes,ts:Date.now()};
 }
 function addGear(item){state.gear.push(item);return item}
 function statText(item,lvOverride){
@@ -3931,12 +4031,12 @@ function statText(item,lvOverride){
 function affixText(a){return AFFIXES[a.k].icon+" "+AFFIXES[a.k].name+" +"+a.v+"%"}
 function gearCardHTML(item){
   var slot=GEAR_SLOT_MAP[item.slot],wearer=wearerOf(item.id);
-  return '<button class="gear-card q'+item.q+'" data-gear="'+item.id+'" aria-label="'+esc(item.name)+'（'+GEAR_QUALITY[item.q].name+'）">'+
+  return '<button class="gear-card q'+item.q+'" data-gear="'+item.id+'" aria-label="'+esc(item.name)+'（'+gearGradeOf(item)+'級 · '+GEAR_QUALITY[item.q].name+'）">'+
     (item.q===MYTHIC_Q?'<span class="mythic-tag gc-mythic">🌈 神話</span>':"")+
     (wearer?'<span class="wearer">✨ '+esc(BY_ID[wearer].name)+'</span>':"")+
     '<span class="gc-top"><span class="gc-icon">'+gearIcon(item)+'</span><span>'+
-    '<span class="gc-name">'+esc(item.name)+(item.lv?' <span class="gear-lv">+'+item.lv+'</span>':"")+'</span>'+
-    '<span class="gc-sub" style="display:block">'+slot.icon+" "+slot.name+' · <span class="qname">'+GEAR_QUALITY[item.q].name+'</span> · Stage '+item.stage+'</span></span></span>'+
+    '<span class="gc-name">'+esc(item.name)+gradeBadgeHTML(item,true)+(item.lv?' <span class="gear-lv">+'+item.lv+'</span>':"")+'</span>'+
+    '<span class="gc-sub" style="display:block">'+slot.icon+" "+slot.name+' · <span class="qname">'+GEAR_QUALITY[item.q].name+'</span> · '+gearGradeOf(item)+'級 '+gradePct(item)+' · Stage '+item.stage+'</span></span></span>'+
     '<span class="gc-stats" style="display:block">'+statText(item)+'</span>'+
     item.affixes.map(function(a){return '<span class="gc-affix" style="display:block">'+affixText(a)+'</span>'}).join("")+
     '<span class="gc-foot"><span>評分 <b>'+fmt(gearScore(item))+'</b></span><span>'+(wearer?"已穿戴":"未穿戴")+'</span></span></button>';
@@ -3948,24 +4048,29 @@ function miniGearIcons(monId){
   }).join("");
 }
 /* 裝備背包 */
-var gearSort="quality",gearSlotFilter="all",gearQFilter="all",gearLimit=40;
+var gearSort="quality",gearSlotFilter="all",gearQFilter="all",gearGradeFilter="all",gearLimit=40;
 function filteredGear(){
   var list=(state.gear||[]).filter(function(g){
     if(gearSlotFilter!=="all"&&g.slot!==gearSlotFilter)return false;
     if(gearQFilter!=="all"&&g.q!==+gearQFilter)return false;
+    if(gearGradeFilter!=="all"&&gearGradeOf(g)!==gearGradeFilter)return false;
     return true;
   });
   list.sort(function(a,b){
     if(gearSort==="newest")return b.ts-a.ts;
     if(gearSort==="score")return gearScore(b)-gearScore(a);
-    return b.q-a.q||gearScore(b)-gearScore(a);
+    if(gearSort==="grade")return gradeRank(b)-gradeRank(a)||b.q-a.q||gearScore(b)-gearScore(a);
+    return b.q-a.q||gradeRank(b)-gradeRank(a)||gearScore(b)-gearScore(a);
   });
   return list;
 }
-function bulkSalvageList(){
-  return (state.gear||[]).filter(function(g){return g.q<=1&&!wearerOf(g.id)});
+function bulkSalvageList(){ /* v4.0 一鍵分解保護 S/A 級，唔會誤刪高等級 */
+  return (state.gear||[]).filter(function(g){return g.q<=1&&gradeRank(g)<=2&&!wearerOf(g.id)});
 }
-function salvageGain(item){return GEAR_QUALITY[item.q].salvage+item.lv*(item.q+1)} /* 神話分解返還大量強化石（60 起） */
+function salvageGain(item){ /* v4.0 分解按等級倍增：S×2 A×1.5 B×1.25 C×1 D×0.8 */
+  var base=GEAR_QUALITY[item.q].salvage+item.lv*(item.q+1);
+  return Math.max(1,Math.ceil(base*GEAR_GRADE_MAP[gearGradeOf(item)].salvageMult));
+}
 function forgeCost(item){
   if(item.lv>=gearMaxLv(item))return null;
   var cost=GEAR_QUALITY[item.q].forgeBase*(1+item.lv*0.45);
@@ -3982,8 +4087,8 @@ function renderGear(){
   var bb=$("bulkSalvageBtn");
   bb.disabled=!bulk.length;
   bb.textContent=bulk.length
-    ?"♻️ 一鍵分解低階裝備（未穿戴普通＋稀有 "+bulk.length+" 件 → 🔩 +"+gain+"）"
-    :"♻️ 一鍵分解低階裝備（暫時冇未穿戴普通／稀有）";
+    ?"♻️ 一鍵分解低階裝備（未穿戴普通＋稀有 B/C/D 級 "+bulk.length+" 件 → 🔩 +"+gain+"，S/A 級受保護）"
+    :"♻️ 一鍵分解低階裝備（暫時冇可分解嘅未穿戴普通／稀有 B/C/D 級）";
   document.querySelectorAll("#gearQualityFilters [data-gear-q]").forEach(function(chip){
     var v=chip.dataset.gearQ;
     var n=v==="all"?(state.gear||[]).length:(state.gear||[]).filter(function(g){return g.q===+v}).length;
@@ -3991,12 +4096,21 @@ function renderGear(){
     chip.innerHTML=label+" <small>"+n+"</small>";
     chip.classList.toggle("on",gearQFilter===v);
   });
+  document.querySelectorAll("#gearGradeFilters [data-gear-grade]").forEach(function(chip){
+    var v=chip.dataset.gearGrade;
+    var n=v==="all"?(state.gear||[]).length:(state.gear||[]).filter(function(g){return gearGradeOf(g)===v}).length;
+    chip.innerHTML=(v==="all"?"全部":v+" 級")+" <small>"+n+"</small>";
+    chip.classList.toggle("on",gearGradeFilter===v);
+  });
   var list=filteredGear(),shown=list.slice(0,gearLimit);
   var mythicTotal=(state.gear||[]).filter(function(g){return g.q===MYTHIC_Q}).length;
-  $("gearCount").textContent="符合條件 "+list.length+" 件 · 已顯示 "+shown.length+" 件 · 🌈 神話 "+mythicTotal+" 件 · 🔩 強化石 "+fmt(state.forge||0);
+  var sTotal=(state.gear||[]).filter(function(g){return gearGradeOf(g)==="S"}).length;
+  $("gearCount").textContent="符合條件 "+list.length+" 件 · 已顯示 "+shown.length+" 件 · ⭐ S級 "+sTotal+" 件 · 🌈 神話 "+mythicTotal+" 件 · 🔩 強化石 "+fmt(state.forge||0);
   $("gearMore").hidden=list.length<=shown.length;
   $("gearGrid").innerHTML=list.length?shown.map(gearCardHTML).join("")
-    :(gearQFilter==="4"
+    :(gearGradeFilter!=="all"
+      ?'<div class="empty" style="grid-column:1/-1">⭐ 仲未有 '+gearGradeFilter+' 級裝備符合條件。<br>'+(gearGradeFilter==="S"?"普通掉裝 S 級 5%，Boss 精靈寶箱每件 S 級 12%，刷 Boss 最易出；亦可以點裝備用強化石刷等級！":"去「⚔️ 戰鬥」刷關掉裝，或者點現有裝備用強化石刷等級啦！")+'</div>'
+      :gearQFilter==="4"
       ?'<div class="empty" style="grid-column:1/-1">🌈 仲未有神話裝備。<br>普通波次掉裝時神話 1%，Boss 精靈寶箱每件神話 5%，刷 Boss 最易出！</div>'
       :'<div class="empty" style="grid-column:1/-1">🎒 呢度仲未有裝備。<br>去「⚔️ 戰鬥」打關，每波勝利 35% 掉一件，每 5 關 Boss 必掉精靈寶箱！</div>');
 }
@@ -4019,33 +4133,39 @@ function openGearDetail(gearId){
   }).join(""):'<p class="detail-desc">出戰隊伍仲係空嘅，先去「👥 精靈背包」編隊，或者抽卡獲得精靈。</p>';
   openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
     '<div class="gear-detail-head q'+item.q+'"><div class="gear-detail-icon">'+gearIcon(item)+'</div><div>'+
-    '<h2>'+(isMythic?"🌈 ":"")+esc(item.name)+(item.lv?' <span class="gear-lv">+'+item.lv+'</span>':"")+'</h2>'+
-    '<div class="gd-sub">'+slot.icon+" "+slot.name+"（"+slot.desc+'）· <span class="qname">'+GEAR_QUALITY[item.q].name+(isMythic?" Mythic":"")+'</span> · 強化上限 +'+maxLv+'<br>Stage '+item.stage+' 掉落 · 評分 <b style="color:#fde68a">'+fmt(gearScore(item))+'</b>'+
+    '<h2>'+(isMythic?"🌈 ":"")+esc(item.name)+gradeBadgeHTML(item)+(item.lv?' <span class="gear-lv">+'+item.lv+'</span>':"")+'</h2>'+
+    '<div class="gd-sub">'+slot.icon+" "+slot.name+"（"+slot.desc+'）· <span class="qname">'+GEAR_QUALITY[item.q].name+(isMythic?" Mythic":"")+'</span> · '+gradeLabel(item)+' · 強化上限 +'+maxLv+'<br>Stage '+item.stage+' 掉落 · 評分 <b style="color:#fde68a">'+fmt(gearScore(item))+'</b>'+
     (wearer?'<br>✨ 穿戴者：'+esc(BY_ID[wearer].name):"<br>未穿戴")+'</div></div></div>'+
     '<div class="stat-lines">'+statRows+affixRows+'</div>'+
+    '<div class="grade-note">⭐ <b>'+gradeLabel(item)+'</b>：等級同品質分開抽，基礎數值已按等級倍率計算（S +50% · A +30% · B +15% · C ±0% · D −10%）。<br>🎲 <b>刷等級</b>：每次 🔩 '+GRADE_REROLL_COST+' 強化石隨機重置等級（S 5%／A 15%／B 30%／C 35%／D 15%）；刷出新等級後由你揀保留新定舊，刷衰咗唔使被迫接受（強化石唔退）。目前持有 🔩 <b>'+fmt(state.forge)+'</b> 強化石。'+
+      '<div class="grade-reroll-row"><button id="reroll1Btn">🎲 刷等級 ×1<small>消耗 🔩 '+GRADE_REROLL_COST+' · 餘額 '+fmt(state.forge)+'</small></button>'+
+      '<button id="reroll10Btn">🎲 刷等級 ×10<small>消耗 🔩 '+(GRADE_REROLL_COST*10)+' · 取最高 · 餘額 '+fmt(state.forge)+'</small></button></div></div>'+
     (isMythic?'<div class="mythic-note">🌈 <b>神話裝備</b>：基礎屬性約傳說 1.6 倍 · 固定 3 條詞條 · 強化上限 <b>+20</b>（+16 起每級主屬性提升更大、消耗更多強化石，必定成功）。同一隻精靈穿齊 4 件神話觸發套裝，全隊 ATK／HP <b>+15%</b>。</div>':"")+
     '<div class="gear-actions">'+
       '<button class="forge" id="forgeBtn" '+(cost==null?"disabled":"")+'>🔩 強化 '+(item.lv>=maxLv?"已滿 +"+maxLv:"到 +"+(item.lv+1))+'<small>'+(cost==null?"主屬性已達最高":"消耗 "+cost+" 強化石（持有 "+fmt(state.forge)+"）· "+(item.lv>=15?"神話強化主屬性大幅提升":"主屬性 +8%")+" · 必定成功")+'</small></button>'+
-      '<button class="salvage" id="salvageBtn">♻️ 分解<small>獲得 🔩 +'+salvageGain(item)+' 強化石'+(wearer?" · 會先卸下":"")+'</small></button>'+
+      '<button class="salvage" id="salvageBtn">♻️ 分解<small>獲得 🔩 +'+salvageGain(item)+' 強化石（'+gearGradeOf(item)+'級分解 ×'+GEAR_GRADE_MAP[gearGradeOf(item)].salvageMult+'）'+(wearer?" · 會先卸下":"")+'</small></button>'+
       (wearer?'<button id="unequipBtn" style="grid-column:1/-1">卸下裝備<small>由 '+esc(BY_ID[wearer].name)+' 身上卸下</small></button>':"")+
     '</div>'+
     '<div class="equip-to-label">👥 穿戴到出戰精靈（同部位會自動更換）</div>'+
     '<div class="equip-to-row">'+teamBtns+'</div>');
   bindModalCommon();
+  var r1=$("reroll1Btn"),r10=$("reroll10Btn");
+  if(r1)r1.onclick=function(){rerollGearGrade(item.id,1)};
+  if(r10)r10.onclick=function(){rerollGearGrade(item.id,10)};
   var fb=$("forgeBtn");
   if(fb)fb.onclick=function(){
     var c=forgeCost(item);
     if(c==null)return;
     if(state.forge<c){toast("強化石不足，需要 🔩 "+c+"，分解裝備或者打 Boss 寶箱啦");return}
     state.forge-=c; item.lv++; sForge(); refreshGearUI();
-    toast((item.q===MYTHIC_Q?"🌈 ":"")+item.name+" 強化到 +"+item.lv+(item.lv>=gearMaxLv(item)?"（MAX）":"")+"！評分 "+fmt(gearScore(item)));
+    toast((item.q===MYTHIC_Q?"🌈 ":"")+item.name+"（"+gearGradeOf(item)+"級）強化到 +"+item.lv+(item.lv>=gearMaxLv(item)?"（MAX）":"")+"！評分 "+fmt(gearScore(item)));
     openGearDetail(item.id);
   };
   $("salvageBtn").onclick=function(){
     var gain=salvageGain(item);
     openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
       '<h2 style="margin:4px 0 0;font-size:25px">分解「'+esc(item.name)+(item.lv?" +"+item.lv:"")+'」？</h2>'+
-      '<p class="detail-desc">'+(item.q===MYTHIC_Q?"🌈 <b>神話裝備</b>，分解前請三思！<br>":"")+GEAR_QUALITY[item.q].name+" · "+slot.name+" · 評分 "+fmt(gearScore(item))+'<br>分解後獲得 🔩 <b style="color:#fde68a">'+gain+' 強化石</b>'+(wearer?"，並會由 "+esc(BY_ID[wearer].name)+" 身上卸下":"")+'。呢個動作無法復原。</p>'+
+      '<p class="detail-desc">'+(item.q===MYTHIC_Q?"🌈 <b>神話裝備</b>，分解前請三思！<br>":"")+(gearGradeOf(item)==="S"||gearGradeOf(item)==="A"?"⭐ <b>"+gearGradeOf(item)+" 級高等級裝備</b>，分解前請三思！<br>":"")+gradeLabel(item)+" · "+GEAR_QUALITY[item.q].name+" · "+slot.name+" · 評分 "+fmt(gearScore(item))+'<br>分解後獲得 🔩 <b style="color:#fde68a">'+gain+' 強化石</b>（'+gearGradeOf(item)+'級分解倍率 ×'+GEAR_GRADE_MAP[gearGradeOf(item)].salvageMult+'）'+(wearer?"，並會由 "+esc(BY_ID[wearer].name)+" 身上卸下":"")+'。呢個動作無法復原。</p>'+
       '<div class="confirm-actions"><button id="salvageCancel">取消</button><button class="yes" id="salvageYes" style="background:#a855f7">確定分解</button></div>');
     bindModalCommon();
     $("salvageCancel").onclick=function(){openGearDetail(item.id)};
@@ -4059,6 +4179,51 @@ function openGearDetail(gearId){
   document.querySelectorAll("[data-equip-to]").forEach(function(b){
     b.onclick=function(){equipGearTo(+b.dataset.equipTo,item.id);openGearDetail(item.id)};
   });
+}
+function rerollGearGrade(gearId,times){
+  var item=gearById(gearId); if(!item)return;
+  var cost=GRADE_REROLL_COST*times;
+  if(state.forge<cost){
+    toast("🔩 強化石不足：刷等級 ×"+times+" 需要 "+cost+" 粒，你有 "+fmt(state.forge)+" 粒。去「⚔️ 戰鬥」刷關、打 Boss 寶箱，或者分解低階裝備賺強化石啦！");
+    return;
+  }
+  state.forge-=cost; sForge();
+  var rolls=[],best=null;
+  for(var i=0;i<times;i++){
+    var g=rollGearGrade(false); rolls.push(g);
+    if(!best||GEAR_GRADE_MAP[g].rank>GEAR_GRADE_MAP[best].rank)best=g;
+  }
+  save(); renderHeader(); renderGear();
+  var oldGrade=gearGradeOf(item);
+  var probe=Object.assign({},item,{grade:best,stats:scaleGearStats(item.baseStats||item.stats,best)});
+  var better=GEAR_GRADE_MAP[best].rank>GEAR_GRADE_MAP[oldGrade].rank;
+  var same=best===oldGrade;
+  openModal('<button class="close-x" data-close aria-label="關閉（保留舊等級）">✕</button>'+
+    '<h2 style="margin:4px 0 0;font-size:25px">🎲 刷等級結果</h2>'+
+    '<p class="detail-desc">「'+esc(item.name)+'」刷咗 '+times+' 次，消耗 🔩 '+cost+' 強化石（餘額 '+fmt(state.forge)+'，強化石唔退）。'+
+    (times>1?"10 次結果如下，取最高嗰個做新等級候選：":"新等級候選如下：")+'</p>'+
+    '<div class="reroll-rolls">'+rolls.map(function(g){
+      return '<span class="grade-badge g'+g+(g===best?" best":"")+'" title="'+g+'級">'+g+'</span>';
+    }).join("")+'</div>'+
+    '<div class="stat-lines">'+
+      '<div class="stat-line"><span>舊等級 '+gradeBadgeHTML(item,true)+'</span><span>'+statText(item)+'<br>評分 <b>'+fmt(gearScore(item))+'</b></span></div>'+
+      '<div class="stat-line"><span>新等級 '+gradeBadgeHTML(probe,true)+'</span><span>'+statText(probe)+'<br>評分 <b>'+fmt(gearScore(probe))+'</b></span></div>'+
+    '</div>'+
+    '<p class="detail-desc">'+(same?"新舊都係 "+best+" 級，數值唔變。":better?"🎉 刷到更高級！保留新等級，基礎數值即時提升。":"新等級低過舊等級，唔想接受可以保留舊等級，數值唔會變。")+'</p>'+
+    '<div class="confirm-actions"><button id="rerollKeepOld">保留舊等級 '+oldGrade+'</button>'+
+    '<button class="yes" id="rerollKeepNew" style="background:#f59e0b;color:#451a03">保留新等級 '+best+'</button></div>');
+  bindModalCommon();
+  $("rerollKeepOld").onclick=function(){
+    sClick(); toast("保留舊等級 "+oldGrade+"，數值不變（🔩 餘額 "+fmt(state.forge)+"）");
+    openGearDetail(item.id);
+  };
+  $("rerollKeepNew").onclick=function(){
+    item.grade=best;
+    item.stats=scaleGearStats(item.baseStats||item.stats,best);
+    sEquip(); refreshGearUI();
+    toast("⭐ 「"+item.name+"」等級變為 "+best+" 級（基礎數值 "+GEAR_GRADE_MAP[best].pct+"），評分 "+fmt(gearScore(item))+"，數值即時生效！");
+    openGearDetail(item.id);
+  };
 }
 function removeGear(gearId){
   unequipGear(gearId);
@@ -4077,7 +4242,7 @@ function equipGearTo(monId,gearId){
   if(!state.equip[monId])state.equip[monId]={};
   state.equip[monId][item.slot]=gearId;
   sEquip(); refreshGearUI();
-  toast("✨ "+BY_ID[monId].name+" 穿上「"+item.name+(item.lv?" +"+item.lv:"")+"」CP "+fmt(totalPowerOf(monId))+
+  toast("✨ "+BY_ID[monId].name+" 穿上「"+item.name+"」"+gearGradeOf(item)+"級"+(item.lv?" +"+item.lv:"")+" CP "+fmt(totalPowerOf(monId))+
     (prevWearer&&prevWearer!==monId?"（由 "+BY_ID[prevWearer].name+" 轉移）":""));
   return true;
 }
@@ -4089,8 +4254,8 @@ function openEquip(monId){
     var item=equippedItem(monId,s.key);
     if(!item)return '<button class="equip-slot" data-pick-slot="'+s.key+'"><span class="es-label">'+s.icon+" "+s.name+" · "+s.desc+'</span>'+
       '<span class="es-main"><span class="es-icon">＋</span><span class="es-empty">空位<br>點按挑選裝備</span></span></button>';
-    return '<button class="equip-slot filled q'+item.q+'" data-pick-slot="'+s.key+'"><span class="es-label">'+s.icon+" "+s.name+" · "+(item.q===MYTHIC_Q?"🌈 ":"")+GEAR_QUALITY[item.q].name+'</span>'+
-      '<span class="es-main"><span class="es-icon">'+gearIcon(item)+'</span><span class="es-name">'+esc(item.name)+(item.lv?' <span class="gear-lv">+'+item.lv+'</span>':"")+'</span></span>'+
+    return '<button class="equip-slot filled q'+item.q+'" data-pick-slot="'+s.key+'"><span class="es-label">'+s.icon+" "+s.name+" · "+(item.q===MYTHIC_Q?"🌈 ":"")+GEAR_QUALITY[item.q].name+" · "+gearGradeOf(item)+"級 "+gradePct(item)+'</span>'+
+      '<span class="es-main"><span class="es-icon">'+gearIcon(item)+'</span><span class="es-name">'+esc(item.name)+gradeBadgeHTML(item,true)+(item.lv?' <span class="gear-lv">+'+item.lv+'</span>':"")+'</span></span>'+
       '<span class="es-stats" style="display:block">'+statText(item)+"<br>"+item.affixes.map(affixText).join("<br>")+'</span></button>';
   }).join("");
   openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
@@ -4111,7 +4276,7 @@ function openEquip(monId){
     expPanelHTML(monId)+
     '<div class="mythic-set-banner'+(teamMythicSetActive()?" active":"")+'" style="margin-top:12px">🌈 神話套裝：'+esc(m.name)+' 已穿 <b>'+mythicCountOf(monId)+'／4</b> 件神話'+(hasMythicSet(monId)?'，套裝已啟動，全隊 ATK／HP <b>+15%</b>':teamMythicSetActive()?'；隊伍套裝已由其他精靈啟動，全隊 ATK／HP <b>+15%</b>':'，穿齊 4 件全隊 ATK／HP <b>+15%</b>')+'</div>'+
     '<div class="equip-slots" style="margin-top:12px">'+slots+'</div>'+
-    '<button class="auto-equip-btn" id="autoEquipBtn">✨ 一鍵穿戴最強裝備（🌈 神話優先）</button>'+
+    '<button class="auto-equip-btn" id="autoEquipBtn">✨ 一鍵穿戴最強裝備（🌈 神話＋⭐ 高等級優先）</button>'+
     '<div class="equip-manage">'+
       '<button id="equipReplaceBtn">🔄 替換精靈</button>'+
       '<button id="equipTeamBtn">'+(inTeam?"移出編隊":"加入編隊")+'</button>'+
@@ -4150,7 +4315,7 @@ function autoEquip(monId){
       if(g.slot!==s.key)return false;
       var w=wearerOf(g.id);
       return !w||w===monId;
-    }).sort(function(a,b){return (b.q===MYTHIC_Q)-(a.q===MYTHIC_Q)||gearScore(b)-gearScore(a)})[0]; /* v2.4 Auto Equip 優先神話，其次品質／評分 */
+    }).sort(function(a,b){return (b.q===MYTHIC_Q)-(a.q===MYTHIC_Q)||gradeRank(b)-gradeRank(a)||b.q-a.q||gearScore(b)-gearScore(a)})[0]; /* v4.0 Auto Equip 先保神話套裝，其次優先高等級，再品質／評分 */
     if(best&&(!current||best.id!==current.id)){
       if(!state.equip[monId])state.equip[monId]={};
       state.equip[monId][s.key]=best.id; changed++;
@@ -4167,14 +4332,14 @@ function openGearPicker(monId,slotKey){
   var rows=list.length?list.map(function(item){
     var w=wearerOf(item.id),isCurrent=current&&current.id===item.id;
     return '<button class="picker-row q'+item.q+(isCurrent?" current":"")+'" data-pick-gear="'+item.id+'">'+
-      '<span class="pr-icon">'+gearIcon(item)+'</span><span><h4>'+(item.q===MYTHIC_Q?"🌈 ":"")+esc(item.name)+(item.lv?' <span class="gear-lv">+'+item.lv+'</span>':"")+" · "+GEAR_QUALITY[item.q].name+'</h4>'+
+      '<span class="pr-icon">'+gearIcon(item)+'</span><span><h4>'+(item.q===MYTHIC_Q?"🌈 ":"")+esc(item.name)+gradeBadgeHTML(item,true)+(item.lv?' <span class="gear-lv">+'+item.lv+'</span>':"")+" · "+GEAR_QUALITY[item.q].name+" · "+gearGradeOf(item)+"級 "+gradePct(item)+'</h4>'+
       '<p>'+statText(item)+"<br>"+item.affixes.map(affixText).join(" · ")+
       (isCurrent?"<br>✓ 目前穿戴中":w?"<br>✨ 由 "+esc(BY_ID[w].name)+" 穿戴中（點按轉移）":"")+'</p></span>'+
       '<span class="pr-score">評分<b>'+fmt(gearScore(item))+'</b></span></button>';
   }).join(""):'<div class="empty">背包未有'+slot.name+'裝備。<br>去「⚔️ 戰鬥」刷關掉落啦！</div>';
   openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
     '<h2 style="margin:4px 0 0;font-size:24px">'+slot.icon+" 為 "+esc(m.name)+" 揀"+slot.name+'</h2>'+
-    '<p class="detail-desc">按評分由高至低排列。同一件裝備唔可以同時穿喺兩隻精靈身上，揀其他精靈穿緊嘅裝備會自動轉移。</p>'+
+    '<p class="detail-desc">按評分由高至低排列，徽章係裝備等級（S 金／A 紫／B 藍／C 綠／D 灰）。同一件裝備唔可以同時穿喺兩隻精靈身上，揀其他精靈穿緊嘅裝備會自動轉移。</p>'+
     '<div class="picker-list">'+rows+'</div>'+
     '<div class="gear-actions">'+
       (current?'<button id="pickerUnequip">卸下目前'+slot.name+'</button>':"")+
@@ -4290,7 +4455,7 @@ function showMythicDrop(item,count){
   sMythic();
   var el=$("mythicFlash");
   if(!el){el=document.createElement("div");el.id="mythicFlash";el.className="mythic-flash";el.setAttribute("aria-live","assertive");document.body.appendChild(el)}
-  el.innerHTML='<div class="mf-inner"><div class="mf-title">🌈 神話裝備！</div><div class="mf-sub">'+esc(item.name)+(count>1?" ×"+count:"")+' · 神話 Mythic · 評分 '+fmt(gearScore(item))+'</div></div>';
+  el.innerHTML='<div class="mf-inner"><div class="mf-title">🌈 神話裝備！</div><div class="mf-sub">'+esc(item.name)+(count>1?" ×"+count:"")+' · '+gearGradeOf(item)+'級 · 神話 Mythic · 評分 '+fmt(gearScore(item))+'</div></div>';
   el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
   var flash=$("flash"); if(flash){flash.classList.remove("go");void flash.offsetWidth;flash.classList.add("go")}
   var cx=window.innerWidth/2,cy=window.innerHeight*0.42;
@@ -4888,7 +5053,7 @@ function addLootChip(item){
   B.loot.unshift(item); B.loot=B.loot.slice(0,8);
   $("lootFeed").innerHTML=B.loot.map(function(g){
     return '<button class="loot-chip q'+g.q+'" data-gear="'+g.id+'" style="border-color:var(--qc)">'+gearIcon(g)+
-      "<span>"+esc(g.name)+" · "+GEAR_QUALITY[g.q].name+"</span></button>";
+      "<span>"+esc(g.name)+" · "+gearGradeOf(g)+"級 · "+GEAR_QUALITY[g.q].name+"</span></button>";
   }).join("");
 }
 function dropGear(boss,deferMythicFx){
@@ -4896,18 +5061,20 @@ function dropGear(boss,deferMythicFx){
   addBattleReward("gear",1);
   save(); renderGear(); addLootChip(item);
   var slot=GEAR_SLOT_MAP[item.slot];
-  battleLog((item.q===MYTHIC_Q?"🌈 <b>神話裝備掉落！</b>":"🎁 掉落裝備：")+"<b>"+esc(item.name)+"</b>（"+slot.icon+" "+slot.name+" · "+GEAR_QUALITY[item.q].name+" · 評分 "+fmt(gearScore(item))+"）");
+  battleLog((item.q===MYTHIC_Q?"🌈 <b>神話裝備掉落！</b>":gearGradeOf(item)==="S"?"⭐ <b>S 級裝備掉落！</b>":"🎁 掉落裝備：")+"<b>"+esc(item.name)+"</b>（"+slot.icon+" "+slot.name+" · "+gearGradeOf(item)+"級 "+gradePct(item)+" · "+GEAR_QUALITY[item.q].name+" · 評分 "+fmt(gearScore(item))+"）");
   if(item.q===MYTHIC_Q){
     if(!deferMythicFx)showMythicDrop(item);
   }else if(item.q===3){
-    sLegend(); toast("🌟 傳說裝備掉落：「"+item.name+"」！");
+    sLegend(); toast("🌟 傳說裝備掉落：「"+item.name+"」"+gearGradeOf(item)+"級！");
     var r=$("arena").getBoundingClientRect();
     particles(r.left+r.width/2,r.top+r.height/2,70,true,true);
     if(navigator.vibrate)navigator.vibrate([60,40,60,40,160]);
+  }else if(gearGradeOf(item)==="S"){
+    sLegend(); toast("⭐ S 級裝備掉落：「"+item.name+"」（"+GEAR_QUALITY[item.q].name+" · 基礎數值 +50%）！");
   }else if(item.q===2){
-    toast("🟣 史詩裝備掉落：「"+item.name+"」");
+    toast("🟣 史詩裝備掉落：「"+item.name+"」"+gearGradeOf(item)+"級");
   }else{
-    toast("🎒 獲得裝備「"+item.name+"」（"+GEAR_QUALITY[item.q].name+"）");
+    toast("🎒 獲得裝備「"+item.name+"」"+gearGradeOf(item)+"級（"+GEAR_QUALITY[item.q].name+"）");
   }
   return item;
 }
@@ -5107,6 +5274,12 @@ $("gearQualityFilters").addEventListener("click",function(e){
   document.querySelectorAll("#gearQualityFilters .chip").forEach(function(c){c.classList.toggle("on",c===chip)});
   renderGear();
 });
+$("gearGradeFilters").addEventListener("click",function(e){
+  var chip=e.target.closest("[data-gear-grade]"); if(!chip)return;
+  sClick(); gearGradeFilter=chip.dataset.gearGrade; gearLimit=40;
+  document.querySelectorAll("#gearGradeFilters .chip").forEach(function(c){c.classList.toggle("on",c===chip)});
+  renderGear();
+});
 $("gearMore").addEventListener("click",function(){sClick();gearLimit+=40;renderGear()});
 $("bulkSalvageBtn").addEventListener("click",function(){
   var list=bulkSalvageList(); if(!list.length)return;
@@ -5115,7 +5288,7 @@ $("bulkSalvageBtn").addEventListener("click",function(){
   sClick();
   openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
     '<h2 style="margin:4px 0 0;font-size:25px">♻️ 一鍵分解低階裝備？</h2>'+
-    '<p class="detail-desc">將分解所有<b>未穿戴</b>嘅普通（'+commons+' 件）＋稀有（'+rares+' 件），共 <b>'+list.length+' 件</b>，預計獲得 🔩 <b style="color:#fde68a">'+gain+' 強化石</b>。史詩、傳說、🌈 神話同已穿戴裝備絕對唔會被分解。</p>'+
+    '<p class="detail-desc">將分解所有<b>未穿戴</b>嘅普通（'+commons+' 件）＋稀有（'+rares+' 件）入面 B／C／D 級，共 <b>'+list.length+' 件</b>，預計獲得 🔩 <b style="color:#fde68a">'+gain+' 強化石</b>（已按等級分解倍率計算）。⭐ S／A 級、史詩、傳說、🌈 神話同已穿戴裝備絕對唔會被一鍵分解。</p>'+
     '<div class="confirm-actions"><button data-close>取消</button><button class="yes" id="bulkYes" style="background:#a855f7">確定分解</button></div>');
   bindModalCommon();
   $("bulkYes").onclick=function(){
@@ -5746,6 +5919,7 @@ function sanitizeLoanSnapshot(p){
       if(!g||typeof g!=="object"||!GEAR_SLOT_MAP[g.slot])return;
       gear.push({slot:g.slot,name:String(g.name||"").slice(0,30),
         q:Math.min(4,Math.max(0,Math.floor(+g.q)||0)),
+        grade:GEAR_GRADE_MAP[g.grade]?g.grade:"",
         lv:Math.min(20,Math.max(0,Math.floor(+g.lv)||0)),
         score:Math.round(loanClamp(g.score,0,10000000,0))});
     });
@@ -5787,7 +5961,7 @@ function buildLoanSnapshot(id){
   var gear=[];
   GEAR_SLOTS.forEach(function(s){
     var item=equippedItem(id,s.key);
-    if(item)gear.push({slot:s.key,name:item.name,q:item.q,lv:item.lv||0,score:gearScore(item)});
+    if(item)gear.push({slot:s.key,name:item.name,q:item.q,grade:gearGradeOf(item),lv:item.lv||0,score:gearScore(item)});
   });
   return sanitizeLoanSnapshot({
     id:m.id,name:m.name,rarity:m.rarity,
@@ -5922,7 +6096,7 @@ function loanGearText(snap){
   if(!snap.gear.length)return "無裝備";
   return snap.gear.map(function(g){
     var slot=GEAR_SLOT_MAP[g.slot];
-    return (slot?slot.icon:"🎒")+esc(g.name)+(g.lv?" +"+g.lv:"")+"（"+GEAR_QUALITY[g.q].name+"）";
+    return (slot?slot.icon:"🎒")+esc(g.name)+(g.grade?" "+g.grade+"級":"")+(g.lv?" +"+g.lv:"")+"（"+GEAR_QUALITY[g.q].name+"）";
   }).join(" · ");
 }
 function loanRowHTML(row,kind){

@@ -1,0 +1,20 @@
+name: tmp-deploy-v48
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/tmp-deploy-v48.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename index-v48.html to index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f index-v48.html index.html
+          git commit -m "Deploy Monster Gacha & Pokedex v4.8"
+          git push

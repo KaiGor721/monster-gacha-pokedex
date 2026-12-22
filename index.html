@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<!-- v4.8 聖誕活動（2026-12-19 至 12-26 香港時間：色違 2%→4%、聖誕登入、聖誕任務，活動期外自動回復）＋ v4.7 +5 後重複返還寶石調整（UR 50／SSR 40／SR 30／R 20，色違雙倍）＋ v4.6 鎖定特性（可鎖定 1–2 個特性，鎖定增加特性石成本：無鎖 1/10、鎖 1 個 2/20、鎖 2 個 3/30 粒）＋ v4.5 特性圖鑑（19 種 × 5 等級＝95 項，神話最高）＋ v4.4 刷特性 Traits＋🧬 特性石（每通關一關保證掉落 1 粒、Boss 關 3 粒；單刷 1 粒／十連 10 粒）＋ v4.3 特性神話最高＋ v4.2 多語言（繁中/简中/EN/日本語/한국어）整合版；保留全部舊系統（存檔在 localStorage，不受影響） -->
+<!-- v4.9 跨年活動（2026-12-31 至 2027-01-03 香港時間：色違 2%→4%、跨年登入、跨年任務，活動期外自動回復；聖誕活動 12/19–12/26 保留至完結，兩活動不重疊）＋ v4.8 聖誕活動（2026-12-19 至 12-26 香港時間：色違 2%→4%、聖誕登入、聖誕任務，活動期外自動回復）＋ v4.7 +5 後重複返還寶石調整（UR 50／SSR 40／SR 30／R 20，色違雙倍）＋ v4.6 鎖定特性（可鎖定 1–2 個特性，鎖定增加特性石成本：無鎖 1/10、鎖 1 個 2/20、鎖 2 個 3/30 粒）＋ v4.5 特性圖鑑（19 種 × 5 等級＝95 項，神話最高）＋ v4.4 刷特性 Traits＋🧬 特性石（每通關一關保證掉落 1 粒、Boss 關 3 粒；單刷 1 粒／十連 10 粒）＋ v4.3 特性神話最高＋ v4.2 多語言（繁中/简中/EN/日本語/한국어）整合版；保留全部舊系統（存檔在 localStorage，不受影響） -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1337,6 +1337,19 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 .xmas-login-box{border:3px solid #fbbf24;border-radius:15px;padding:11px 12px;margin-top:11px;background:linear-gradient(140deg,rgba(20,83,45,.55),rgba(153,27,27,.45));color:#fff}
 .xmas-login-box b{font-size:16px}
 .xmas-login-box small{display:block;color:#fef9c3;font-size:13px;margin-top:2px;line-height:1.5}
+/* v4.9 跨年活動（靜態星光邊框，無閃爍／發光／粒子） */
+.ny-banner{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;border:4px solid #05081a;border-radius:18px;padding:12px;text-align:left;position:relative;overflow:hidden;background:linear-gradient(120deg,#1e1b4b,#7c2d12 55%,#991b1b);color:#fff;box-shadow:0 5px 0 #05081a;cursor:pointer}
+.ny-banner[hidden]{display:none}
+.ny-banner::before{content:"✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦";position:absolute;top:2px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:6px;color:rgba(253,224,171,.9);pointer-events:none}
+.ny-banner::after{content:"✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦";position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:6px;color:rgba(253,224,171,.9);pointer-events:none}
+.ny-banner img{width:58px;height:58px;object-fit:contain;flex:0 0 auto;margin:8px 0}
+.ny-banner .xb-main{flex:1;min-width:0;margin:8px 0}
+.ny-banner .xb-title{display:block;font-size:19px;font-weight:900;line-height:1.25}
+.ny-banner .xb-sub{display:block;font-size:13.5px;color:#fde68a;margin-top:2px;line-height:1.45}
+.ny-banner .xb-arrow{font-size:26px;font-weight:900;flex:0 0 auto}
+.ny-login-box{border:3px solid #fbbf24;border-radius:15px;padding:11px 12px;margin-top:11px;background:linear-gradient(140deg,rgba(30,27,75,.6),rgba(153,27,27,.45));color:#fff}
+.ny-login-box b{font-size:16px}
+.ny-login-box small{display:block;color:#fde68a;font-size:13px;margin-top:2px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -1365,6 +1378,11 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
         <span class="xb-main"><span class="xb-title" id="xmasBannerTitle">🎄 聖誕活動 12/19–12/26</span><span class="xb-sub" id="xmasBannerSub">✨ 色違加倍 4% · 🎁 聖誕登入獎勵 · 📋 聖誕任務</span></span>
         <span class="xb-arrow" aria-hidden="true">›</span>
       </button>
+      <button class="ny-banner" id="nyBanner" hidden aria-haspopup="dialog" aria-label="開啟跨年活動">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/385.png" alt="基拉祈官方立繪" onerror="this.style.display='none'">
+        <span class="xb-main"><span class="xb-title" id="nyBannerTitle">🎆 跨年活動 12/31–1/3</span><span class="xb-sub" id="nyBannerSub">✨ 色違加倍 4% · 🎁 跨年登入獎勵 · 📋 跨年任務</span></span>
+        <span class="xb-arrow" aria-hidden="true">›</span>
+      </button>
       <div class="hero">
         <div class="hero-badge">🌈 UR 降臨！</div>
         <div class="hero-rate">UR <b>1%</b> · SSR <b>4%</b><br>SR <b>20%</b> · R 75%<br><span class="shiny-rate">✨ 色違機率 <b id="heroShinyRate">2%</b></span><br><span class="shiny-rate">🌈 UR 保底 <b>200 抽必出</b></span></div>
@@ -1378,12 +1396,12 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
 
       <button class="changelog-btn" id="changelogBtn" aria-haspopup="dialog" aria-label="開啟更新日誌">
         <span class="cl-ico" aria-hidden="true">📜</span>
-        <span class="cl-main">更新日誌<small>🎄 聖誕活動 12/19–12/26 · ✨ 色違加倍 · 🎁 聖誕登入</small></span>
-        <span class="cl-ver" id="changelogVersion">v4.8</span>
+        <span class="cl-main">更新日誌<small>🎆 跨年活動 12/31–1/3 · ✨ 色違加倍 · 🎁 跨年登入</small></span>
+        <span class="cl-ver" id="changelogVersion">v4.9</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
-      <div class="update-tip" aria-label="目前版本與更新提示">📱 目前版本<span class="ut-ver" id="lobbyVersion">v4.8</span><br>如未更新請<b>完全關閉 App 再開</b>，<b>不要刪除 App</b> 以免存檔消失。</div>
+      <div class="update-tip" aria-label="目前版本與更新提示">📱 目前版本<span class="ut-ver" id="lobbyVersion">v4.9</span><br>如未更新請<b>完全關閉 App 再開</b>，<b>不要刪除 App</b> 以免存檔消失。</div>
 
       <button class="changelog-btn daily-entry" id="dailyBtn" aria-haspopup="dialog" aria-label="開啟每日任務、登入獎勵與成就">
         <span class="cl-ico" aria-hidden="true">📅</span>
@@ -1395,7 +1413,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
       <button class="changelog-btn" data-goto="traitdex" aria-label="開啟特性圖鑑，查看全部特性種類、等級、效果與收集進度" style="background:linear-gradient(120deg,#f5d0fe,#c084fc 55%,#7e22ce);color:#3b0764">
         <span class="cl-ico" aria-hidden="true">🧬</span>
         <span class="cl-main">特性圖鑑<small id="traitDexLobbySub" style="color:#581c87">全部特性種類 · 普通至神話五級 · 收集進度</small></span>
-        <span class="cl-ver">v4.8</span>
+        <span class="cl-ver">v4.9</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
 
@@ -1478,7 +1496,7 @@ img.mythic-icon{outline:2px solid #ef4444;outline-offset:1px;box-shadow:0 0 9px 
       <button class="changelog-btn" data-goto="traitdex" aria-label="開啟特性圖鑑，查看全部特性種類、等級、效果與收集進度" style="background:linear-gradient(120deg,#f5d0fe,#c084fc 55%,#7e22ce);color:#3b0764;margin-top:10px">
         <span class="cl-ico" aria-hidden="true">🧬</span>
         <span class="cl-main">特性圖鑑<small id="traitDexDexSub" style="color:#581c87">全部特性種類 · 普通至神話五級 · 收集進度</small></span>
-        <span class="cl-ver">v4.8</span>
+        <span class="cl-ver">v4.9</span>
         <span class="cl-arrow" aria-hidden="true">›</span>
       </button>
       <div class="dex-tools">
@@ -1886,15 +1904,18 @@ var GEM_DUP={UR:50,SSR:40,SR:30,R:20}; /* v4.7：合成已達 MAX +5 後，重�
 var GEM_DUP_SHINY={UR:100,SSR:80,SR:60,R:40}; /* v4.7：合成滿級後重複色違雙倍返還 */
 var SHINY_RATE=0.02; /* 每一抽獨立 2% 色違，與稀有度機率互不影響 */
 var XMAS_START="2026-12-19",XMAS_END="2026-12-26"; /* v4.8 聖誕活動期（香港時間，含首尾日）；hkToday 定義於每日系統段落，函式宣告會提升 */
+var NY_START="2026-12-31",NY_END="2027-01-03"; /* v4.9 跨年活動期（香港時間，含首尾日，與聖誕活動不重疊） */
 function xmasActive(dateStr){var d=dateStr||hkToday();return d>=XMAS_START&&d<=XMAS_END}
-function shinyRateNow(){return xmasActive()?0.04:SHINY_RATE} /* 活動期色違加倍 4%，期外自動回復 2% */
-function shinyRatePct(){return xmasActive()?"4%":"2%"}
+function newYearActive(dateStr){var d=dateStr||hkToday();return d>=NY_START&&d<=NY_END}
+function eventShinyActive(dateStr){return xmasActive(dateStr)||newYearActive(dateStr)}
+function shinyRateNow(){return eventShinyActive()?0.04:SHINY_RATE} /* 聖誕／跨年活動期色違加倍 4%，期外自動回復 2% */
+function shinyRatePct(){return eventShinyActive()?"4%":"2%"}
 var UR_PITY_MAX=200; /* v3.8 UR 保底：累計 200 抽內必出 UR，第 200 抽強制 UR；抽到 UR（自然或保底）即重置計數 */
 
 /* ---------- State ---------- */
 var SAVE_KEY="monster-gacha-pokedex-v1";
 var state=freshState();
-function freshState(){return{gems:3000,candy:0,owned:{},shiny:{},team:[],sound:true,totalPulls:0,urPity:0,gear:[],forge:0,equip:{},stage:1,maxStage:1,unlockStage:1,runRewards:{gems:0,candy:0,stones:0,gear:0,exp:0,mats:0,stages:0,traitStones:0},battleSpeed:1,autoAdvance:false,fusionMigrated:true,trainers:{unlocked:{},levels:{},active:null,shards:{},pulls:0,pity:0},trainerAuto:true,borrowedLoan:null,traitStones:0,traitOverrides:{},trainerTraitOverrides:{},traitLocks:{},trainerTraitLocks:{},daily:{date:"",progress:{},claimed:{},chestClaimed:false,loginStreak:0,lastLoginDate:"",loginClaimedDate:""},achievements:{claimed:{}},achStats:{friendsPeak:0,loansPeak:0,loginPeak:0,traitRerolls:0},xmas:{loginClaimed:{},loginDays:{},progress:{},claimed:{},giftClaimed:false}}} /* v4.8 聖誕活動狀態 */ /* v4.1 每日任務／登入獎勵／成就 */ /* v3.7 maxStage=歷史最高紀錄（排行榜用，戰敗不跌）；unlockStage=本輪可挑戰上限（戰敗重置回 1） */
+function freshState(){return{gems:3000,candy:0,owned:{},shiny:{},team:[],sound:true,totalPulls:0,urPity:0,gear:[],forge:0,equip:{},stage:1,maxStage:1,unlockStage:1,runRewards:{gems:0,candy:0,stones:0,gear:0,exp:0,mats:0,stages:0,traitStones:0},battleSpeed:1,autoAdvance:false,fusionMigrated:true,trainers:{unlocked:{},levels:{},active:null,shards:{},pulls:0,pity:0},trainerAuto:true,borrowedLoan:null,traitStones:0,traitOverrides:{},trainerTraitOverrides:{},traitLocks:{},trainerTraitLocks:{},daily:{date:"",progress:{},claimed:{},chestClaimed:false,loginStreak:0,lastLoginDate:"",loginClaimedDate:""},achievements:{claimed:{}},achStats:{friendsPeak:0,loansPeak:0,loginPeak:0,traitRerolls:0},xmas:{loginClaimed:{},loginDays:{},progress:{},claimed:{},giftClaimed:false},newyear:{loginClaimed:{},loginDays:{},progress:{},claimed:{},giftClaimed:false}}} /* v4.8 聖誕／v4.9 跨年活動狀態 */ /* v4.1 每日任務／登入獎勵／成就 */ /* v3.7 maxStage=歷史最高紀錄（排行榜用，戰敗不跌）；unlockStage=本輪可挑戰上限（戰敗重置回 1） */
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){} if(typeof scheduleSocialSync==="function")scheduleSocialSync()} /* v2.6 通關／抽卡／換隊後自動同步排行榜（debounce） */
 function load(){
   var hadValidSave=false;
@@ -3235,7 +3256,7 @@ function rollGuaranteed(){
   var r=Math.random()*25,rarity=r<1?"UR":(r<5?"SSR":"SR");
   return pickFrom(rarity);
 }
-function rollShiny(){return Math.random()<shinyRateNow()} /* 每一抽獨立判定：平時 2%，🎄 聖誕活動期 4%（單抽／十連／保底位都計），與稀有度互不影響 */
+function rollShiny(){return Math.random()<shinyRateNow()} /* 每一抽獨立判定：平時 2%，🎄 聖誕／🎆 跨年活動期 4%（單抽／十連／保底位都計），與稀有度互不影響 */
 function doDraw(count){
   var cost=count===1?100:900;
   if(state.gems<cost){
@@ -3623,14 +3644,14 @@ $("ratesBtn").addEventListener("click",function(){
   sClick();
   openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
     '<h2 style="margin:4px 0 0;font-size:26px">卡包機率</h2>'+
-    '<p class="detail-desc">卡池涵蓋全國圖鑑全部 '+TOTAL+' 隻。單抽 ◆100 · 十連 ◆900（必中至少一隻 SR 或以上）。各世代封面神獸與最頂級幻之寶可夢為 UR（機率 1%，另有 🌈 200 抽保底：第 200 抽強制隨機 UR 物種，色違照常獨立判定（平時 2%，🎄 聖誕活動期 4%）；單抽十連每一抽都計，抽到 UR 即重置計數，目前保底進度 '+urPityCount()+' / '+UR_PITY_MAX+'），其餘傳說／準傳說／高人氣最終進化為 SSR，種族值總和 500 以上等稀有精靈為 SR，其餘為 R。每一抽（包括十連每一抽）另有獨立 ✨ 色違機率 '+shinyRatePct()+'（平時 2%，🎄 2026-12-19 至 12-26 聖誕活動期加倍至 4%），與稀有度互不影響，任何稀有度都可以是色違。重複寶可夢會轉成同種合成材料（普通 +1、重複色違 +2），消耗 1 個材料可將該種寶可夢合成 +1，最高 +5，每 +1 使 HP／ATK／CP 約 +12%；未滿 +5 時不會同時返還寶石，已達 MAX +5 後重複才會返還寶石（色違雙倍）。同時保留糖果升星（最高 ★5）；糖果亦可用來換 EXP 升 Level（Lv.1–100，打冒險對戰都會賺 EXP）；首次抽中某隻色違屬新收藏、不算重複。</p>'+
+    '<p class="detail-desc">卡池涵蓋全國圖鑑全部 '+TOTAL+' 隻。單抽 ◆100 · 十連 ◆900（必中至少一隻 SR 或以上）。各世代封面神獸與最頂級幻之寶可夢為 UR（機率 1%，另有 🌈 200 抽保底：第 200 抽強制隨機 UR 物種，色違照常獨立判定（平時 2%，🎄 聖誕／🎆 跨年活動期 4%）；單抽十連每一抽都計，抽到 UR 即重置計數，目前保底進度 '+urPityCount()+' / '+UR_PITY_MAX+'），其餘傳說／準傳說／高人氣最終進化為 SSR，種族值總和 500 以上等稀有精靈為 SR，其餘為 R。每一抽（包括十連每一抽）另有獨立 ✨ 色違機率 '+shinyRatePct()+'（平時 2%，🎄 2026-12-19 至 12-26 聖誕活動期、🎆 2026-12-31 至 2027-01-03 跨年活動期加倍至 4%），與稀有度互不影響，任何稀有度都可以是色違。重複寶可夢會轉成同種合成材料（普通 +1、重複色違 +2），消耗 1 個材料可將該種寶可夢合成 +1，最高 +5，每 +1 使 HP／ATK／CP 約 +12%；未滿 +5 時不會同時返還寶石，已達 MAX +5 後重複才會返還寶石（色違雙倍）。同時保留糖果升星（最高 ★5）；糖果亦可用來換 EXP 升 Level（Lv.1–100，打冒險對戰都會賺 EXP）；首次抽中某隻色違屬新收藏、不算重複。</p>'+
     '<div class="rates-list">'+
     '<div class="rate-row"><span>🌈 UR（'+POOL_BY_RARITY.UR.length+' 種）</span><b style="color:#f9a8d4">1%</b></div>'+
     '<div class="rate-row shiny-rate-row"><span>🌈 UR 保底（目前 '+urPityCount()+' / '+UR_PITY_MAX+' 抽）</span><b style="color:#f9a8d4">200抽必出</b></div>'+
     '<div class="rate-row"><span>★ SSR（'+POOL_BY_RARITY.SSR.length+' 種）</span><b style="color:var(--gold)">4%</b></div>'+
     '<div class="rate-row"><span>◆ SR（'+POOL_BY_RARITY.SR.length+' 種）</span><b style="color:#d8b4fe">20%</b></div>'+
     '<div class="rate-row"><span>● R（'+POOL_BY_RARITY.R.length+' 種）</span><b style="color:#7dd3fc">75%</b></div>'+
-    '<div class="rate-row shiny-rate-row"><span>✨ 色違（每一抽獨立判定）'+(xmasActive()?' 🎄 聖誕活動加倍':'')+'</span><b style="color:#fde68a">'+shinyRatePct()+'</b></div>'+
+    '<div class="rate-row shiny-rate-row"><span>✨ 色違（每一抽獨立判定）'+(xmasActive()?' 🎄 聖誕活動加倍':newYearActive()?' 🎆 跨年活動加倍':'')+'</span><b style="color:#fde68a">'+shinyRatePct()+'</b></div>'+
     '<div class="rate-row"><span>🔮 重複合成材料（未滿 +5）</span><b style="color:#f0abfc">普通 +1 · 色違 +2</b></div>'+
     '<div class="rate-row"><span>♻️ MAX +5 後重複返還</span><b style="color:#7dd3fc">UR+50 SSR+40 SR+30 R+20 💎</b></div>'+
     '<div class="rate-row shiny-rate-row"><span>✨ MAX +5 後重複色違</span><b style="color:#fde68a">UR+100 SSR+80 SR+60 R+40 💎</b></div>'+
@@ -3654,6 +3675,13 @@ $("ratesBtn").addEventListener("click",function(){
 });
 /* ---------- 更新日誌（之後每次更新，將新版本加在陣列最上方即可） ---------- */
 var CHANGELOG=[
+  {version:"v4.9",date:"2026-12-22",title:"🎆 跨年活動登場",items:[
+    "🎆 跨年活動期間：2026 年 12 月 31 日至 2027 年 1 月 3 日（香港時間，含首尾日）。活動期間 ✨ 色違機率由 2% 加倍至 4%，單抽、十連與 UR 保底位每一抽都適用；UR 1%／SSR 4%／SR 20%／R 75% 與 🌈 200 抽 UR 保底不變。召喚大廳橫額與機率顯示會同步顯示活動色違率，活動結束後自動回復 2%。🎄 聖誕活動（12 月 19 至 26 日）照常保留至完結，兩個活動日期不重疊",
+    "🎁 跨年登入獎勵：活動期間每日首次登入額外送 💎 200 寶石，2027 年 1 月 1 日送 💎 1,000＋🍬 100，與現有連續登入 7 日獎勵疊加、不會取代；領取狀態按日期保存，同一日不會重複領取，每日首次開遊戲彈窗顯示",
+    "📋 跨年任務：活動期間新增一組任務 — 抽卡／召喚 10 次、通關 10 關、擊敗 Boss 3 次、強化／重抽裝備等級 5 次、合成精靈 3 級、活動期間登入 3 日；每項送寶石／糖果／強化石，進度自動追蹤並可逐項領取，全部完成再送 🎆 跨年大禮包（💎 1,000＋🍬 100＋🔩 50）。活動結束後跨年分頁隱藏，已領取的獎勵全部保留",
+    "✦ 召喚大廳新增跨年橫額與星光邊框裝飾，活動開始前顯示即將開始、期間顯示進行中、完結後自動消失；不新增白色閃爍、發光或粒子特效，大技橫額保持穩定。🌍 五種語言同步活動文字（繁體中文書面語）",
+    "存檔相容：寶石、圖鑑與色違收藏、等級與合成、裝備品質與等級、訓練家、排行榜、UR 保底計數、每日任務／登入獎勵／成就、聖誕活動進度與已領獎勵、語言設定、特性石／特性／鎖定與全部進度保留；大廳版本同步顯示 v4.9"
+  ]},
   {version:"v4.8",date:"2026-12-16",title:"🎄 聖誕活動登場",items:[
     "🎄 聖誕活動期間：2026 年 12 月 19 日至 12 月 26 日（香港時間，含首尾日）。活動期間 ✨ 色違機率由 2% 加倍至 4%，單抽、十連與 UR 保底位每一抽都適用；UR 1%／SSR 4%／SR 20%／R 75% 與 🌈 200 抽 UR 保底不變。召喚大廳橫額與機率顯示會同步顯示活動色違率，活動結束後自動回復 2%",
     "🎁 聖誕登入獎勵：活動期間每日首次登入額外送 💎 200 寶石，12 月 25 日送 💎 1,000＋🍬 100，與現有連續登入 7 日獎勵疊加、不會取代；領取狀態按日期保存，同一日不會重複領取，每日首次開遊戲彈窗顯示",
@@ -7540,6 +7568,42 @@ function renderXmasBanner(){
     if(el&&el.dataset.raw!==pair[1]){el.dataset.raw=pair[1];el.textContent=pair[1]}
   });
 }
+/* v4.9 跨年任務：沿用聖誕任務框架，只在跨年活動期間累計與顯示 */
+var NY_TASKS=[
+  {id:"pulls", ico:"🎴",name:"抽卡／召喚 10 次",       target:10,reward:{gems:300}},
+  {id:"stages",ico:"🗺️",name:"通關 10 關",             target:10,reward:{gems:400}},
+  {id:"boss",  ico:"👑",name:"擊敗 Boss 3 次",          target:3, reward:{forge:40}},
+  {id:"gear",  ico:"🔩",name:"強化／重抽裝備等級 5 次", target:5, reward:{candy:60,forge:20}},
+  {id:"fusion",ico:"🔮",name:"合成精靈 3 級",           target:3, reward:{candy:80}},
+  {id:"login", ico:"📅",name:"活動期間登入 3 日",       target:3, reward:{gems:300}}
+];
+var NY_GIFT={gems:1000,candy:100,forge:50}; /* 跨年任務全部完成大禮包 */
+function newYearLoginReward(dateStr){return dateStr==="2027-01-01"?{gems:1000,candy:100}:{gems:200}} /* 每日 200 寶石，1 月 1 日大獎 */
+function newYearLoginPending(){return newYearActive()&&!(state.newyear&&state.newyear.loginClaimed&&state.newyear.loginClaimed[hkToday()])}
+function newYearProgress(t){return Math.min(t.target,Math.max(0,Math.floor(state.newyear.progress[t.id])||0))}
+function newYearAllDone(){return NY_TASKS.every(function(t){return newYearProgress(t)>=t.target})}
+function newYearClaimableCount(){
+  if(!newYearActive())return 0;
+  var n=newYearLoginPending()?1:0;
+  n+=NY_TASKS.filter(function(t){return newYearProgress(t)>=t.target&&!state.newyear.claimed[t.id]}).length;
+  if(newYearAllDone()&&!state.newyear.giftClaimed)n++;
+  return n;
+}
+function renderNewYearBanner(){
+  var today=hkToday(),active=newYearActive(today);
+  var rate=shinyRatePct();
+  ["heroShinyRate","packShinyRate","bagShinyRate"].forEach(function(id){var el=$(id);if(el&&el.textContent!==rate)el.textContent=rate});
+  var banner=$("nyBanner"); if(!banner)return;
+  banner.hidden=today>NY_END; /* 活動結束後隱藏橫額，已領獎勵保留 */
+  if(banner.hidden)return;
+  var title=active?"🎆 跨年活動進行中 12/31–1/3":"🎆 跨年活動 12/31–1/3 即將開始";
+  var sub=active?"✨ 色違加倍 4% · 🎁 跨年登入獎勵 · 📋 跨年任務（按此開啟）"
+                 :"✨ 色違加倍 4% · 🎁 跨年登入獎勵 · 📋 跨年任務";
+  [["nyBannerTitle",title],["nyBannerSub",sub]].forEach(function(pair){
+    var el=$(pair[0]);
+    if(el&&el.dataset.raw!==pair[1]){el.dataset.raw=pair[1];el.textContent=pair[1]}
+  });
+}
 function rewardText(r){
   var out=[];
   if(r.gems)out.push("💎 "+fmt(r.gems));
@@ -7572,12 +7636,14 @@ function sanitizeDailyAch(){
   ["friendsPeak","loansPeak","loginPeak","traitRerolls"].forEach(function(k){
     state.achStats[k]=Math.max(0,Math.floor(state.achStats[k])||0);
   });
-  if(!state.xmas||typeof state.xmas!=="object"||Array.isArray(state.xmas))
-    state.xmas={loginClaimed:{},loginDays:{},progress:{},claimed:{},giftClaimed:false};
-  ["loginClaimed","loginDays","progress","claimed"].forEach(function(k){
-    if(!state.xmas[k]||typeof state.xmas[k]!=="object"||Array.isArray(state.xmas[k]))state.xmas[k]={};
+  ["xmas","newyear"].forEach(function(ev){ /* v4.8 聖誕／v4.9 跨年活動狀態，舊存檔自動補齊、原有進度保留 */
+    if(!state[ev]||typeof state[ev]!=="object"||Array.isArray(state[ev]))
+      state[ev]={loginClaimed:{},loginDays:{},progress:{},claimed:{},giftClaimed:false};
+    ["loginClaimed","loginDays","progress","claimed"].forEach(function(k){
+      if(!state[ev][k]||typeof state[ev][k]!=="object"||Array.isArray(state[ev][k]))state[ev][k]={};
+    });
+    state[ev].giftClaimed=state[ev].giftClaimed===true;
   });
-  state.xmas.giftClaimed=state.xmas.giftClaimed===true;
 }
 /* 每日重置＋連續登入結算；回傳今天登入獎勵是否未領 */
 function ensureDailyToday(){
@@ -7594,6 +7660,8 @@ function ensureDailyToday(){
   }
   if(xmasActive(today)&&!state.xmas.loginDays[today]){state.xmas.loginDays[today]=true;changed=true} /* v4.8 聖誕任務：活動期間登入日數 */
   if(xmasActive(today))state.xmas.progress.login=Object.keys(state.xmas.loginDays).filter(function(day){return xmasActive(day)}).length;
+  if(newYearActive(today)&&!state.newyear.loginDays[today]){state.newyear.loginDays[today]=true;changed=true} /* v4.9 跨年任務：活動期間登入日數 */
+  if(newYearActive(today))state.newyear.progress.login=Object.keys(state.newyear.loginDays).filter(function(day){return newYearActive(day)}).length;
   if(changed)save();
   return d.loginClaimedDate!==today;
 }
@@ -7605,6 +7673,8 @@ function bumpDaily(id,n){
   d.progress[id]=Math.max(0,Math.floor(d.progress[id])||0)+Math.floor(n);
   if(xmasActive()&&XMAS_TASKS.some(function(t){return t.id===id}))
     state.xmas.progress[id]=Math.max(0,Math.floor(state.xmas.progress[id])||0)+Math.floor(n); /* v4.8 聖誕任務進度，活動期外不累計 */
+  if(newYearActive()&&NY_TASKS.some(function(t){return t.id===id}))
+    state.newyear.progress[id]=Math.max(0,Math.floor(state.newyear.progress[id])||0)+Math.floor(n); /* v4.9 跨年任務進度，活動期外不累計 */
   save(); updateDailyBadge();
 }
 function dailyProgress(t){return Math.min(t.target,Math.max(0,Math.floor(state.daily.progress[t.id])||0))}
@@ -7689,7 +7759,7 @@ function achClaimable(){return achAll().filter(function(a){return a.cur>=a.targe
 function totalClaimable(){
   sanitizeDailyAch();
   var loginPending=state.daily.loginClaimedDate!==hkToday()?1:0;
-  return dailyClaimableCount()+achClaimable().length+loginPending+xmasClaimableCount();
+  return dailyClaimableCount()+achClaimable().length+loginPending+xmasClaimableCount()+newYearClaimableCount();
 }
 function updateDailyBadge(){
   var b=$("dailyBadge"); if(!b)return;
@@ -7703,10 +7773,11 @@ function updateDailyBadge(){
 var dailyTab="tasks";
 function dqTabsHTML(){
   var loginPending=state.daily.loginClaimedDate!==hkToday()?1:0;
-  var counts={tasks:dailyClaimableCount(),login:loginPending,ach:achClaimable().length,xmas:xmasClaimableCount()};
+  var counts={tasks:dailyClaimableCount(),login:loginPending,ach:achClaimable().length,xmas:xmasClaimableCount(),newyear:newYearClaimableCount()};
   var tabs=[["tasks","📅 每日任務"],["login","🎁 登入獎勵"],["ach","🏅 成就"]];
   if(xmasActive())tabs.push(["xmas","🎄 聖誕活動"]); /* 活動期外隱藏聖誕分頁，已領獎勵保留 */
-  return '<div class="dq-tabs'+(xmasActive()?" xmas-tabs":"")+'" role="tablist">'+
+  if(newYearActive())tabs.push(["newyear","🎆 跨年活動"]); /* 活動期外隱藏跨年分頁，已領獎勵保留 */
+  return '<div class="dq-tabs'+((xmasActive()||newYearActive())?" xmas-tabs":"")+'" role="tablist">'+
     tabs.map(function(t){
       return '<button class="dq-tab'+(dailyTab===t[0]?" on":"")+'" data-dq-tab="'+t[0]+'" role="tab" aria-selected="'+(dailyTab===t[0])+'">'+t[1]+
         (counts[t[0]]>0?'<span class="daily-badge">'+counts[t[0]]+'</span>':"")+'</button>';
@@ -7737,7 +7808,7 @@ function dqLoginHTML(){
     '<div class="login-grid">'+cells+'</div>'+
     '<button class="dq-big-btn" data-dq-login="1" '+(pending?"":"disabled")+'>'+
     (pending?("🎁 領取第 "+day+" 日獎勵 "+rewardText(LOGIN_REWARDS[day-1])):"今天登入獎勵已領 ✓ 明日再來")+'</button>'+
-    xmasLoginBoxHTML();
+    xmasLoginBoxHTML()+newYearLoginBoxHTML();
 }
 function xmasLoginBoxHTML(){
   if(!xmasActive())return "";
@@ -7762,6 +7833,29 @@ function dqXmasHTML(){
   return '<p class="dq-note">🎄 聖誕活動期間：2026 年 12 月 19 日至 12 月 26 日（香港時間）。活動期間 ✨ 色違機率加倍至 4%（平時 2%），UR／SSR／SR／R 機率與 200 抽 UR 保底不變。聖誕任務進度只在活動期間累計，可逐項領取；全部完成再領聖誕大禮包 🎁</p>'+
     xmasLoginBoxHTML()+'<div class="dq-list">'+rows+'</div>';
 }
+function newYearLoginBoxHTML(){
+  if(!newYearActive())return "";
+  var r=newYearLoginReward(hkToday()),pending=newYearLoginPending();
+  return '<div class="ny-login-box"><b>🎆 跨年登入獎勵（與連續登入疊加）</b>'+
+    '<small>活動期間每日首次登入額外送 💎 200；1 月 1 日送 💎 1,000＋🍬 100。今日獎勵：'+rewardText(r)+'</small>'+
+    '<button class="dq-big-btn" data-ny-login="1" '+(pending?"":"disabled")+'>'+
+    (pending?("🎆 領取今日跨年登入獎勵 "+rewardText(r)):"今日跨年登入獎勵已領 ✓ 明日再來")+'</button></div>';
+}
+function dqNewYearHTML(){
+  var rows=NY_TASKS.map(function(t){
+    var cur=newYearProgress(t),done=cur>=t.target,claimed=!!state.newyear.claimed[t.id];
+    return '<div class="dq-row'+(claimed?" claimed":done?" done":"")+'"><span class="dq-ico">'+t.ico+'</span>'+
+      '<span class="dq-main"><b>'+t.name+'</b><small>獎勵 '+rewardText(t.reward)+' · 進度 '+cur+' / '+t.target+'</small>'+
+      '<span class="dq-bar" style="display:block"><i style="width:'+Math.round(cur/t.target*100)+'%"></i></span></span>'+
+      '<button class="dq-claim" data-ny-claim="'+t.id+'" '+((!done||claimed)?"disabled":"")+'>'+(claimed?"已領 ✓":done?"領取":"未完成")+'</button></div>';
+  }).join("");
+  var allDone=newYearAllDone(),giftClaimed=state.newyear.giftClaimed;
+  rows+='<div class="dq-row'+(giftClaimed?" claimed":allDone?" done":"")+'"><span class="dq-ico">🎆</span>'+
+    '<span class="dq-main"><b>跨年大禮包</b><small>獎勵 '+rewardText(NY_GIFT)+' · '+(allDone?"全部跨年任務已完成！":"完成上方全部跨年任務後即可領取")+'</small></span>'+
+    '<button class="dq-claim" data-ny-gift="1" '+((!allDone||giftClaimed)?"disabled":"")+'>'+(giftClaimed?"已領 ✓":allDone?"領取":"未完成")+'</button></div>';
+  return '<p class="dq-note">🎆 跨年活動期間：2026 年 12 月 31 日至 2027 年 1 月 3 日（香港時間）。活動期間 ✨ 色違機率加倍至 4%（平時 2%），UR／SSR／SR／R 機率與 200 抽 UR 保底不變。跨年任務進度只在活動期間累計，可逐項領取；全部完成再領跨年大禮包 🎁</p>'+
+    newYearLoginBoxHTML()+'<div class="dq-list">'+rows+'</div>';
+}
 function dqAchHTML(){
   var all=achAll(),claimable=achClaimable();
   var html='<p class="dq-note">成就進度按你現有存檔即時計算，以前已達成的立即可領取；已領 '+all.filter(function(a){return a.claimed}).length+' / '+all.length+' 項。</p>';
@@ -7784,7 +7878,7 @@ function openDaily(tab){
   var scroll=$("modalCard")?$("modalCard").scrollTop:0;
   openModal('<button class="close-x" data-close aria-label="關閉">✕</button>'+
     '<div class="detail-title"><h2>📅 每日 · 成就</h2></div>'+dqTabsHTML()+
-    (dailyTab==="login"?dqLoginHTML():dailyTab==="ach"?dqAchHTML():dailyTab==="xmas"&&xmasActive()?dqXmasHTML():dqTasksHTML()));
+    (dailyTab==="login"?dqLoginHTML():dailyTab==="ach"?dqAchHTML():dailyTab==="xmas"&&xmasActive()?dqXmasHTML():dailyTab==="newyear"&&newYearActive()?dqNewYearHTML():dqTasksHTML()));
   bindModalCommon();
   document.querySelectorAll("[data-dq-tab]").forEach(function(b){
     b.onclick=function(){sClick();openDaily(b.dataset.dqTab)};
@@ -7841,6 +7935,32 @@ function openDaily(tab){
       openDaily("xmas");
     };
   });
+  document.querySelectorAll("[data-ny-login]").forEach(function(b){
+    b.onclick=function(){
+      if(!newYearLoginPending())return;
+      var today=hkToday(),r=newYearLoginReward(today);
+      state.newyear.loginClaimed[today]=true; grantReward(r); sCoin();
+      toast("🎆 跨年登入獎勵 "+rewardText(r)+" 已發放！");
+      openDaily(dailyTab==="newyear"?"newyear":"login");
+    };
+  });
+  document.querySelectorAll("[data-ny-claim]").forEach(function(b){
+    b.onclick=function(){
+      var t=NY_TASKS.filter(function(x){return x.id===b.dataset.nyClaim})[0];
+      if(!t||!newYearActive()||state.newyear.claimed[t.id]||newYearProgress(t)<t.target)return;
+      state.newyear.claimed[t.id]=true; grantReward(t.reward); sCoin();
+      toast("🎆 跨年任務完成：「"+t.name+"」獎勵 "+rewardText(t.reward)+" 已發放！");
+      openDaily("newyear");
+    };
+  });
+  document.querySelectorAll("[data-ny-gift]").forEach(function(b){
+    b.onclick=function(){
+      if(!newYearActive()||state.newyear.giftClaimed||!newYearAllDone())return;
+      state.newyear.giftClaimed=true; grantReward(NY_GIFT); sCoin();
+      toast("🎆 跨年大禮包："+rewardText(NY_GIFT)+" 已發放！");
+      openDaily("newyear");
+    };
+  });
   document.querySelectorAll("[data-dq-ach]").forEach(function(b){
     b.onclick=function(){
       var a=achAll().filter(function(x){return x.id===b.dataset.dqAch})[0];
@@ -7866,9 +7986,10 @@ function openDaily(tab){
   if(scroll&&dailyTab==="ach")$("modalCard").scrollTop=scroll;
 }
 function initDaily(){
-  var pending=ensureDailyToday()||xmasLoginPending(); /* v4.8 聖誕登入未領同樣彈窗（登入分頁內疊加顯示） */
+  var pending=ensureDailyToday()||xmasLoginPending()||newYearLoginPending(); /* v4.8 聖誕／v4.9 跨年登入未領同樣彈窗（登入分頁內疊加顯示） */
   updateDailyBadge();
   renderXmasBanner();
+  renderNewYearBanner();
   var btn=$("dailyBtn");
   if(btn)btn.addEventListener("click",function(){sClick();openDaily("tasks")});
   var banner=$("xmasBanner");
@@ -7877,6 +7998,12 @@ function initDaily(){
     if(xmasActive())openDaily("xmas");
     else toast("🎄 聖誕活動將於 12 月 19 日開始，色違機率加倍至 4%！");
   });
+  var nyBanner=$("nyBanner");
+  if(nyBanner)nyBanner.addEventListener("click",function(){
+    sClick();
+    if(newYearActive())openDaily("newyear");
+    else toast("🎆 跨年活動將於 12 月 31 日開始，色違機率加倍至 4%！");
+  });
   if(pending){ /* 每日首次開遊戲彈窗領登入獎勵 */
     setTimeout(function(){
       if(!$("modalOverlay").classList.contains("open"))openDaily("login");
@@ -7884,9 +8011,10 @@ function initDaily(){
   }
   setInterval(function(){ /* 遊玩至凌晨過後自動重置＋提醒，活動開關與色違率同步更新 */
     var prevDate=state.daily.date;
-    var nowPending=ensureDailyToday()||xmasLoginPending();
+    var nowPending=ensureDailyToday()||xmasLoginPending()||newYearLoginPending();
     if(nowPending&&prevDate!==hkToday()&&!$("modalOverlay").classList.contains("open"))openDaily("login");
     renderXmasBanner();
+    renderNewYearBanner();
     updateDailyBadge();
   },60000);
 }
@@ -7908,15 +8036,15 @@ document.querySelector(".hero").addEventListener("click",function(){
 });
 dialogue(ownedCount()>0
   ? "歡迎回來！圖鑑已收集 "+ownedCount()+" / "+TOTAL+"，✨ 色違 "+shinySpeciesCount()+" / "+TOTAL+"，🌈 UR 保底 "+urPityCount()+" / "+UR_PITY_MAX+" 抽。去「⚔️ 冒險對戰」打到第 "+state.stage+" 關取得裝備並賺取 EXP 升級（Lv.1–100），抽重複精靈累積 🔮 合成材料升至 +5；訓練家角色必須抽取才能獲得，去「🧢 訓練家召喚」抽 SSS（2%，50 抽保底）；去「🏆 排行榜」輸入暱稱上全球排行榜、加好友，還可以在好友頁借精靈給好友挑戰關卡 24 小時！"
-  : "歡迎來到抽卡大廳！全國圖鑑 1025 隻全部登場，UR 機率 1%，🌈 200 抽保底必出 UR，每一抽還有 ✨ "+shinyRatePct()+" 色違機率。你有 3,000 寶石，先抽精靈；訓練家角色必須抽取才能獲得，去「🧢 訓練家召喚」單抽 200 寶石抽第一名角色指揮隊伍吧！"+(hkToday()<=XMAS_END?"🎄 聖誕活動 12 月 19 至 26 日：色違機率加倍至 4%，聖誕登入獎勵與聖誕任務等你來領！":""));
+  : "歡迎來到抽卡大廳！全國圖鑑 1025 隻全部登場，UR 機率 1%，🌈 200 抽保底必出 UR，每一抽還有 ✨ "+shinyRatePct()+" 色違機率。你有 3,000 寶石，先抽精靈；訓練家角色必須抽取才能獲得，去「🧢 訓練家召喚」單抽 200 寶石抽第一名角色指揮隊伍吧！"+(hkToday()<=XMAS_END?"🎄 聖誕活動 12 月 19 至 26 日：色違機率加倍至 4%，聖誕登入獎勵與聖誕任務等你來領！":hkToday()<=NY_END?"🎆 跨年活動 12 月 31 日至 1 月 3 日：色違機率加倍至 4%，跨年登入獎勵與跨年任務等你來領！":""));
 </script>
 
 <script>
 /* v4.2 多語言：字典對照主要 UI，MutationObserver 處理動態內容；未翻譯保留繁中 */
 (function(){
-var ROWS=[["寶可夢抽卡圖鑑","Monster Gacha & Pokedex","モンスターガチャ＆図鑑","몬스터 가챠 & 도감"],["抽卡大廳","Gacha Lobby","ガチャロビー","가챠 로비"],["冒險對戰","Adventure Battle","冒険バトル","모험 배틀"],["精靈圖鑑","Pokédex","ポケモン図鑑","포켓몬 도감"],["排行榜／好友","Rankings / Friends","ランキング／フレンド","랭킹 / 친구"],["全球排行榜","Global Rankings","グローバルランキング","글로벌 랭킹"],["好友排行榜","Friend Rankings","フレンドランキング","친구 랭킹"],["排行榜","Rankings","ランキング","랭킹"],["更新日誌","Update Log","更新履歴","업데이트 기록"],["每日任務 · 登入獎勵 · 成就","Daily Quests · Login Rewards · Achievements","デイリークエスト · ログインボーナス · 実績","일일 퀘스트 · 로그인 보상 · 업적"],["每日任務","Daily Quests","デイリークエスト","일일 퀘스트"],["登入獎勵","Login Rewards","ログインボーナス","로그인 보상"],["成就系統","Achievements","実績システム","업적 시스템"],["成就","Achievements","実績","업적"],["目前版本","Current version","現在のバージョン","현재 버전"],["完全關閉 App 再開","fully close and reopen the app","アプリを完全に閉じて開き直してください","앱을 완전히 닫았다가 다시 여세요"],["不要刪除 App","do not delete the app","アプリを削除しないでください","앱을 삭제하지 마세요"],["以免存檔消失","or your save may be lost","セーブが消える恐れがあります","저장 데이터가 사라질 수 있습니다"],["如未更新請","If not updated, please ","更新されていない場合は","업데이트되지 않았다면 "],["每日重置任務 · 連續登入 7 日大獎 · 成就領寶石","Daily quests · 7-day login bonus · achievement gems","毎日リセット · 7日連続ログインボーナス · 実績でジェム","매일 초기화 · 7일 연속 로그인 보상 · 업적 젬"],["冒險對戰 · 裝備掉落 · 升級","Adventure · Gear farming · Level up","冒険 · 装備集め · レベルアップ","모험 · 장비 파밍 · 레벨업"],["4 人自動戰鬥賺 EXP · Lv.1–100 · Boss 精靈寶箱","4-mon auto battles for EXP · Lv.1–100 · Boss chests","4体オートバトルでEXP · Lv.1–100 · ボス宝箱","4마리 자동 전투로 EXP · Lv.1–100 · 보스 상자"],["全球排行榜 · 好友 · 借精靈","Rankings · Friends · Borrow Pokémon","ランキング · フレンド · ポケモンレンタル","랭킹 · 친구 · 포켓몬 대여"],["輸入暱稱上榜 · 加入好友 · 借精靈挑戰關卡 24 小時","Set a nickname · Add friends · Borrow Pokémon for 24h","ニックネーム登録 · フレンド追加 · 24時間レンタル","닉네임 등록 · 친구 추가 · 24시간 대여"],["加入主畫面","Add to Home Screen","ホーム画面に追加","홈 화면에 추가"],["傳說卡包登場！","Legendary pack is here!","伝説パック登場！","전설 팩 등장!"],["點擊卡包，先撕開試試手氣","Tap the pack to tear it open","パックをタップして開けてみよう","팩을 눌러 열어보세요"],["本期精選","Featured","ピックアップ","추천"],["點擊圖鑑查看全部 1025 隻","Open the Pokédex to see all 1,025","図鑑で全1025匹をチェック","도감에서 1025마리 모두 보기"],["單抽一次","Single Draw","1回引く","1회 뽑기"],["十連抽","10-Draw","10連ガチャ","10연차"],["必中 SR+","SR+ guaranteed","SR以上確定","SR 이상 확정"],["打關卡賺寶石","Earn gems in stages","ステージでジェムを稼ぐ","스테이지에서 젬 벌기"],["關卡越高越多","Higher stages, more gems","ステージが高いほど多く","스테이지가 높을수록 더 많이"],["機率","Rates","確率","확률"],["色違機率","Shiny rate","色違い確率","이로치 확률"],["保底","Pity","天井","천장"],["200 抽必出","guaranteed in 200 draws","200回で確定","200회 확정"],["色違","Shiny","色違い","이로치"],["重複寶可夢 → 合成材料（未滿 +5）","Duplicate Pokémon → Fusion material (below +5)","重複ポケモン → 融合素材（+5未満）","중복 포켓몬 → 융합 재료 (+5 미만)"],["普通重複","Normal duplicate","通常の重複","일반 중복"],["合成材料","Fusion material","融合素材","융합 재료"],["重複色違","Duplicate shiny","色違いの重複","이로치 중복"],["色違雙倍","Shiny ×2","色違いは2倍","이로치 2배"],["全國圖鑑收集進度","National Pokédex progress","全国図鑑の収集進捗","전국도감 수집 진행도"],["色違圖鑑收集進度","Shiny Pokédex progress","色違い図鑑の進捗","이로치 도감 진행도"],["未遇見的精靈是剪影","Unseen Pokémon appear as silhouettes","未発見のポケモンはシルエット","못 본 포켓몬은 실루엣으로 표시"],["一鍵合成全部精靈","Fuse all Pokémon","全ポケモンを一括融合","모든 포켓몬 일괄 융합"],["用現有同種材料，將全部可合成精靈升到最高可達（上限 +5）","Use same-species materials to fuse everything as high as possible (max +5)","同種素材で全て最大まで融合（上限+5）","같은 종 재료로 모두 최대까지 융합 (최대 +5)"],["全部世代","All generations","全世代","모든 세대"],["第一世代","Gen I","第1世代","1세대"],["第二世代","Gen II","第2世代","2세대"],["第三世代","Gen III","第3世代","3세대"],["第四世代","Gen IV","第4世代","4세대"],["第五世代","Gen V","第5世代","5세대"],["第六世代","Gen VI","第6世代","6세대"],["第七世代","Gen VII","第7世代","7세대"],["第八世代","Gen VIII","第8世代","8세대"],["第九世代","Gen IX","第9世代","9세대"],["全部屬性","All types","全タイプ","모든 타입"],["已獲得","Owned","入手済み","보유 중"],["未獲得","Not owned","未入手","미보유"],["稀有度","Rarity","レア度","희귀도"],["狀態","Status","状態","상태"],["合成","Fusion","融合","융합"],["已合成 +1 以上","Fused +1 or more","融合+1以上","융합 +1 이상"],["清除篩選，回到全部圖鑑","Clear filters, show all","フィルターをクリア","필터 초기화, 전체 보기"],["載入更多精靈","Load more Pokémon","もっと表示","더 불러오기"],["搜尋編號或名稱","Search by number or name","番号・名前で検索","번호 또는 이름 검색"],["戰鬥","Battle","バトル","전투"],["裝備背包","Gear Bag","装備バッグ","장비 가방"],["精靈背包","Pokémon Bag","ポケモンバッグ","포켓몬 가방"],["訓練家召喚","Trainer Summon","トレーナー召喚","트레이너 소환"],["訓練家角色","Trainers","トレーナー","트레이너"],["訓練家","Trainer","トレーナー","트레이너"],["出戰隊伍","Battle Team","出撃チーム","출전 팀"],["隊伍總戰力","Team Power","チーム総戦力","팀 총 전투력"],["前排","Front row","前列","전열"],["後排","Back row","後列","후열"],["借用位","Borrow slot","レンタル枠","대여 슬롯"],["一鍵最佳站位","Best formation","最適配置","최적 배치"],["交換站位","Swap positions","位置交換","위치 교환"],["開始戰鬥","Start Battle","バトル開始","전투 시작"],["暫停","Pause","一時停止","일시정지"],["繼續","Resume","再開","계속"],["速度","Speed","速度","속도"],["自動推進","Auto-advance","自動進行","자동 진행"],["自動施放","Auto-cast","自動発動","자동 시전"],["從 1-1 重新挑戰","Restart from 1-1","1-1から再挑戦","1-1부터 다시 도전"],["去圖鑑升級","Level up in Pokédex","図鑑で強化","도감에서 레벨업"],["回大廳抽卡","Back to lobby","ロビーに戻る","로비로 돌아가기"],["戰鬥記錄","Battle Log","バトルログ","전투 기록"],["戰鬥中","In battle","バトル中","전투 중"],["我方隊伍","Your team","味方チーム","아군 팀"],["敵方","Enemies","敵","적"],["大技","Ultimate","必殺技","궁극기"],["訓練家技能","Trainer skill","トレーナースキル","트레이너 스킬"],["出場次序","Turn order","行動順","행동 순서"],["上一關","Previous stage","前のステージ","이전 스테이지"],["下一關","Next stage","次のステージ","다음 스테이지"],["限時","Time limit","制限時間","제한 시간"],["秒","s","秒","초"],["勝利","Victory","勝利","승리"],["戰敗","Defeat","敗北","패배"],["取得裝備 · 穿戴 · 強化","Farm · Equip · Enhance","集める · 装備 · 強化","파밍 · 장착 · 강화"],["強化石","Forge stones","強化石","강화석"],["裝備總數","Total gear","装備総数","장비 총수"],["已穿戴","Equipped","装備中","장착 중"],["排序：品質優先","Sort: Quality","並び替え：品質順","정렬: 품질순"],["排序：等級 S→D","Sort: Grade S→D","並び替え：グレードS→D","정렬: 등급 S→D"],["排序：評分最高","Sort: Best score","並び替え：評価順","정렬: 점수순"],["排序：最新獲得","Sort: Newest","並び替え：新しい順","정렬: 최신순"],["排序：CP 最高","Sort: Highest CP","並び替え：CP順","정렬: CP순"],["排序：等級最高（Lv）","Sort: Highest Lv","並び替え：Lv順","정렬: 레벨순"],["排序：合成等級最高（+5 優先）","Sort: Fusion level","並び替え：融合順","정렬: 융합순"],["排序：稀有度","Sort: Rarity","並び替え：レア度順","정렬: 희귀도순"],["全部部位","All slots","全部位","모든 부위"],["武器","Weapon","武器","무기"],["防具","Armor","防具","방어구"],["飾品","Accessory","アクセサリー","액세서리"],["聖物","Relic","聖遺物","성유물"],["品質","Quality","品質","품질"],["普通","Common","コモン","일반"],["稀有","Rare","レア","희귀"],["史詩","Epic","エピック","영웅"],["傳說","Legendary","レジェンダリー","전설"],["神話","Mythic","ミシック","신화"],["等級","Grade","グレード","등급"],["裝備","Gear","装備","장비"],["一鍵分解低階裝備","Dismantle low-tier gear","低品質装備を一括分解","낮은 등급 장비 일괄 분해"],["顯示更多裝備","Show more gear","装備をもっと表示","장비 더 보기"],["顯示更多背包精靈","Show more Pokémon","もっと表示","더 보기"],["尚未獲得精靈","No Pokémon yet","ポケモンがいません","아직 포켓몬이 없습니다"],["定位篩選","Role filter","役割フィルター","역할 필터"],["坦克","Tank","タンク","탱커"],["輸出","DPS","アタッカー","딜러"],["高速連擊","Fast combo","高速コンボ","고속 콤보"],["輔助","Support","サポート","서포터"],["全能","All-rounder","万能","만능"],["重置存檔","Reset save","セーブをリセット","저장 초기화"],["全部 12 名","All 12","全12名","전체 12명"],["已擁有","Owned","所持済み","보유 중"],["未擁有","Not owned","未所持","미보유"],["全球玩家 · 即時排名","Global players · Live rankings","全世界のプレイヤー · リアルタイム","전 세계 플레이어 · 실시간 랭킹"],["最高關卡","Highest stage","最高ステージ","최고 스테이지"],["隊伍 CP","Team CP","チームCP","팀 CP"],["圖鑑收集","Pokédex count","図鑑収集","도감 수집"],["色違數量","Shiny count","色違い数","이로치 수"],["重新整理","Refresh","更新","새로고침"],["載入排行榜中","Loading rankings","ランキング読み込み中","랭킹 불러오는 중"],["加好友","Add friend","フレンド追加","친구 추가"],["好友","Friends","フレンド","친구"],["送出邀請","Send invite","招待を送る","초대 보내기"],["立即同步","Sync now","今すぐ與期","지금 동기화"],["寶石","gems","ジェム","젬"],["糖果","candy","アメ","사탕"],["碎片","shards","欠片","조각"],["領取全部","Claim all","すべて受け取る","모두 받기"],["一鍵領取","Claim all","一括受取","일괄 수령"],["已領取","Claimed","受取済み","수령 완료"],["可領取","Claimable","受取可能","수령 가능"],["領取","Claim","受け取る","받기"],["已完成","Completed","完了","완료"],["未完成","Incomplete","未完了","미완료"],["進行中","In progress","進行中","진행 중"],["連續登入","Login streak","連続ログイン","연속 로그인"],["登入","Login","ログイン","로그인"],["獎勵","Rewards","報酬","보상"],["任務","Quests","クエスト","퀘스트"],["進度","Progress","進捗","진행도"],["知道了","Got it","わかった","확인"],["確定","Confirm","決定","확인"],["確認","Confirm","確認","확인"],["取消","Cancel","キャンセル","취소"],["關閉","Close","閉じる","닫기"],["返回","Back","戻る","돌아가기"],["免費","Free","無料","무료"],["不足","not enough","不足","부족"],["成功","Success","成功","성공"],["失敗","Failed","失敗","실패"],["升級","Level up","レベルアップ","레벨업"],["強化","Enhance","強化","강화"],["分解","Dismantle","分解","분해"],["穿戴","Equip","装備","장착"],["卸下","Unequip","外す","해제"],["換人","Swap","交代","교체"],["出戰","Deploy","出撃","출전"],["抽卡","Draw","ガチャ","뽑기"],["召喚","Summon","召喚","소환"],["通關","Clear stages","ステージクリア","스테이지 클리어"],["擊敗","Defeat","撃破","처치"],["單抽","Single","1回","1회"],["十連","10-draw","10連","10연차"],["屬性","type","タイプ","타입"],["一般屬性","Normal","ノーマル","노말"],["火屬性","Fire","ほのお","불꽃"],["水屬性","Water","みず","물"],["電屬性","Electric","でんき","전기"],["草屬性","Grass","くさ","풀"],["冰屬性","Ice","こおり","얼음"],["格鬥屬性","Fighting","かくとう","격투"],["毒屬性","Poison","どく","독"],["地面屬性","Ground","じめん","땅"],["飛行屬性","Flying","ひこう","비행"],["超能力屬性","Psychic","エスパー","에스퍼"],["蟲屬性","Bug","むし","벌레"],["岩石屬性","Rock","いわ","바위"],["幽靈屬性","Ghost","ゴースト","고스트"],["龍屬性","Dragon","ドラゴン","드래곤"],["惡屬性","Dark","あく","악"],["鋼屬性","Steel","はがね","강철"],["妖精屬性","Fairy","フェアリー","페어리"],["全部","All","すべて","전체"],["語言","Language","言語","언어"],["角色特性 Traits", "Character Traits", "キャラクター特性", "캐릭터 특성"],["特性", "Traits", "特性", "특성"],["神話特性登場", "Mythic Trait Appears", "神話特性登場", "신화 특성 등장"],["神話特性", "Mythic Trait", "神話特性", "신화 특성"],["傳說特性", "Legendary Trait", "伝説特性", "전설 특성"],["史詩特性", "Epic Trait", "叙事詩特性", "서사 특성"],["稀有特性", "Rare Trait", "レア特性", "희귀 특성"],["普通特性", "Common Trait", "通常特性", "일반 특성"],["傳說或以上", "Legendary or Above", "伝説以上", "전설 이상"],["全隊特性加成", "Team Trait Bonuses", "チーム特性ボーナス", "팀 특성 보너스"],["專屬特性", "Signature Trait", "専用特性", "전용 특성"],["攻擊強化", "Attack Boost", "攻撃強化", "공격 강화"],["防禦強化", "Defense Boost", "防御強化", "방어 강화"],["生命強化", "HP Boost", "HP強化", "HP 강화"],["速度強化", "Speed Boost", "速度強化", "속도 강화"],["暴擊強化", "Crit Boost", "クリティカル強化", "치명타 강화"],["暴擊傷害強化", "Crit Damage Boost", "クリティカルダメージ強化", "치명타 피해 강화"],["Boss 殺手", "Boss Slayer", "ボスキラー", "보스 킬러"],["大招充能", "Ult Charge", "必殺チャージ", "궁극기 충전"],["治療光環", "Healing Aura", "回復オーラ", "치유 오라"],["領袖光環", "Leader Aura", "リーダーオーラ", "리더 오라"],["守護光環", "Guardian Aura", "守護オーラ", "수호 오라"],["經驗加成", "EXP Bonus", "経験ボーナス", "경험치 보너스"],["寶石加成", "Gem Bonus", "ジェムボーナス", "보석 보너스"],["糖果加成", "Candy Bonus", "アメボーナス", "사탕 보너스"],["裝備掉落", "Gear Drop", "装備ドロップ", "장비 드롭"],["強化石加成", "Forge Stone Bonus", "強化石ボーナス", "강화석 보너스"],["合成材料加成", "Fusion Material Bonus", "合成素材ボーナス", "융합 재료 보너스"],["閃避強化", "Dodge Boost", "回避強化", "회피 강화"],["吸血", "Lifesteal", "吸血", "흡혈"],["神話", "Mythic", "神話", "신화"],["傳說", "Legendary", "伝説", "전설"],["史詩", "Epic", "叙事詩", "서사"],["普通", "Common", "通常", "일반"],["刷特性","Reroll Traits","特性リロール","특성 리롤"],["特性石","Trait Stones","特性石","특성석"],["保留新特性","Keep New Traits","新しい特性を保持","새 특성 유지"],["保留舊特性","Keep Old Traits","元の特性を保持","기존 특성 유지"],["刷特性結果","Trait Reroll Result","特性リロール結果","특성 리롤 결과"],["神話特性刷出","Mythic Trait Rolled","神話特性が出ました","신화 특성 등장"],["每通關一關保證掉落","Guaranteed 1 per stage clear","ステージクリアで必ず1個","스테이지 클리어 시 확정 1개"],["特性大師","Trait Master","特性マスター","특성 마스터"],["新特性","New Traits","新しい特性","새 특성"],["舊特性","Old Traits","元の特性","기존 특성"],["特性圖鑑","Trait Pokédex","特性図鑑","특성 도감"],["特性圖鑑收集進度","Trait Pokédex progress","特性図鑑の収集進捗","특성 도감 수집 진행도"],["神話特性收集","Mythic trait collection","神話特性コレクション","신화 특성 수집"],["收集進度","Collection progress","収集進捗","수집 진행도"],["已解鎖特性種類","Trait types unlocked","解放済みの特性種類","해금된 특성 종류"],["已解鎖特性條目","Trait entries unlocked","解放済みの特性項目","해금된 특성 항목"],["已解鎖","Unlocked","解放済み","해금됨"],["未解鎖","Locked","未解放","미해금"],["適用定位","Best roles","適した役割","적합 역할"],["常見屬性","Common types","多いタイプ","주요 타입"],["目前擁有此特性的寶可夢","Pokémon currently with this trait","この特性を持つポケモン","이 특성을 가진 포켓몬"],["全圖鑑帶有此特性但尚未獲得","In the Pokédex but not yet owned","図鑑にいるが未入手","도감에 있지만 미보유"],["目前擁有","Currently owned","現在保有","현재 보유"],["全圖鑑","Whole Pokédex","図鑑全体","전체 도감"],["搜尋特性名稱","Search trait name","特性名で検索","특성 이름 검색"],["返回特性圖鑑","Back to Trait Pokédex","特性図鑑に戻る","특성 도감으로 돌아가기"],["返回抽卡大廳","Back to Gacha Lobby","ガチャロビーに戻る","가챠 로비로 돌아가기"],["返回精靈圖鑑","Back to Pokédex","ポケモン図鑑に戻る","포켓몬 도감으로 돌아가기"],["全部等級","All tiers","全ランク","모든 등급"],["特性等級","Trait tier","特性ランク","특성 등급"],["點擊查看名單","Tap to see the list","タップして一覧を見る","눌러서 목록 보기"],["效果","Effect","効果","효과"],["鎖定特性","Lock Trait","特性ロック","특성 잠금"],["已鎖定","Locked","ロック中","잠금됨"],["解除鎖定特性","Unlock Trait","特性ロック解除","특성 잠금 해제"],["解除鎖定","Unlock","ロック解除","잠금 해제"],["鎖定","Lock","ロック","잠금"],["聖誕活動進行中","Christmas Event Live","クリスマスイベント開催中","크리스마스 이벤트 진행 중"],["聖誕活動","Christmas Event","クリスマスイベント","크리스마스 이벤트"],["聖誕登入獎勵","Christmas Login Bonus","クリスマスログインボーナス","크리스마스 로그인 보상"],["聖誕登入","Christmas Login","クリスマスログイン","크리스마스 로그인"],["聖誕任務","Christmas Quests","クリスマスクエスト","크리스마스 퀘스트"],["聖誕大禮包","Christmas Gift Pack","クリスマスギフト","크리스마스 선물 팩"],["色違加倍","Double Shiny Rate","色違い確率2倍","이로치 확률 2배"],["活動期間","Event period","イベント期間","이벤트 기간"],["即將開始","Coming soon","まもなく開始","곧 시작"],["按此開啟","Tap to open","タップして開く","눌러서 열기"]];
+var ROWS=[["寶可夢抽卡圖鑑","Monster Gacha & Pokedex","モンスターガチャ＆図鑑","몬스터 가챠 & 도감"],["抽卡大廳","Gacha Lobby","ガチャロビー","가챠 로비"],["冒險對戰","Adventure Battle","冒険バトル","모험 배틀"],["精靈圖鑑","Pokédex","ポケモン図鑑","포켓몬 도감"],["排行榜／好友","Rankings / Friends","ランキング／フレンド","랭킹 / 친구"],["全球排行榜","Global Rankings","グローバルランキング","글로벌 랭킹"],["好友排行榜","Friend Rankings","フレンドランキング","친구 랭킹"],["排行榜","Rankings","ランキング","랭킹"],["更新日誌","Update Log","更新履歴","업데이트 기록"],["每日任務 · 登入獎勵 · 成就","Daily Quests · Login Rewards · Achievements","デイリークエスト · ログインボーナス · 実績","일일 퀘스트 · 로그인 보상 · 업적"],["每日任務","Daily Quests","デイリークエスト","일일 퀘스트"],["登入獎勵","Login Rewards","ログインボーナス","로그인 보상"],["成就系統","Achievements","実績システム","업적 시스템"],["成就","Achievements","実績","업적"],["目前版本","Current version","現在のバージョン","현재 버전"],["完全關閉 App 再開","fully close and reopen the app","アプリを完全に閉じて開き直してください","앱을 완전히 닫았다가 다시 여세요"],["不要刪除 App","do not delete the app","アプリを削除しないでください","앱을 삭제하지 마세요"],["以免存檔消失","or your save may be lost","セーブが消える恐れがあります","저장 데이터가 사라질 수 있습니다"],["如未更新請","If not updated, please ","更新されていない場合は","업데이트되지 않았다면 "],["每日重置任務 · 連續登入 7 日大獎 · 成就領寶石","Daily quests · 7-day login bonus · achievement gems","毎日リセット · 7日連続ログインボーナス · 実績でジェム","매일 초기화 · 7일 연속 로그인 보상 · 업적 젬"],["冒險對戰 · 裝備掉落 · 升級","Adventure · Gear farming · Level up","冒険 · 装備集め · レベルアップ","모험 · 장비 파밍 · 레벨업"],["4 人自動戰鬥賺 EXP · Lv.1–100 · Boss 精靈寶箱","4-mon auto battles for EXP · Lv.1–100 · Boss chests","4体オートバトルでEXP · Lv.1–100 · ボス宝箱","4마리 자동 전투로 EXP · Lv.1–100 · 보스 상자"],["全球排行榜 · 好友 · 借精靈","Rankings · Friends · Borrow Pokémon","ランキング · フレンド · ポケモンレンタル","랭킹 · 친구 · 포켓몬 대여"],["輸入暱稱上榜 · 加入好友 · 借精靈挑戰關卡 24 小時","Set a nickname · Add friends · Borrow Pokémon for 24h","ニックネーム登録 · フレンド追加 · 24時間レンタル","닉네임 등록 · 친구 추가 · 24시간 대여"],["加入主畫面","Add to Home Screen","ホーム画面に追加","홈 화면에 추가"],["傳說卡包登場！","Legendary pack is here!","伝説パック登場！","전설 팩 등장!"],["點擊卡包，先撕開試試手氣","Tap the pack to tear it open","パックをタップして開けてみよう","팩을 눌러 열어보세요"],["本期精選","Featured","ピックアップ","추천"],["點擊圖鑑查看全部 1025 隻","Open the Pokédex to see all 1,025","図鑑で全1025匹をチェック","도감에서 1025마리 모두 보기"],["單抽一次","Single Draw","1回引く","1회 뽑기"],["十連抽","10-Draw","10連ガチャ","10연차"],["必中 SR+","SR+ guaranteed","SR以上確定","SR 이상 확정"],["打關卡賺寶石","Earn gems in stages","ステージでジェムを稼ぐ","스테이지에서 젬 벌기"],["關卡越高越多","Higher stages, more gems","ステージが高いほど多く","스테이지가 높을수록 더 많이"],["機率","Rates","確率","확률"],["色違機率","Shiny rate","色違い確率","이로치 확률"],["保底","Pity","天井","천장"],["200 抽必出","guaranteed in 200 draws","200回で確定","200회 확정"],["色違","Shiny","色違い","이로치"],["重複寶可夢 → 合成材料（未滿 +5）","Duplicate Pokémon → Fusion material (below +5)","重複ポケモン → 融合素材（+5未満）","중복 포켓몬 → 융합 재료 (+5 미만)"],["普通重複","Normal duplicate","通常の重複","일반 중복"],["合成材料","Fusion material","融合素材","융합 재료"],["重複色違","Duplicate shiny","色違いの重複","이로치 중복"],["色違雙倍","Shiny ×2","色違いは2倍","이로치 2배"],["全國圖鑑收集進度","National Pokédex progress","全国図鑑の収集進捗","전국도감 수집 진행도"],["色違圖鑑收集進度","Shiny Pokédex progress","色違い図鑑の進捗","이로치 도감 진행도"],["未遇見的精靈是剪影","Unseen Pokémon appear as silhouettes","未発見のポケモンはシルエット","못 본 포켓몬은 실루엣으로 표시"],["一鍵合成全部精靈","Fuse all Pokémon","全ポケモンを一括融合","모든 포켓몬 일괄 융합"],["用現有同種材料，將全部可合成精靈升到最高可達（上限 +5）","Use same-species materials to fuse everything as high as possible (max +5)","同種素材で全て最大まで融合（上限+5）","같은 종 재료로 모두 최대까지 융합 (최대 +5)"],["全部世代","All generations","全世代","모든 세대"],["第一世代","Gen I","第1世代","1세대"],["第二世代","Gen II","第2世代","2세대"],["第三世代","Gen III","第3世代","3세대"],["第四世代","Gen IV","第4世代","4세대"],["第五世代","Gen V","第5世代","5세대"],["第六世代","Gen VI","第6世代","6세대"],["第七世代","Gen VII","第7世代","7세대"],["第八世代","Gen VIII","第8世代","8세대"],["第九世代","Gen IX","第9世代","9세대"],["全部屬性","All types","全タイプ","모든 타입"],["已獲得","Owned","入手済み","보유 중"],["未獲得","Not owned","未入手","미보유"],["稀有度","Rarity","レア度","희귀도"],["狀態","Status","状態","상태"],["合成","Fusion","融合","융합"],["已合成 +1 以上","Fused +1 or more","融合+1以上","융합 +1 이상"],["清除篩選，回到全部圖鑑","Clear filters, show all","フィルターをクリア","필터 초기화, 전체 보기"],["載入更多精靈","Load more Pokémon","もっと表示","더 불러오기"],["搜尋編號或名稱","Search by number or name","番号・名前で検索","번호 또는 이름 검색"],["戰鬥","Battle","バトル","전투"],["裝備背包","Gear Bag","装備バッグ","장비 가방"],["精靈背包","Pokémon Bag","ポケモンバッグ","포켓몬 가방"],["訓練家召喚","Trainer Summon","トレーナー召喚","트레이너 소환"],["訓練家角色","Trainers","トレーナー","트레이너"],["訓練家","Trainer","トレーナー","트레이너"],["出戰隊伍","Battle Team","出撃チーム","출전 팀"],["隊伍總戰力","Team Power","チーム総戦力","팀 총 전투력"],["前排","Front row","前列","전열"],["後排","Back row","後列","후열"],["借用位","Borrow slot","レンタル枠","대여 슬롯"],["一鍵最佳站位","Best formation","最適配置","최적 배치"],["交換站位","Swap positions","位置交換","위치 교환"],["開始戰鬥","Start Battle","バトル開始","전투 시작"],["暫停","Pause","一時停止","일시정지"],["繼續","Resume","再開","계속"],["速度","Speed","速度","속도"],["自動推進","Auto-advance","自動進行","자동 진행"],["自動施放","Auto-cast","自動発動","자동 시전"],["從 1-1 重新挑戰","Restart from 1-1","1-1から再挑戦","1-1부터 다시 도전"],["去圖鑑升級","Level up in Pokédex","図鑑で強化","도감에서 레벨업"],["回大廳抽卡","Back to lobby","ロビーに戻る","로비로 돌아가기"],["戰鬥記錄","Battle Log","バトルログ","전투 기록"],["戰鬥中","In battle","バトル中","전투 중"],["我方隊伍","Your team","味方チーム","아군 팀"],["敵方","Enemies","敵","적"],["大技","Ultimate","必殺技","궁극기"],["訓練家技能","Trainer skill","トレーナースキル","트레이너 스킬"],["出場次序","Turn order","行動順","행동 순서"],["上一關","Previous stage","前のステージ","이전 스테이지"],["下一關","Next stage","次のステージ","다음 스테이지"],["限時","Time limit","制限時間","제한 시간"],["秒","s","秒","초"],["勝利","Victory","勝利","승리"],["戰敗","Defeat","敗北","패배"],["取得裝備 · 穿戴 · 強化","Farm · Equip · Enhance","集める · 装備 · 強化","파밍 · 장착 · 강화"],["強化石","Forge stones","強化石","강화석"],["裝備總數","Total gear","装備総数","장비 총수"],["已穿戴","Equipped","装備中","장착 중"],["排序：品質優先","Sort: Quality","並び替え：品質順","정렬: 품질순"],["排序：等級 S→D","Sort: Grade S→D","並び替え：グレードS→D","정렬: 등급 S→D"],["排序：評分最高","Sort: Best score","並び替え：評価順","정렬: 점수순"],["排序：最新獲得","Sort: Newest","並び替え：新しい順","정렬: 최신순"],["排序：CP 最高","Sort: Highest CP","並び替え：CP順","정렬: CP순"],["排序：等級最高（Lv）","Sort: Highest Lv","並び替え：Lv順","정렬: 레벨순"],["排序：合成等級最高（+5 優先）","Sort: Fusion level","並び替え：融合順","정렬: 융합순"],["排序：稀有度","Sort: Rarity","並び替え：レア度順","정렬: 희귀도순"],["全部部位","All slots","全部位","모든 부위"],["武器","Weapon","武器","무기"],["防具","Armor","防具","방어구"],["飾品","Accessory","アクセサリー","액세서리"],["聖物","Relic","聖遺物","성유물"],["品質","Quality","品質","품질"],["普通","Common","コモン","일반"],["稀有","Rare","レア","희귀"],["史詩","Epic","エピック","영웅"],["傳說","Legendary","レジェンダリー","전설"],["神話","Mythic","ミシック","신화"],["等級","Grade","グレード","등급"],["裝備","Gear","装備","장비"],["一鍵分解低階裝備","Dismantle low-tier gear","低品質装備を一括分解","낮은 등급 장비 일괄 분해"],["顯示更多裝備","Show more gear","装備をもっと表示","장비 더 보기"],["顯示更多背包精靈","Show more Pokémon","もっと表示","더 보기"],["尚未獲得精靈","No Pokémon yet","ポケモンがいません","아직 포켓몬이 없습니다"],["定位篩選","Role filter","役割フィルター","역할 필터"],["坦克","Tank","タンク","탱커"],["輸出","DPS","アタッカー","딜러"],["高速連擊","Fast combo","高速コンボ","고속 콤보"],["輔助","Support","サポート","서포터"],["全能","All-rounder","万能","만능"],["重置存檔","Reset save","セーブをリセット","저장 초기화"],["全部 12 名","All 12","全12名","전체 12명"],["已擁有","Owned","所持済み","보유 중"],["未擁有","Not owned","未所持","미보유"],["全球玩家 · 即時排名","Global players · Live rankings","全世界のプレイヤー · リアルタイム","전 세계 플레이어 · 실시간 랭킹"],["最高關卡","Highest stage","最高ステージ","최고 스테이지"],["隊伍 CP","Team CP","チームCP","팀 CP"],["圖鑑收集","Pokédex count","図鑑収集","도감 수집"],["色違數量","Shiny count","色違い数","이로치 수"],["重新整理","Refresh","更新","새로고침"],["載入排行榜中","Loading rankings","ランキング読み込み中","랭킹 불러오는 중"],["加好友","Add friend","フレンド追加","친구 추가"],["好友","Friends","フレンド","친구"],["送出邀請","Send invite","招待を送る","초대 보내기"],["立即同步","Sync now","今すぐ與期","지금 동기화"],["寶石","gems","ジェム","젬"],["糖果","candy","アメ","사탕"],["碎片","shards","欠片","조각"],["領取全部","Claim all","すべて受け取る","모두 받기"],["一鍵領取","Claim all","一括受取","일괄 수령"],["已領取","Claimed","受取済み","수령 완료"],["可領取","Claimable","受取可能","수령 가능"],["領取","Claim","受け取る","받기"],["已完成","Completed","完了","완료"],["未完成","Incomplete","未完了","미완료"],["進行中","In progress","進行中","진행 중"],["連續登入","Login streak","連続ログイン","연속 로그인"],["登入","Login","ログイン","로그인"],["獎勵","Rewards","報酬","보상"],["任務","Quests","クエスト","퀘스트"],["進度","Progress","進捗","진행도"],["知道了","Got it","わかった","확인"],["確定","Confirm","決定","확인"],["確認","Confirm","確認","확인"],["取消","Cancel","キャンセル","취소"],["關閉","Close","閉じる","닫기"],["返回","Back","戻る","돌아가기"],["免費","Free","無料","무료"],["不足","not enough","不足","부족"],["成功","Success","成功","성공"],["失敗","Failed","失敗","실패"],["升級","Level up","レベルアップ","레벨업"],["強化","Enhance","強化","강화"],["分解","Dismantle","分解","분해"],["穿戴","Equip","装備","장착"],["卸下","Unequip","外す","해제"],["換人","Swap","交代","교체"],["出戰","Deploy","出撃","출전"],["抽卡","Draw","ガチャ","뽑기"],["召喚","Summon","召喚","소환"],["通關","Clear stages","ステージクリア","스테이지 클리어"],["擊敗","Defeat","撃破","처치"],["單抽","Single","1回","1회"],["十連","10-draw","10連","10연차"],["屬性","type","タイプ","타입"],["一般屬性","Normal","ノーマル","노말"],["火屬性","Fire","ほのお","불꽃"],["水屬性","Water","みず","물"],["電屬性","Electric","でんき","전기"],["草屬性","Grass","くさ","풀"],["冰屬性","Ice","こおり","얼음"],["格鬥屬性","Fighting","かくとう","격투"],["毒屬性","Poison","どく","독"],["地面屬性","Ground","じめん","땅"],["飛行屬性","Flying","ひこう","비행"],["超能力屬性","Psychic","エスパー","에스퍼"],["蟲屬性","Bug","むし","벌레"],["岩石屬性","Rock","いわ","바위"],["幽靈屬性","Ghost","ゴースト","고스트"],["龍屬性","Dragon","ドラゴン","드래곤"],["惡屬性","Dark","あく","악"],["鋼屬性","Steel","はがね","강철"],["妖精屬性","Fairy","フェアリー","페어리"],["全部","All","すべて","전체"],["語言","Language","言語","언어"],["角色特性 Traits", "Character Traits", "キャラクター特性", "캐릭터 특성"],["特性", "Traits", "特性", "특성"],["神話特性登場", "Mythic Trait Appears", "神話特性登場", "신화 특성 등장"],["神話特性", "Mythic Trait", "神話特性", "신화 특성"],["傳說特性", "Legendary Trait", "伝説特性", "전설 특성"],["史詩特性", "Epic Trait", "叙事詩特性", "서사 특성"],["稀有特性", "Rare Trait", "レア特性", "희귀 특성"],["普通特性", "Common Trait", "通常特性", "일반 특성"],["傳說或以上", "Legendary or Above", "伝説以上", "전설 이상"],["全隊特性加成", "Team Trait Bonuses", "チーム特性ボーナス", "팀 특성 보너스"],["專屬特性", "Signature Trait", "専用特性", "전용 특성"],["攻擊強化", "Attack Boost", "攻撃強化", "공격 강화"],["防禦強化", "Defense Boost", "防御強化", "방어 강화"],["生命強化", "HP Boost", "HP強化", "HP 강화"],["速度強化", "Speed Boost", "速度強化", "속도 강화"],["暴擊強化", "Crit Boost", "クリティカル強化", "치명타 강화"],["暴擊傷害強化", "Crit Damage Boost", "クリティカルダメージ強化", "치명타 피해 강화"],["Boss 殺手", "Boss Slayer", "ボスキラー", "보스 킬러"],["大招充能", "Ult Charge", "必殺チャージ", "궁극기 충전"],["治療光環", "Healing Aura", "回復オーラ", "치유 오라"],["領袖光環", "Leader Aura", "リーダーオーラ", "리더 오라"],["守護光環", "Guardian Aura", "守護オーラ", "수호 오라"],["經驗加成", "EXP Bonus", "経験ボーナス", "경험치 보너스"],["寶石加成", "Gem Bonus", "ジェムボーナス", "보석 보너스"],["糖果加成", "Candy Bonus", "アメボーナス", "사탕 보너스"],["裝備掉落", "Gear Drop", "装備ドロップ", "장비 드롭"],["強化石加成", "Forge Stone Bonus", "強化石ボーナス", "강화석 보너스"],["合成材料加成", "Fusion Material Bonus", "合成素材ボーナス", "융합 재료 보너스"],["閃避強化", "Dodge Boost", "回避強化", "회피 강화"],["吸血", "Lifesteal", "吸血", "흡혈"],["神話", "Mythic", "神話", "신화"],["傳說", "Legendary", "伝説", "전설"],["史詩", "Epic", "叙事詩", "서사"],["普通", "Common", "通常", "일반"],["刷特性","Reroll Traits","特性リロール","특성 리롤"],["特性石","Trait Stones","特性石","특성석"],["保留新特性","Keep New Traits","新しい特性を保持","새 특성 유지"],["保留舊特性","Keep Old Traits","元の特性を保持","기존 특성 유지"],["刷特性結果","Trait Reroll Result","特性リロール結果","특성 리롤 결과"],["神話特性刷出","Mythic Trait Rolled","神話特性が出ました","신화 특성 등장"],["每通關一關保證掉落","Guaranteed 1 per stage clear","ステージクリアで必ず1個","스테이지 클리어 시 확정 1개"],["特性大師","Trait Master","特性マスター","특성 마스터"],["新特性","New Traits","新しい特性","새 특성"],["舊特性","Old Traits","元の特性","기존 특성"],["特性圖鑑","Trait Pokédex","特性図鑑","특성 도감"],["特性圖鑑收集進度","Trait Pokédex progress","特性図鑑の収集進捗","특성 도감 수집 진행도"],["神話特性收集","Mythic trait collection","神話特性コレクション","신화 특성 수집"],["收集進度","Collection progress","収集進捗","수집 진행도"],["已解鎖特性種類","Trait types unlocked","解放済みの特性種類","해금된 특성 종류"],["已解鎖特性條目","Trait entries unlocked","解放済みの特性項目","해금된 특성 항목"],["已解鎖","Unlocked","解放済み","해금됨"],["未解鎖","Locked","未解放","미해금"],["適用定位","Best roles","適した役割","적합 역할"],["常見屬性","Common types","多いタイプ","주요 타입"],["目前擁有此特性的寶可夢","Pokémon currently with this trait","この特性を持つポケモン","이 특성을 가진 포켓몬"],["全圖鑑帶有此特性但尚未獲得","In the Pokédex but not yet owned","図鑑にいるが未入手","도감에 있지만 미보유"],["目前擁有","Currently owned","現在保有","현재 보유"],["全圖鑑","Whole Pokédex","図鑑全体","전체 도감"],["搜尋特性名稱","Search trait name","特性名で検索","특성 이름 검색"],["返回特性圖鑑","Back to Trait Pokédex","特性図鑑に戻る","특성 도감으로 돌아가기"],["返回抽卡大廳","Back to Gacha Lobby","ガチャロビーに戻る","가챠 로비로 돌아가기"],["返回精靈圖鑑","Back to Pokédex","ポケモン図鑑に戻る","포켓몬 도감으로 돌아가기"],["全部等級","All tiers","全ランク","모든 등급"],["特性等級","Trait tier","特性ランク","특성 등급"],["點擊查看名單","Tap to see the list","タップして一覧を見る","눌러서 목록 보기"],["效果","Effect","効果","효과"],["鎖定特性","Lock Trait","特性ロック","특성 잠금"],["已鎖定","Locked","ロック中","잠금됨"],["解除鎖定特性","Unlock Trait","特性ロック解除","특성 잠금 해제"],["解除鎖定","Unlock","ロック解除","잠금 해제"],["鎖定","Lock","ロック","잠금"],["聖誕活動進行中","Christmas Event Live","クリスマスイベント開催中","크리스마스 이벤트 진행 중"],["聖誕活動","Christmas Event","クリスマスイベント","크리스마스 이벤트"],["聖誕登入獎勵","Christmas Login Bonus","クリスマスログインボーナス","크리스마스 로그인 보상"],["聖誕登入","Christmas Login","クリスマスログイン","크리스마스 로그인"],["聖誕任務","Christmas Quests","クリスマスクエスト","크리스마스 퀘스트"],["聖誕大禮包","Christmas Gift Pack","クリスマスギフト","크리스마스 선물 팩"],["色違加倍","Double Shiny Rate","色違い確率2倍","이로치 확률 2배"],["活動期間","Event period","イベント期間","이벤트 기간"],["即將開始","Coming soon","まもなく開始","곧 시작"],["按此開啟","Tap to open","タップして開く","눌러서 열기"],["跨年活動進行中","New Year Event Live","年越しイベント開催中","새해 이벤트 진행 중"],["跨年活動","New Year Event","年越しイベント","새해 이벤트"],["跨年登入獎勵","New Year Login Bonus","年越しログインボーナス","새해 로그인 보상"],["跨年登入","New Year Login","年越しログイン","새해 로그인"],["跨年任務","New Year Quests","年越しクエスト","새해 퀘스트"],["跨年大禮包","New Year Gift Pack","年越しギフト","새해 선물 팩"]];
 var SIMP="寶宝夢梦圖图鑑鉴廳厅戰战鬥斗對对獎奖勵励務务連连續续錄录歷历級级屬属類类裝装備备強强飾饰聖圣傳传說说詩诗話话質质篩筛選选狀状态态獲获載载顯显靈灵閃闪點点開开關关閉闭確确認认領领進进擊击敗败換换發发動动員员場场隊队總总後后門门問问題题這这裡里個个們们時时間间還还來来國国萬万與与為为麼么邊边陣阵幾几鍾钟該该講讲聽听見见買买賣卖錢钱價价費费樣样誰谁處处緊紧會会應应該该讓让過过還还進进遠远運运達达選选適适邊边長长門门開开關关聞闻閱阅隊队階阶際际險险隨随難难雲云電电靈灵靜静頁页頂顶項项順顺須须預预領领頭头題题額额風风飛飞飯饭飲饮館馆馬马驗验體体髮发鬥斗魚鱼鳥鸟鹽盐麗丽麥麦黃黄點点齊齐龍龙龜龟";
-var WORDS=[["鎖定特性","锁定特性"],["已鎖定","已锁定"],["解除鎖定","解除锁定"],["鎖定","锁定"],["特性圖鑑","特性图鉴"],["已解鎖","已解锁"],["未解鎖","未解锁"],["收集進度","收集进度"],["適用定位","适用定位"],["常見屬性","常见属性"],["搜尋特性名稱","搜索特性名称"],["返回特性圖鑑","返回特性图鉴"],["新舊","新旧"],["舊特性","旧特性"],["已經","已经"],["即刻","立刻"],["一齊","一起"],["特性","特性"],["神話特性","神话特性"],["傳說特性","传说特性"],["史詩特性","史诗特性"],["稀有特性","稀有特性"],["普通特性","普通特性"],["治療光環","治疗光环"],["領袖光環","领袖光环"],["守護光環","守护光环"],["經驗加成","经验加成"],["寶石加成","宝石加成"],["聖誕活動","圣诞活动"],["聖誕登入獎勵","圣诞登录奖励"],["聖誕任務","圣诞任务"],["聖誕大禮包","圣诞大礼包"],["聖誕","圣诞"],["色違","色违"],["活動期間","活动期间"]];
+var WORDS=[["鎖定特性","锁定特性"],["已鎖定","已锁定"],["解除鎖定","解除锁定"],["鎖定","锁定"],["特性圖鑑","特性图鉴"],["已解鎖","已解锁"],["未解鎖","未解锁"],["收集進度","收集进度"],["適用定位","适用定位"],["常見屬性","常见属性"],["搜尋特性名稱","搜索特性名称"],["返回特性圖鑑","返回特性图鉴"],["新舊","新旧"],["舊特性","旧特性"],["已經","已经"],["即刻","立刻"],["一齊","一起"],["特性","特性"],["神話特性","神话特性"],["傳說特性","传说特性"],["史詩特性","史诗特性"],["稀有特性","稀有特性"],["普通特性","普通特性"],["治療光環","治疗光环"],["領袖光環","领袖光环"],["守護光環","守护光环"],["經驗加成","经验加成"],["寶石加成","宝石加成"],["聖誕活動","圣诞活动"],["聖誕登入獎勵","圣诞登录奖励"],["聖誕任務","圣诞任务"],["聖誕大禮包","圣诞大礼包"],["聖誕","圣诞"],["色違","色违"],["活動期間","活动期间"],["跨年活動","跨年活动"],["跨年登入獎勵","跨年登录奖励"],["跨年任務","跨年任务"],["跨年大禮包","跨年大礼包"]];
 function simp(t){WORDS.forEach(function(w){t=t.split(w[0]).join(w[1])});var o="";for(var i=0;i<t.length;i++){var j=SIMP.indexOf(t[i]);o+=(j>=0&&j%2===0)?SIMP[j+1]:t[i]}return o}
 var LANGS=[["zh-Hant","繁體中文"],["zh-Hans","简体中文"],["en","English"],["ja","日本語"],["ko","한국어"]];
 var lang="zh-Hant";try{lang=localStorage.getItem("mg_lang")||lang}catch(e){}
